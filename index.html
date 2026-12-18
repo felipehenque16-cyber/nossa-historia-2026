@@ -7,10 +7,9 @@
 <title>Nossa história · 2026</title>
 <style>
 :root{--bg:#171613;--panel:#211f1a;--paper:#eee6d8;--muted:#b6aa98;--gold:#c7a66b;--line:#40392e}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--paper);font-family:Georgia,'Times New Roman',serif}button,input,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}.eyebrow{font:11px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}.btn{border:1px solid var(--gold);background:var(--gold);color:#1b1914;padding:13px 20px;border-radius:2px;font:12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}.btn.ghost{background:transparent;color:var(--paper);border-color:var(--line)}.section{padding:65px 0;border-top:1px solid var(--line)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px}.section h2{font-size:clamp(32px,5vw,48px);font-weight:400;margin:10px 0}.section p{color:var(--muted);line-height:1.6}.months{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.month{background:var(--panel);border:1px solid var(--line);color:var(--paper);padding:17px;text-align:left;min-height:76px}.month strong{display:block;font-size:18px;font-weight:400}.month small{color:var(--muted);font:11px Arial,sans-serif}.month.active{border-color:var(--gold);background:#342c20}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.item{background:var(--panel);border:1px solid var(--line);overflow:hidden}.item img,.item video{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#100f0d}.item .meta{padding:13px}.item time{font:10px Arial,sans-serif;color:var(--gold);letter-spacing:.1em;text-transform:uppercase}.item h3{font-size:19px;font-weight:400;margin:8px 0}.item p{font-size:14px;margin:0}.empty{grid-column:1/-1;text-align:center;padding:45px 20px;border:1px dashed var(--line);color:var(--muted)}.note{font:12px Arial,sans-serif;color:var(--muted);line-height:1.6}.form{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--panel);padding:18px;border:1px solid var(--line)}.form label{display:grid;gap:7px;color:var(--muted);font:12px Arial,sans-serif}.form input,.form textarea{width:100%;background:#171613;border:1px solid var(--line);padding:12px;color:var(--paper);border-radius:2px}.form textarea{min-height:75px;resize:vertical}.wide{grid-column:1/-1}.footer{text-align:center;padding:65px 15px 90px;color:var(--muted)}.footer .big{font-size:clamp(28px,5vw,48px);color:var(--paper);line-height:1.2;margin:18px auto;max-width:750px}.slideshow{position:fixed;inset:0;background:#090807;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px}.slideshow.open{display:flex}.slide-media{max-width:min(90vw,1200px);max-height:70vh;object-fit:contain}.slide-caption{text-align:center;margin:18px auto;color:var(--paper);max-width:800px}.slide-caption h2{font-weight:400;font-size:clamp(22px,4vw,38px);margin:8px}.slide-caption p{color:var(--muted)}.slide-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}.slide-controls button{background:transparent;border:1px solid var(--line);color:var(--paper);padding:10px 15px}.slide-count{font:12px Arial,sans-serif;color:var(--muted);min-width:65px;text-align:center}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--paper);color:#171613;padding:12px 18px;display:none;font:13px Arial,sans-serif;z-index:20}.modal{position:fixed;inset:0;background:#090807ed;display:none;z-index:10;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal img,.modal video{max-width:92vw;max-height:82vh}.modal button{position:absolute;top:20px;right:20px}.presentation .top,.presentation #monthsSection,.presentation #addSection,.presentation .footer,.presentation .toolbar{display:none}.presentation .hero{min-height:35vh;padding:30px}.presentation .section{padding:28px 0}.presentation .gallery{grid-template-columns:repeat(3,1fr)}.presentation .item .meta{padding:8px}.presentation .item p{display:none}
-@media(max-width:700px){.months{grid-template-columns:repeat(3,1fr)}.gallery{grid-template-columns:repeat(2,1fr)}.section-head{display:block}.form{grid-template-columns:1fr}.wide{grid-column:auto}.presentation .gallery{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:420px){.months{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:1fr}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--paper);font-family:Georgia,'Times New Roman',serif}button,input{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}.eyebrow{font:11px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}.btn{border:1px solid var(--gold);background:var(--gold);color:#1b1914;padding:13px 20px;border-radius:2px;font:12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}.btn.ghost{background:transparent;color:var(--paper);border-color:var(--line)}.section{padding:65px 0;border-top:1px solid var(--line)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px}.section h2{font-size:clamp(32px,5vw,48px);font-weight:400;margin:10px 0}.section p{color:var(--muted);line-height:1.6}.note{font:12px Arial,sans-serif;color:var(--muted);line-height:1.6}.footer{text-align:center;padding:65px 15px 90px;color:var(--muted)}.footer .big{font-size:clamp(28px,5vw,48px);color:var(--paper);line-height:1.2;margin:18px auto;max-width:750px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--paper);color:#171613;padding:12px 18px;display:none;font:13px Arial,sans-serif;z-index:20}
+@media(max-width:700px){.section-head{display:block}}
 
 .mime-panel{background:var(--panel);border:1px solid var(--line);padding:clamp(16px,4vw,30px)}.mime-themes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:24px}.mime-theme{background:transparent;border:1px solid var(--line);color:var(--muted);padding:10px 13px;font:11px Arial,sans-serif;letter-spacing:.05em}.mime-theme.active{border-color:var(--gold);background:#342c20;color:var(--paper)}.mime-card{min-height:260px;border:1px solid var(--line);background:radial-gradient(ellipse at center,#40342155,transparent 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px}.mime-word{font-size:clamp(34px,7vw,64px);line-height:1.1;margin:18px 0 8px;color:var(--paper)}.mime-card p{color:var(--muted);margin:0 0 22px}.mime-controls{display:grid;grid-template-columns:1fr 1.5fr;gap:14px;margin-top:14px}.mime-timer,.mime-score{border:1px solid var(--line);padding:18px;text-align:center}.mime-timer strong{display:block;font:400 clamp(38px,7vw,56px) Georgia,serif;color:var(--gold);margin:10px 0}.mime-timer-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.teams{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.teams>div{display:grid;justify-items:center;gap:7px}.teams label{font:11px Arial,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}.teams strong{font:400 38px Georgia,serif;color:var(--gold)}.mime-reset{background:transparent;border:0;color:var(--muted);text-decoration:underline;font:11px Arial,sans-serif;padding:8px}.mime-note{margin:16px 0 0}@media(max-width:650px){.mime-controls{grid-template-columns:1fr}.mime-card{min-height:230px}}
 /* Roleta reflexiva */
@@ -101,7 +100,7 @@ html{scroll-padding-top:calc(var(--nav-height) + 8px)}
 .monogram{display:inline-flex;align-items:baseline;gap:2px;font:30px/1 Georgia,serif;letter-spacing:-.05em}
 .monogram em{font-size:.74em;color:var(--champagne)}
 #site-nav{display:flex;align-items:center;gap:clamp(18px,2.35vw,40px)}
-#site-nav a,#presentBtn,#menu-trigger,.replay{font:14px/1.3 Arial,sans-serif}
+#site-nav a,#menu-trigger,.replay{font:14px/1.3 Arial,sans-serif}
 #site-nav a{display:block;position:relative;padding:14px 0;color:#e0d5c4}
 #site-nav a::after{content:"";position:absolute;inset:auto 0 5px;background:var(--champagne);height:1px;transform:scaleX(0);transition:transform .25s}
 #site-nav a[aria-current],#site-nav a:hover{color:var(--champagne)}
@@ -158,14 +157,12 @@ html{scroll-padding-top:calc(var(--nav-height) + 8px)}
   :root{--edge:5vw;--nav-height:66px}
   .mast-inner{gap:14px}
   #site-nav{gap:16px}
-  #site-nav a,#presentBtn,#menu-trigger{font-size:13px}
-  #presentBtn{padding:10px 13px}
+  #site-nav a,#menu-trigger{font-size:13px}
   .opening-actions a{font-size:14px;padding-inline:16px}
   .opening h1{font-size:8.3vw}
 }
 @media(max-width:850px){
   .mast-inner{gap:10px}
-  #presentBtn{margin-left:auto}
   #menu-trigger{display:inline-flex;padding:10px 12px;border-color:transparent;background:none}
   #site-nav{display:none;position:absolute;top:100%;left:0;right:0;max-height:calc(100dvh - var(--nav-height));overflow-y:auto;padding:8px var(--edge) 16px;background:#14120ffa;box-shadow:0 18px 25px #0004}
   .menu-open #site-nav{display:block}
@@ -195,7 +192,7 @@ html{scroll-padding-top:calc(var(--nav-height) + 8px)}
 @media(max-width:490px){
   .opening-actions{display:grid;grid-template-columns:1fr;margin-inline:auto;max-width:340px}
   .opening-actions a{font-size:15px}
-  #presentBtn,#menu-trigger{padding:9px;gap:6px}
+  #menu-trigger{padding:9px;gap:6px}
 }
 /* Modos da roleta */
 .mode-choice,.pair-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:24px}
@@ -227,16 +224,9 @@ html{scroll-padding-top:calc(var(--nav-height) + 8px)}
     <a class="monogram" href="#inicio" aria-label="Filipe e Thati, início">F<em>&amp;</em>T</a>
     <nav id="site-nav" aria-label="Navegação principal">
       <a href="#inicio" aria-current="location">Início</a>
-      <a href="#monthsSection">Capítulos</a>
-      <a href="#memories">Álbum</a>
       <a href="#mimeSection">Mímica</a>
       <a href="#roleta">Roleta</a>
-      <a href="#addSection">Adicionar lembrança</a>
     </nav>
-    <button type="button" id="presentBtn" aria-label="Modo TV / apresentação">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8"/></svg>
-      Modo TV
-    </button>
     <button type="button" id="menu-trigger" aria-controls="site-nav" aria-expanded="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg>Menu
     </button>
@@ -251,9 +241,9 @@ html{scroll-padding-top:calc(var(--nav-height) + 8px)}
   <div class="opening-inner">
     <div class="opening-kicker"><i aria-hidden="true"></i>Nossa história <span>·</span> 2026</div>
     <h1 id="couple-title"><span>Filipe</span> <em>&amp;</em> <span>Thati</span></h1>
-    <p>Um ano de pequenos instantes, grandes sentimentos e lembranças que merecem ficar.</p>
+    <p>Uma rodada de mímica para rir juntos. Um giro na roleta para conversar sobre o nosso ano.</p>
     <div class="opening-actions">
-      <a href="#memories" class="opening-main">Relembrar nosso ano
+      <a href="#mimeSection" class="opening-main">Jogar mímica
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
       </a>
       <a href="#roleta" class="opening-game">
@@ -266,16 +256,6 @@ html{scroll-padding-top:calc(var(--nav-height) + 8px)}
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M4 10a8.5 8.5 0 1 1 .8 7"/></svg>Rever abertura
   </button>
 </section>
-<section class="section wrap" id="monthsSection">
-<div class="section-head"><div><div class="eyebrow">Capítulo por capítulo</div><h2>Doze meses, tantas histórias.</h2><p>Escolha um mês para encontrar as lembranças.</p></div></div>
-<div class="months" id="months"></div>
-</section>
-<section class="section wrap" id="memories">
-<div class="section-head"><div><div class="eyebrow">Álbum do casal</div><h2 id="galleryTitle">Nossas lembranças</h2><p id="galleryDesc">Fotos e vídeos que fizeram 2026 ser nosso.</p></div></div>
-<div class="toolbar"><button class="btn" onclick="document.querySelector('#addSection').scrollIntoView()">＋ Adicionar lembrança</button><button class="btn ghost" id="allBtn">Ver o ano inteiro</button></div>
-<div class="gallery" id="gallery"><div class="empty">As lembranças adicionadas aparecerão aqui. 💛</div></div>
-</section>
-
 <section class="section wrap" id="mimeSection">
 <div class="section-head"><div><div class="eyebrow">Hora de rir juntos</div><h2>Desafio da mímica.</h2><p>Escolham um tema, sorteiem uma palavra e tentem fazer o outro adivinhar sem falar!</p></div></div>
 <div class="mime-panel">
@@ -387,52 +367,11 @@ html{scroll-padding-top:calc(var(--nav-height) + 8px)}
     </div>
   </dialog>
 </section>
-
-<section class="section wrap" id="addSection">
-<div class="eyebrow">Esse espaço é de vocês</div><h2>Guardar uma lembrança.</h2><p>Adicione fotos e vídeos direto deste aparelho. Eles ficam guardados neste navegador, sem precisar de conta ou assinatura.</p>
-<form class="form" id="memoryForm">
-<label class="wide">Foto ou vídeo<input id="file" type="file" accept="image/*,video/*" required></label>
-<label>Data da lembrança<input id="date" type="date" required></label>
-<label>Título<input id="title" maxlength="70" placeholder="Um dia que ficou na memória"></label>
-<label class="wide">Legenda<textarea id="caption" maxlength="240" placeholder="O que tornou esse momento especial?"></textarea></label>
-<div class="wide"><button class="btn" type="submit">Guardar no nosso álbum</button></div>
-</form>
-<p class="note">Dica: para a TV, abra este site no notebook e conecte por HDMI. As mídias adicionadas neste navegador não são enviadas ao GitHub nem sincronizadas automaticamente com outros aparelhos. Para lembranças permanentes em todos os dispositivos, coloquem os arquivos na pasta <b>media</b> do projeto e atualizem a página.</p>
-</section>
 </main>
 <footer class="footer wrap"><div class="eyebrow">E a história continua</div><div class="big">Não precisamos de um ano perfeito. Só queremos continuar escolhendo viver a vida lado a lado.</div><div>Com carinho, para nós dois. ✦</div></footer>
-<div class="slideshow" id="slideshow"><button class="btn ghost" id="exitShow" style="position:absolute;top:18px;right:18px">Sair ✕</button><div id="slideStage"></div><div class="slide-caption" id="slideCaption"></div><div class="slide-controls"><button id="prevSlide">← Anterior</button><span class="slide-count" id="slideCount">0 / 0</span><button id="nextSlide">Próxima →</button><button id="pauseShow">Pausar</button></div><p class="note">Use ← e → para navegar · Espaço para pausar · Esc para sair</p></div><div class="modal" id="viewer"><button class="btn" id="closeViewer">Fechar ✕</button><div id="viewerContent"></div></div><div class="toast" id="toast" role="status"></div>
+<div class="toast" id="toast" role="status"></div>
 <script>
-const monthNames=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-let selectedMonth='all', db, showItems=[], showIndex=0, showTimer=null, showPaused=false;
-const request=indexedDB.open('nossa-historia-2026',1);
-request.onupgradeneeded=()=>request.result.createObjectStore('memories',{keyPath:'id',autoIncrement:true});
-request.onsuccess=()=>{db=request.result;render()};
-request.onerror=()=>notify('Não foi possível abrir o álbum neste navegador.');
 function notify(msg){const t=document.querySelector('#toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2800)}
-function tx(mode='readonly'){return db.transaction('memories',mode).objectStore('memories')}
-function renderMonths(){document.querySelector('#months').innerHTML=monthNames.map((m,i)=>'<button class="month '+(selectedMonth===i?'active':'')+'" data-month="'+i+'"><strong>'+m+'</strong><small>CAPÍTULO '+String(i+1).padStart(2,'0')+'</small></button>').join('');document.querySelectorAll('[data-month]').forEach(b=>b.onclick=()=>{selectedMonth=Number(b.dataset.month);render()})}
-renderMonths();
-let fixedMemories=[];if(location.protocol!=='file:')fetch('./media/memories.json').then(r=>r.ok?r.json():[]).then(data=>{fixedMemories=Array.isArray(data)?data.map((x,i)=>({...x,id:'fixed-'+i,fixed:true})):[];render()}).catch(()=>{});
-function render(){if(!db)return;renderMonths();tx().getAll().onsuccess=e=>{const all=[...fixedMemories,...e.target.result].sort((a,b)=>a.date.localeCompare(b.date));const items=selectedMonth==='all'?all:all.filter(x=>new Date(x.date+'T12:00:00').getMonth()===selectedMonth);document.querySelector('#galleryTitle').textContent=selectedMonth==='all'?'Nossas lembranças':monthNames[selectedMonth];document.querySelector('#galleryDesc').textContent=items.length+' lembrança(s) guardada(s)';const g=document.querySelector('#gallery');if(!items.length){g.innerHTML='<div class="empty">Ainda não há lembranças por aqui. Que tal adicionar a primeira? 💛</div>';return}g.innerHTML=items.map(x=>'<article class="item"><div class="media" data-id="'+x.id+'">'+((x.type==='video'||x.type.startsWith('video/'))?'<video src="'+(x.url||x.src)+'" muted playsinline></video>':'<img src="'+(x.url||x.src)+'" alt="'+escapeHtml(x.title||'')+'">')+'</div><div class="meta"><time>'+formatDate(x.date)+'</time><h3>'+escapeHtml(x.title||'Um momento nosso')+'</h3><p>'+escapeHtml(x.caption||'')+'</p>'+(x.fixed?'':'<button class="note" data-delete="'+x.id+'">Remover</button>')+'</div></article>').join('');g.querySelectorAll('[data-id]').forEach(el=>el.onclick=()=>openViewer(items.find(x=>String(x.id)===el.dataset.id)));g.querySelectorAll('[data-delete]').forEach(el=>el.onclick=()=>{if(confirm('Remover esta lembrança deste navegador?'))tx('readwrite').delete(Number(el.dataset.delete)).onsuccess=render()})}}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function formatDate(s){return new Date(s+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'})}
-document.querySelector('#memoryForm').onsubmit=e=>{e.preventDefault();const file=document.querySelector('#file').files[0];if(!file)return;if(file.size>150*1024*1024){notify('Esse arquivo passa de 150 MB. Escolha um arquivo menor.');return}const reader=new FileReader();reader.onload=()=>{const date=document.querySelector('#date').value;tx('readwrite').add({date,title:document.querySelector('#title').value,caption:document.querySelector('#caption').value,type:file.type,url:reader.result}).onsuccess=()=>{e.target.reset();selectedMonth=new Date(date+'T12:00:00').getMonth();render();notify('Lembrança guardada neste aparelho!');document.querySelector('#memories').scrollIntoView()}};reader.readAsDataURL(file)};
-function openViewer(x){const c=document.querySelector('#viewerContent');c.innerHTML=x.type.startsWith('video/')?'<video src="'+x.url+'" controls autoplay playsinline></video>':'<img src="'+x.url+'" alt="">';document.querySelector('#viewer').classList.add('open')}
-document.querySelector('#closeViewer').onclick=()=>{document.querySelector('#viewer').classList.remove('open');document.querySelector('#viewerContent').innerHTML=''};
-document.querySelector('#allBtn').onclick=()=>{selectedMonth='all';render()};
-function closeShow(){document.querySelector('#slideshow').classList.remove('open');clearTimeout(showTimer);showTimer=null;const v=document.querySelector('#slideStage video');if(v)v.pause();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
-function drawSlide(){if(!showItems.length)return;const x=showItems[showIndex],src=x.url||x.src;const stage=document.querySelector('#slideStage');stage.innerHTML=(x.type==='video'||x.type.startsWith('video/'))?'<video class="slide-media" src="'+src+'" controls autoplay playsinline></video>':'<img class="slide-media" src="'+src+'" alt="">';document.querySelector('#slideCaption').innerHTML='<div class="eyebrow">'+formatDate(x.date)+'</div><h2>'+escapeHtml(x.title||'Um momento nosso')+'</h2><p>'+escapeHtml(x.caption||'')+'</p>';document.querySelector('#slideCount').textContent=(showIndex+1)+' / '+showItems.length;clearTimeout(showTimer);const video=stage.querySelector('video');if(video){video.onended=nextSlide}else if(!showPaused){showTimer=setTimeout(nextSlide,7000)}}
-function nextSlide(){if(!showItems.length)return;showIndex=(showIndex+1)%showItems.length;drawSlide()}
-function prevSlide(){if(!showItems.length)return;showIndex=(showIndex-1+showItems.length)%showItems.length;drawSlide()}
-function startShow(){if(!db)return;tx().getAll().onsuccess=e=>{showItems=[...fixedMemories,...e.target.result].sort((a,b)=>a.date.localeCompare(b.date));if(!showItems.length){notify('Adicione algumas fotos ou vídeos antes da apresentação.');return}showIndex=0;showPaused=false;document.querySelector('#pauseShow').textContent='Pausar';document.querySelector('#slideshow').classList.add('open');drawSlide();if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})}}
-document.querySelector('#presentBtn').onclick=startShow;
-document.querySelector('#exitShow').onclick=closeShow;
-document.querySelector('#nextSlide').onclick=nextSlide;
-document.querySelector('#prevSlide').onclick=prevSlide;
-document.querySelector('#pauseShow').onclick=()=>{showPaused=!showPaused;document.querySelector('#pauseShow').textContent=showPaused?'Continuar':'Pausar';const v=document.querySelector('#slideStage video');if(v){if(showPaused)v.pause();else v.play().catch(()=>{})}else if(!showPaused)drawSlide();else clearTimeout(showTimer)};
-document.addEventListener('keydown',e=>{if(!document.querySelector('#slideshow').classList.contains('open'))return;if(e.key==='Escape')closeShow();if(e.key==='ArrowRight')nextSlide();if(e.key==='ArrowLeft')prevSlide();if(e.code==='Space'){e.preventDefault();document.querySelector('#pauseShow').click()}});
-
 
 const mimeDecks={'Misturado':['Fazer café','Andar de bicicleta','Escovar os dentes','Perder o ônibus','Dançar forró','Tirar uma selfie','Montar uma barraca','Procurar a chave','Tomar chuva','Apagar uma vela','Fazer uma ligação','Abrir um presente'],'Animais':['Pinguim','Macaco','Girafa','Caranguejo','Canguru','Gato assustado','Cachorro pedindo carinho','Galinha botando ovo','Sapo pulando','Elefante','Preguiça','Pavão'],'Profissões':['Bombeiro','Professor','Cozinheiro','Fotógrafo','Dentista','Astronauta','Cabeleireiro','Pescador','Dançarino','Médico','Jardineiro','Garçom'],'Objetos':['Guarda-chuva','Liquidificador','Escova de cabelo','Ventilador','Controle remoto','Mala de viagem','Relógio','Óculos escuros','Secador de cabelo','Violão','Cadeira de balanço','Chave'],'Ações':['Fugir de uma abelha','Pisar em algo gelado','Amarrar o cadarço','Carregar muitas sacolas','Cantar no chuveiro','Tentar abrir um pote','Surfar numa onda','Fazer musculação','Montar um móvel','Pegar no sono','Soltar pipa','Derrubar pipoca'],'Filmes e séries':['Titanic','Harry Potter','Homem-Aranha','Divertida Mente','O Rei Leão','Procurando Nemo','Stranger Things','Round 6','Wandinha','Jurassic Park','Toy Story','Missão Impossível'],'Sentimentos':['Alegria','Vergonha','Ciúme','Surpresa','Medo de barata','Ansiedade antes de uma viagem','Orgulho','Saudade','Paixão','Confusão','Alívio','Sono'],'Vida a dois':['Primeiro encontro','Pedido de namoro','Escolher um filme por uma hora','Disputar o controle da TV','Tirar foto de casal','Preparar jantar juntos','Dançar na sala','Fazer as pazes','Montar uma viagem','Acordar atrasado','Escolher o que pedir para comer','Abraço de Ano-Novo'],'Ano de 2026':['Uma conquista','Uma viagem marcante','Uma comida que virou favorita','Um dia de muita chuva','Uma comemoração','Uma foto engraçada','Uma meta realizada','Um passeio a dois','Uma surpresa','Uma música que marcou o ano','Uma lembrança inesquecível','A contagem regressiva da virada']};
 let mimeTheme='Misturado',mimeUsed={},mimeTime=60,mimeInterval=null,mimeScores=[0,0];
