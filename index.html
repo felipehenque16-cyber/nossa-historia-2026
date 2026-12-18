@@ -336,6 +336,162 @@ body:has(dialog[open]){overflow:hidden}
   .duet-actions{gap:9px}
   .duet-actions .btn{font-size:13px;gap:8px}
 }
+/* As cartas que aparecem entre as perguntas. */
+#surprise{width:min(430px,92vw);max-height:90dvh;border:1px solid #e1b88685;border-radius:24px;padding:0;color:var(--paper);background:radial-gradient(ellipse at top,#5e2e3a,#2a191c 78%);box-shadow:0 25px 85px #0008}
+#surprise::backdrop{background:#0e0709bf;backdrop-filter:blur(8px)}
+#surprise[open]{animation:rise .35s ease-out}
+.surprise-body{text-align:center;padding:34px clamp(22px,5vw,38px) 22px}
+#surprise .envelope{width:136px;height:auto;stroke:none}
+#surprise-label{margin:16px 0 0;font-size:11px}
+#surprise-text{font:400 clamp(24px,2.3vw,30px)/1.24 Georgia,serif;letter-spacing:-.02em;text-wrap:balance;margin:22px 0 30px}
+#surprise form{display:grid;gap:4px}
+#surprise .wheel-link{min-height:44px}
+
+/* Palpites */
+.guess-board{display:grid;grid-template-columns:47% minmax(0,1fr);border:1px solid #e3bd7938;border-radius:24px;overflow:hidden;background:linear-gradient(120deg,#252328,#191819);box-shadow:0 24px 64px -30px #000b;scroll-margin-top:15px;scroll-margin-bottom:16px}
+.guess-table{min-height:470px;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 46% 45%,#42385b,#201e36 56%,#131424);border-right:1px solid var(--line)}
+.guess-table .sky{color:#efcd90}
+.guess-pair{width:88%;display:flex;align-items:center;justify-content:center;container-type:inline-size}
+.guess-card{--foil:#f7d397;position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;gap:5%;width:43%;aspect-ratio:.67;border:1px solid #ffd590;border-radius:8%;color:var(--foil);text-align:center;box-shadow:0 2px 0 #b58750,0 4px 0 #392833,0 19px 24px #0805117d,inset 0 0 22px #0003;transition:transform .55s cubic-bezier(.19,.77,.3,1),filter .4s}
+.guess-card::before,.guess-card::after{content:"";position:absolute;pointer-events:none;border-radius:6%;inset:4%;border:1px solid #ffd5939c;z-index:-1}
+.guess-card::after{inset:6%;border:1px dashed #ffd59357}
+.sun-card{background:linear-gradient(145deg,#86424c,#682633 56%,#481e2c);transform:translate(-1%,1%) rotate(-12deg)}
+.moon-card{background:linear-gradient(145deg,#3b4d70,#253653 50%,#151c35);transform:translate(-4%,1%) rotate(11deg)}
+.guess-card span{width:80%;font:italic clamp(14px,5cqw,24px)/1.2 Georgia,serif;overflow-wrap:anywhere}
+.guess-card strong{color:#fff4df;font:400 clamp(16px,5.5cqw,25px)/1.05 Georgia,serif;width:84%;text-wrap:balance;overflow-wrap:anywhere;letter-spacing:-.025em}
+#palpites .emblem{width:68%;height:auto;stroke-width:1;filter:drop-shadow(0 2px 8px #ffd09324)}
+.guess-board[data-stage=pick] .moon-card,.guess-board[data-stage=guess] .sun-card{filter:brightness(.76)}
+.guess-board[data-stage=pick] .sun-card{transform:translate(-1%,-6%) rotate(-10deg);z-index:1}
+.guess-board[data-stage=guess] .moon-card{transform:translate(-4%,-6%) rotate(9deg)}
+.guess-board[data-stage=reveal] .guess-card{transform:rotate(0);margin:0 2%;width:46%;gap:4%;animation:showcard .52s ease-out}
+#guess-board[data-stage=reveal] .emblem{width:36%}
+.guess-board[data-stage=reveal] span[id$="-person"]{font:500 clamp(12px,3.4cqw,16px)/1.2 var(--sans)}
+@keyframes showcard{from{transform:perspective(600px) rotateY(85deg);opacity:.35}}
+.guess-play{min-width:0;padding:clamp(30px,3.8vw,54px) clamp(28px,4vw,54px);align-self:center}
+.guess-count{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#guess-score{color:#dfd2c2;font:14px/1.5 var(--sans)}
+#guess-strip{display:flex;gap:5px;margin:13px 0 34px}
+#guess-strip i{height:3px;border-radius:3px;background:#fff1da22;flex:1}
+#guess-strip .now{background:#f1d292}
+#guess-strip .hit{background:#90d1ba}
+#guess-strip .miss{background:#ce8596}
+.guess-copy{min-width:0;outline:none;overflow-wrap:anywhere}
+#guess-person{color:var(--gold);font:15px/1.45 var(--sans)}
+#guess-prompt{font:400 clamp(30px,3vw,41px)/1.11 Georgia,serif;letter-spacing:-.035em;text-wrap:balance;margin:10px 0 0}
+#guess-note{font:16px/1.5 var(--sans);color:var(--muted);max-width:39ch;text-wrap:pretty;margin:16px 0 0}
+#guess-options:not(:empty){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+#guess-options button{display:flex;align-items:center;gap:12px;min-height:65px;text-align:left;background:#ffffff04;border:1px solid #f6d89b40;border-radius:16px;color:var(--paper);font:15px/1.35 var(--sans);padding:12px 15px;transition:border-color .2s,background-color .2s}
+#guess-options button span{display:grid;place-items:center;width:28px;height:28px;flex:none;background:#e6bf810f;border:1px solid #e6bf8136;border-radius:50%;color:var(--gold);font:14px Georgia,serif}
+@media(hover:hover){
+  #guess-options button:hover{border-color:#e9c78dbb;background-color:#f6d89b0b}
+  #guess-options button:hover span{background-color:var(--champagne);color:#231c1a}
+}
+#guess-options button:active{border-color:var(--gold)}
+.guess-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px}
+.guess-actions:has(.btn:not([hidden])){margin-top:28px}
+#guess-next{overflow-wrap:anywhere;max-width:100%}
+#guess-end{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+@media(min-width:851px) and (max-width:1020px){
+  .guess-board{grid-template-columns:44% minmax(0,1fr)}
+  .guess-play{padding-inline:23px}
+  #guess-options button{font-size:14px;padding:10px;gap:8px}
+}
+@media(max-width:850px){
+  #palpites .section-head{display:block}
+  .guess-board{display:block;border-radius:20px}
+  .guess-table{min-height:0;height:clamp(195px,55vw,268px);border-right:none;border-bottom:1px solid var(--line)}
+  .guess-pair{width:min(75vw,344px)}
+  .guess-card{width:43%;aspect-ratio:.73}
+  #guess-board[data-stage=reveal] .guess-pair{width:min(86vw,390px)}
+  .guess-board[data-stage=reveal] .guess-card{aspect-ratio:.87}
+  #guess-board[data-stage=reveal] .emblem{width:25%}
+  .guess-board[data-stage=reveal] span[id$="-person"]{font-size:12px}
+  .guess-play{padding:22px clamp(16px,5vw,30px) 26px}
+  #guess-strip{margin:10px 0 21px}
+  #guess-prompt{font-size:clamp(25px,6.8vw,32px)}
+  #guess-person,#guess-score{font-size:13px}
+  #guess-options:not(:empty){gap:9px;margin-top:20px}
+  #guess-options button{font-size:14px;gap:8px;padding:10px;min-height:60px}
+  #guess-options button span{width:23px;height:23px;font-size:12px}
+  #guess-note{font-size:15px}
+  .guess-actions{justify-content:center}
+  #guess-next{width:100%}
+}
+@media(max-width:385px){
+  #guess-options button{font-size:13px;gap:5px;padding:9px 7px;overflow-wrap:anywhere}
+  #guess-options button span{display:none}
+  #guess-options button{justify-content:center;text-align:center}
+}
+/* Encerramento */
+.finale{text-align:center;padding:clamp(64px,10vh,120px) 0 68px;background:radial-gradient(ellipse at center,#b27a2812,transparent 68%)}
+#final .rings{width:208px;height:auto;color:var(--gold);stroke-width:1.2}
+.finale h2{margin-top:25px}
+.finale p{max-width:39ch;text-wrap:balance;margin:24px auto 0;color:#d8c7b0;font:clamp(18px,2vw,24px)/1.55 Georgia,serif}
+.final-buttons{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:35px 0 56px}
+.final-buttons .wheel-secondary{padding:12px 22px;min-height:48px}
+.finale .eyebrow{font-size:11px;color:#c2a579}
+#film{width:100%;max-width:none;height:100%;max-height:none;inset:0;margin:0;padding:0;border:0;background:#090909;color:var(--paper);overscroll-behavior:contain}
+#film::backdrop{background:#090909}
+.film-scene{display:grid;isolation:isolate;grid-template-rows:auto 1fr auto;position:relative;min-height:100%;padding:max(24px,env(safe-area-inset-top)) var(--edge) max(30px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 40%,#2f2114,#0e0b09 76%)}
+.film-portraits{position:absolute;inset:0 0 0 40%;z-index:-1;isolation:isolate;opacity:1;transition:opacity 1.45s}
+.film-portraits img,.film-portraits::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film-portraits .kiss{object-position:33% top}
+.film-portraits .hug{object-position:68% top;opacity:0;transition:opacity 1.6s}
+.film-portraits::after{content:"";background:linear-gradient(90deg,#0e0b09,#0e0b098c 18%,transparent 45%),linear-gradient(0deg,#090807f5,transparent 36%,transparent 90%,#09080742)}
+.film-scene:not([data-frame="0"]) .hug{opacity:1}
+.film-scene:is([data-frame="2"],[data-frame="3"]) .film-portraits{opacity:.16}
+.film-scene:is([data-frame="0"],[data-frame="1"]){background:#0e0b09}
+.film-top,.film-controls{display:flex;align-items:center;gap:12px}
+.film-top{justify-content:space-between}
+#film-label{font:11px/1.5 var(--sans);color:var(--gold);letter-spacing:.25em;text-transform:uppercase}
+#film-label i{margin-inline:5px}
+#film-close{background:#09080677}
+#film-close svg{width:20px;stroke:currentColor;stroke-linecap:round;stroke-width:1.6}
+.film-lines{align-self:center;display:grid;align-items:center;padding:25px 0}
+.film-lines p{grid-area:1/1;max-width:47%;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s;font:400 clamp(36px,4.4vw,78px)/1.16 Georgia,serif;letter-spacing:-.035em;margin:0;text-wrap:balance;text-shadow:0 2px 22px #0009}
+.film-lines p[aria-hidden=false]{opacity:1;visibility:visible;transition:opacity 1.35s .65s,visibility 0s .65s}
+.film-lines em{color:#ebc586}
+.film-lines p:nth-child(n+3){text-align:center;max-width:min(100%,23ch);justify-self:center}
+.film-lines p:nth-child(3){font-size:clamp(32px,4.1vw,68px)}
+.film-lines p:last-child{font-size:clamp(44px,7.5vw,112px)}
+.film-lines small{display:block;margin-top:26px;font:italic clamp(20px,2.2vw,34px)/1.35 Georgia,serif;color:#e1cdb3;letter-spacing:0}
+.film-controls{flex-wrap:wrap;gap:10px;font:14px var(--sans)}
+.film-controls button{background:#0b080649}
+#film-home{color:var(--gold);text-underline-offset:5px;padding:10px}
+#film-time{margin-left:auto;font:13px var(--sans);color:#dacfbf;font-variant-numeric:tabular-nums}
+.film-progress{height:2px;background:#f1d7b02e;overflow:hidden;margin-top:18px}
+#film-bar{display:block;height:100%;transform-origin:left;background:var(--gold)}
+#film-notice:not(:empty){margin-top:12px;color:var(--paper);font:14px/1.5 var(--sans)}
+@media(max-aspect-ratio:6/5){
+  .film-scene{padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(22px,env(safe-area-inset-bottom))}
+  .film-portraits{inset:0 0 auto;height:min(57svh,80vw)}
+  .film-portraits .kiss{object-position:27% top}
+  .film-portraits .hug{object-position:74% top}
+  .film-portraits::after{background:linear-gradient(0deg,#0e0b09 0%,transparent 28%,transparent 79%,#0a0704b0)}
+  .film-lines p{max-width:100%;font-size:clamp(26px,6.4vw,44px);text-align:center;justify-self:center}
+  .film-lines p:nth-child(-n+2){padding-top:min(42svh,63vw)}
+  .film-lines p:nth-child(3){font-size:clamp(25px,5.8vw,44px)}
+  .film-lines p:last-child{font-size:clamp(38px,11vw,83px)}
+  .film-scene:is([data-frame="2"],[data-frame="3"]) .film-portraits{opacity:.1}
+  .film-controls button{font-size:13px;padding:9px 13px}
+}
+@media(max-width:500px){
+  .final-buttons{display:grid;max-width:260px;margin-inline:auto}
+  #film-label{letter-spacing:.17em;font-size:10px}
+  #film-time{font-size:11px}
+  .film-controls{gap:7px}
+}
+@media(max-height:510px) and (orientation:landscape){
+  .film-scene{padding-block:10px 14px}
+  .film-lines{padding:10px 0}
+  .film-lines p,.film-lines p:nth-child(3){font-size:clamp(21px,4.3vw,31px)}
+  .film-progress{margin-top:8px}
+  .film-portraits{inset:0 0 0 38%;height:auto}
+  .film-portraits .hug{object-position:68% top}
+  .film-portraits .kiss{object-position:34% top}
+  .film-portraits::after{background:linear-gradient(90deg,#0e0b09,#0e0b0999 18%,transparent 45%),linear-gradient(0deg,#090807db,transparent 32%)}
+  .film-lines p:nth-child(-n+2){padding:0;max-width:48%;justify-self:start;text-align:left}
+}
 </style>
 </head>
 <body>
@@ -346,6 +502,8 @@ body:has(dialog[open]){overflow:hidden}
       <a href="#inicio" aria-current="location">Início</a>
       <a href="#roleta">Roleta</a>
       <a href="#entre-nos">Entre nós</a>
+      <a href="#palpites">Palpites</a>
+      <a href="#final">Encerramento</a>
     </nav>
     <button type="button" id="menu-trigger" aria-controls="site-nav" aria-expanded="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg>Menu
@@ -361,15 +519,19 @@ body:has(dialog[open]){overflow:hidden}
   <div class="opening-inner">
     <div class="opening-kicker"><i aria-hidden="true"></i>Nossa história <span>·</span> 2026</div>
     <h1 id="couple-title"><span>Filipe</span> <em>&amp;</em> <span>Thati</span></h1>
-    <p>Um giro pelo nosso ano e 24 perguntas só sobre nós dois.</p>
+    <p>Um giro pelo nosso ano, 24 perguntas a dois e um desafio pra ver quem conhece melhor o outro.</p>
     <div class="opening-actions">
       <a href="#roleta" class="opening-main">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/><circle cx="12" cy="12" r="3" fill="#e5c287"/></svg>
-        Roleta de fim de ano
+        Roleta
       </a>
       <a href="#entre-nos" class="opening-game">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5l-6 5Z"/><path d="M12 14s-4-2.5-4-5a2.1 2.1 0 0 1 4-1 2.1 2.1 0 0 1 4 1c0 2.5-4 5-4 5Z"/></svg>
-        Perguntas a dois
+        Entre nós
+      </a>
+      <a href="#palpites" class="opening-game">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="5" width="12" height="17" rx="2" transform="rotate(10 15 13)"/><path d="m6 18-3-1a2 2 0 0 1-1-2L5 4a2 2 0 0 1 2-1l6 1m2 6v6m-3-3h6"/></svg>
+        Palpites
       </a>
     </div>
   </div>
@@ -514,7 +676,7 @@ body:has(dialog[open]){overflow:hidden}
       <div class="eyebrow game-label">02 <i></i> Perguntas a dois</div>
       <h2 id="duet-title">Entre <em>nós</em></h2>
     </div>
-    <p class="duet-guide">Leiam a pergunta em voz alta. A cada carta, vocês trocam de papel.</p>
+    <p class="duet-guide">Leiam em voz alta e troquem de papel a cada pergunta. Entre as cartas, tem surpresa!</p>
   </div>
   <div class="duet-board">
     <div class="duet-photo">
@@ -546,9 +708,152 @@ body:has(dialog[open]){overflow:hidden}
       </div>
     </div>
   </div>
+  <dialog id="surprise" aria-labelledby="surprise-label" aria-describedby="surprise-text">
+    <div class="surprise-body">
+      <svg class="envelope" aria-hidden="true" viewBox="0 0 160 108">
+        <path d="M20 42 77 4q3-2 6 0l57 38v58H20Z" fill="#5e3636" stroke="#deb77d"/>
+        <path d="M31 58V20h98v38L80 85Z" fill="#fbe6c0" stroke="#bc965d"/>
+        <path d="M37 58V26h86v32" fill="none" stroke="#cfa667"/>
+        <path d="M80 57S67 48 67 41c0-6 9-8 13-2 4-6 13-4 13 2 0 7-13 16-13 16" fill="#a24657"/>
+        <path d="m20 42 60 36 60-36v58H20Z" fill="#82424e" stroke="#e1b77a"/>
+        <path d="m20 100 60-36 60 36Z" fill="#693343" stroke="#e1b77a"/>
+        <circle cx="80" cy="74" r="11" fill="#d2a467" stroke="#f8d792"/>
+        <path fill="#622d36" d="m80 66 2 6 5 2-5 2-2 6-2-6-5-2 5-2Z"/>
+        <path fill="#ffdd9d" d="m12 21 2 8 6 2-6 2-2 8-2-8-6-2 6-2Zm130-12 2 8 6 2-6 2-2 8-2-8-6-2 6-2Z"/>
+      </svg>
+      <h3 class="eyebrow" id="surprise-label">Carta surpresa</h3>
+      <p id="surprise-text"></p>
+      <form method="dialog">
+        <button type="submit" class="btn" value="done">Feito! Próxima carta</button>
+        <button type="submit" class="wheel-link" value="pass">Pular surpresa</button>
+      </form>
+    </div>
+  </dialog>
 </section>
+
+<section id="palpites" class="section wrap" aria-labelledby="guess-title">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow game-label">03 <i></i> Jogo de palpites</div>
+      <h2 id="guess-title">Será que <em>me conhece?</em></h2>
+    </div>
+    <p class="duet-guide">Um escolhe em segredo. O outro tenta adivinhar. Depois, vocês revelam juntos.</p>
+  </div>
+  <div class="guess-board" id="guess-board" data-stage="pick">
+    <div class="guess-table">
+      <svg aria-hidden="true" class="sky" viewBox="0 0 600 540" preserveAspectRatio="xMidYMid slice">
+        <path fill="url(#night-sky)" d="M0 0h600v540H0z"/>
+        <g fill="none" stroke="currentColor" stroke-width=".7" opacity=".37">
+          <circle cx="300" cy="270" r="215" stroke-dasharray="2 8"/>
+          <circle cx="300" cy="270" r="205"/>
+          <path d="M-50 175Q240-76 648 270M-30 330Q340 646 635 305"/>
+        </g>
+        <use href="#twinkle" transform="translate(130 100)"/>
+        <use href="#twinkle" transform="translate(476 125) scale(1.3)"/>
+        <use href="#twinkle" transform="translate(83 392) scale(.75)"/>
+        <use href="#twinkle" transform="translate(446 453)"/>
+      </svg>
+      <div class="guess-pair">
+        <div class="guess-card sun-card" id="sun-card">
+          <svg aria-hidden="true" class="emblem" viewBox="0 0 152 152">
+            <defs>
+              <g id="sunbeam"><path d="M76 6 79 37 76 42 73 37Z" fill="currentColor" stroke="none"/><path d="m85 35 6-19"/><circle cx="89" cy="11" r="1"/></g>
+              <g id="rays"><use href="#sunbeam"/><use href="#sunbeam" transform="rotate(22.5 76 76)"/><use href="#sunbeam" transform="rotate(45 76 76)"/><use href="#sunbeam" transform="rotate(67.5 76 76)"/></g>
+            </defs>
+            <use href="#rays"/><use href="#rays" transform="rotate(90 76 76)"/><use href="#rays" transform="rotate(180 76 76)"/><use href="#rays" transform="rotate(270 76 76)"/>
+            <circle cx="76" cy="76" r="32"/><circle cx="76" cy="76" r="28" stroke-dasharray="1 3"/>
+            <path d="M76 57q0 19 17 19-17 0-17 19 0-19-17-19 17 0 17-19Z" fill="currentColor"/>
+          </svg>
+          <span id="sun-person"></span>
+          <strong id="sun-answer" hidden></strong>
+        </div>
+        <div class="guess-card moon-card" id="moon-card">
+          <svg aria-hidden="true" class="emblem" viewBox="0 0 152 152">
+            <circle cx="76" cy="76" r="65" stroke-dasharray="1 5"/>
+            <path d="M76 22a54 54 0 1 0 50 75A49 49 0 0 1 76 22Z" fill="currentColor" fill-opacity=".18"/>
+            <path d="M69 26a51 51 0 0 0 52 73M62 30a56 56 0 0 0 52 74M55 36a61 61 0 0 0 51 72"/>
+            <use href="#twinkle" transform="translate(92 61) scale(2)"/>
+            <use href="#twinkle" transform="translate(117 78) scale(.65)"/>
+            <use href="#twinkle" transform="translate(106 34) scale(.6)"/>
+            <circle cx="78" cy="79" r="1.5"/><circle cx="119" cy="54" r="1"/>
+          </svg>
+          <span id="moon-person"></span>
+          <strong id="moon-answer" hidden></strong>
+        </div>
+      </div>
+    </div>
+    <div class="guess-play">
+      <div class="guess-count">
+        <span class="eyebrow" id="guess-number"></span>
+        <span id="guess-score"></span>
+      </div>
+      <div id="guess-strip" aria-hidden="true"></div>
+      <div class="guess-copy" tabindex="-1" id="guess-copy" aria-labelledby="guess-person guess-prompt guess-note" role="group">
+        <div id="guess-person"></div>
+        <h3 id="guess-prompt"></h3>
+        <p id="guess-note"></p>
+      </div>
+      <div id="guess-options"></div>
+      <div class="guess-actions">
+        <button type="button" id="guess-next" class="btn" hidden></button>
+        <a href="#final" id="guess-end" class="wheel-link" hidden>Ver encerramento →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap finale" id="final" aria-labelledby="final-title">
+  <svg viewBox="0 0 240 78" aria-hidden="true" class="rings">
+    <path d="M10 43h48m124 0h48" opacity=".5"/>
+    <circle cx="104" cy="43" r="26"/><circle cx="136" cy="43" r="26"/>
+    <circle cx="104" cy="43" r="22" opacity=".6"/><circle cx="136" cy="43" r="22" opacity=".6"/>
+    <use href="#twinkle" transform="translate(120 12) scale(1.15)"/>
+    <use href="#twinkle" transform="translate(70 23) scale(.45)"/>
+    <use href="#twinkle" transform="translate(169 56) scale(.6)"/>
+  </svg>
+  <h2 id="final-title">E a história <em>continua…</em></h2>
+  <p>Não precisamos de um ano perfeito. Só queremos continuar escolhendo viver a vida lado a lado.</p>
+  <div class="final-buttons">
+    <button type="button" id="film-start" class="btn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg>
+      Assistir com música
+    </button>
+    <button type="button" class="wheel-secondary" id="film-silent">Ver sem música</button>
+  </div>
+  <div class="eyebrow">Filipe &amp; Thati · 2026</div>
+</section>
+<dialog id="film" aria-labelledby="film-label">
+  <div class="film-scene" id="film-scene" data-frame="0">
+    <div class="film-portraits" aria-hidden="true">
+      <img class="kiss" src="./media/entre-nos.webp?v=086314c4" alt="" decoding="async">
+      <img class="hug" src="./media/capa.webp" alt="" decoding="async">
+    </div>
+    <div class="film-top">
+      <span id="film-label">Nossa história <i>·</i> 2026</span>
+      <button type="button" id="film-close" aria-label="Fechar encerramento" class="circle-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>
+      </button>
+    </div>
+    <div class="film-lines" aria-live="polite" aria-atomic="true">
+      <p>Se eu pudesse voltar a um instante <em>nosso…</em></p>
+      <p>Seria só pra ficar mais um pouquinho <em>nesse abraço.</em></p>
+      <p>De todas as coisas que aconteceram em 2026, minha favorita continua sendo <em>dividir a vida com você.</em></p>
+      <p>Filipe <em>&amp;</em> Thati<small>Com carinho, para nós dois.</small></p>
+    </div>
+    <div class="film-bottom">
+      <div class="film-controls">
+        <button type="button" id="film-play" class="wheel-secondary">Pausar</button>
+        <button type="button" id="film-mute" class="wheel-secondary">Silenciar</button>
+        <a href="#inicio" id="film-home" hidden>Voltar ao início</a>
+        <span id="film-time" aria-hidden="true"></span>
+      </div>
+      <div class="film-progress"><i id="film-bar"></i></div>
+      <div role="status" id="film-notice"></div>
+    </div>
+  </div>
+  <audio id="film-audio" preload="none" src="./media/para-nos.mp3"></audio>
+</dialog>
 </main>
-<footer class="footer wrap"><div class="eyebrow">E a história continua</div><div class="big">Não precisamos de um ano perfeito. Só queremos continuar escolhendo viver a vida lado a lado.</div><div>Com carinho, para nós dois. ✦</div></footer>
 <div class="toast" id="toast" role="status"></div>
 <script>
 let noticeTimer;
@@ -870,8 +1175,10 @@ function notify(msg) {
       return false;
     }
     error.hidden = true;
+    const changed = names.some((name, i) => name !== appState.coupleNames[i]);
     appState.coupleNames = names;
     refreshCardNames();
+    if (changed) refreshGuessNames();
     return true;
   }
 
@@ -1257,6 +1564,42 @@ function notify(msg) {
       }
       return order;
     };
+    // Uma surpresa entre blocos de perguntas, sem mudar a vez de quem joga.
+    const surprises = [
+      'Deem um abraço de 20 segundos. Quem soltar primeiro faz um elogio.',
+      'Recriem a pose da primeira foto que vocês tiraram juntos.',
+      'Escolham uma música e dancem juntos até o fim do refrão.',
+      'Cada um tem a vez de dizer três coisas que adora no outro.',
+      'Façam uma selfie tentando imitar o sorriso um do outro.',
+      'De mãos dadas, contem até três e digam uma comida que os dois amam.',
+      'Inventem um cumprimento secreto. Vale usar as mãos, o nariz e até o cotovelo.',
+      'Cada um escolhe um passeio de graça pra fazer a dois. Combinem um dia pra ir.',
+      'Olhem um para o outro por dez segundos sem rir. Quem rir primeiro escolhe a próxima música.',
+      'Façam um brinde a uma coisa pequenininha que deixou o ano de vocês melhor.'
+    ];
+    const surpriseDialog = byId('surprise');
+    function mixSurprises() {
+      const choices = surprises.map((_, i) => i);
+      return [2, 6, 11, 16, 21].map((n, i) => ({
+        at: n + (i === 0 ? 0 : Math.floor(Math.random() * 3)),
+        id: choices.splice(Math.floor(Math.random() * choices.length), 1)[0],
+        seen: false
+      }));
+    }
+    let extras = mixSurprises();
+    function validSurprises(list) {
+      return Array.isArray(list) && list.length === 5 &&
+        new Set(list.map(s => s?.id)).size === list.length &&
+        list.every((s,i) => s && Number.isInteger(s.at) && s.at > 0 && s.at < total &&
+          (!i || s.at > list[i-1].at) && Number.isInteger(s.id) && !!surprises[s.id] && typeof s.seen === 'boolean');
+    }
+    function showSurprise() {
+      const pick = extras.find(s => s.at === pos && !s.seen);
+      if (!pick) return;
+      pick.seen = true;
+      byId('surprise-text').textContent = surprises[pick.id];
+      surpriseDialog.showModal();
+    }
     let order = shuffle(true);
     let pos = 0;
     let first = 0;
@@ -1268,6 +1611,8 @@ function notify(msg) {
         pos = state.pos;
         order = state.order;
         first = state.first === 1 ? 1 : 0;
+        if (validSurprises(state.extras)) extras = state.extras;
+        else extras.forEach(item => { item.seen = item.at <= pos; });
       }
     } catch { /* É possível jogar mesmo sem armazenamento. */ }
     function turns() {
@@ -1286,7 +1631,7 @@ function notify(msg) {
         question.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
           { duration: 350, easing: 'ease-out' });
       }
-      try { localStorage.setItem(key, JSON.stringify({ order, pos, first })); } catch {}
+      try { localStorage.setItem(key, JSON.stringify({ order, pos, first, extras })); } catch {}
     }
     next.onclick = () => {
       if (pos === total - 1) {
@@ -1294,7 +1639,9 @@ function notify(msg) {
         order = shuffle();
         if (last === order[0]) [order[0], order[1]] = [order[1], order[0]];
         pos = 0;
+        extras = mixSurprises();
       } else pos++;
+      showSurprise();
       renderCard(true);
     };
     prev.onclick = () => {
@@ -1310,6 +1657,165 @@ function notify(msg) {
     renderCard();
     return turns;
   })();
+
+  // O gabarito desta rodada é a escolha de quem está com o celular.
+  const refreshGuessNames = (() => {
+    const bank = [
+      ['Como @ passaria uma sexta à noite?', ['Filme no sofá', 'Jantar fora', 'Música ao vivo', 'Jogo a dois'], 'Quando foi a última vez que vocês fizeram esse programa?'],
+      ['Se a viagem fosse amanhã, qual seria o destino de @?', ['Uma praia', 'Uma cabana', 'Uma cidade nova', 'Uma cachoeira'], 'Que lugar vocês gostariam de conhecer juntos?'],
+      ['Que mimo deixaria @ mais feliz hoje?', ['Um bilhete', 'Uma massagem', 'Um doce', 'Uma playlist'], 'Vale colocar a ideia em prática ainda hoje.'],
+      ['Qual lanche @ pediria agora?', ['Pizza', 'Hambúrguer', 'Açaí', 'Pastel'], 'E o que vocês pediriam pra dividir?'],
+      ['Qual seria o superpoder de @?', ['Voar', 'Voltar no tempo', 'Ler pensamentos', 'Teletransporte'], 'O que vocês fariam com esse poder por um dia?'],
+      ['Que foto @ colocaria na tela do celular?', ['Um beijo', 'Uma careta', 'Um passeio', 'Um abraço'], 'Qual foto de vocês merece sair do celular e ir pra parede?'],
+      ['Qual seria a primeira compra de @ ao ganhar na loteria?', ['Uma casa', 'Uma passagem', 'Um carro', 'Um presentão'], 'E qual seria o primeiro presente pro outro?'],
+      ['Qual mania combina mais com @?', ['Cantar no banho', 'Falar com a TV', 'Dormir no filme', 'Fazer mil fotos'], 'Qual mania de vocês virou piada interna?'],
+      ['Como @ começaria um domingo sem compromisso?', ['Mais uma soneca', 'Café na cama', 'Passeio ao sol', 'Música na sala'], 'O que dá pra combinar pro próximo domingo?'],
+      ['Qual doce @ escolheria pra dividir?', ['Pudim', 'Brigadeiro', 'Sorvete', 'Bolo de cenoura'], 'Quem ficaria com a última colherada?'],
+      ['O que @ levaria pra uma ilha deserta?', ['Um violão', 'Uma rede', 'Um livro', 'Um kit de pesca'], 'O que o outro levaria pra completar a mala?'],
+      ['Que aula @ faria por diversão?', ['Dança', 'Culinária', 'Fotografia', 'Cerâmica'], 'Qual dessas vocês fariam em dupla?'],
+      ['Qual filme @ escolheria pra hoje?', ['Comédia', 'Romance', 'Aventura', 'Suspense'], 'Qual filme vocês veriam juntos outra vez?'],
+      ['Qual paisagem @ pararia pra fotografar?', ['O nascer do sol', 'A lua no mar', 'Uma rua antiga', 'Luzes da cidade'], 'Que paisagem vocês já admiraram de mãos dadas?'],
+      ['Como @ mandaria um “tô com saudade”?', ['Uma música', 'Um áudio', 'Uma foto antiga', 'Uma figurinha'], 'Que música diz isso por vocês?'],
+      ['Que passeio @ escolheria pra comemorar uma data especial?', ['Piquenique', 'Show', 'Volta de carro', 'Jantar à luz de velas'], 'Que data vocês inventariam só pra comemorar de novo?']
+    ];
+    const key = 'palpites_2026_v1';
+    const rounds = 8;
+    const get = id => document.getElementById(id);
+    const board = get('guess-board');
+    const next = get('guess-next');
+    const options = get('guess-options');
+    const strip = get('guess-strip');
+    let stage, answer, guess;
+    let results = [];
+    function deal() {
+      const ids = bank.map((_, i) => i);
+      for (let i = ids.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [ids[i], ids[j]] = [ids[j], ids[i]];
+      }
+      return ids.slice(0, rounds);
+    }
+    let hand = deal();
+    try {
+      const saved = JSON.parse(localStorage.getItem(key));
+      if (Array.isArray(saved?.hand) && saved.hand.length === rounds && new Set(saved.hand).size === rounds &&
+          saved.hand.every(i => Number.isInteger(i) && !!bank[i]) && Array.isArray(saved.results) &&
+          saved.results.length <= rounds && saved.results.every(hit => typeof hit === 'boolean')) {
+        hand = saved.hand;
+        results = saved.results;
+      }
+    } catch { /* Também funciona com o armazenamento desabilitado. */ }
+    function saveRound() {
+      try { localStorage.setItem(key, JSON.stringify({ hand, results })); } catch {}
+    }
+    function show(part, moveFocus = true) {
+      stage = part;
+      const reveal = stage === 'reveal';
+      const finish = stage === 'finish';
+      const picking = stage === 'pick' || stage === 'guess';
+      const round = Math.min(rounds-1, results.length - (reveal ? 1 : 0));
+      const [prompt, choices, follow] = bank[hand[round]];
+      const who = appState.coupleNames[round % 2];
+      const other = appState.coupleNames[1 - round % 2];
+      const score = results.filter(Boolean).length;
+      const hits = score + (score === 1 ? ' acerto' : ' acertos');
+      board.dataset.stage = stage;
+      get('guess-number').textContent = finish ? 'Fim de jogo' : 'Rodada ' + (round + 1) + ' de ' + rounds;
+      get('guess-score').textContent = hits;
+      strip.replaceChildren();
+      for (let i = 0; i < rounds; i++) {
+        const dot = document.createElement('i');
+        dot.className = i < results.length ? (results[i] ? 'hit' : 'miss') : (i === round ? 'now' : '');
+        strip.append(dot);
+      }
+      for (const [id, person, choice] of [['sun',who,answer],['moon',other,guess]]) {
+        get(id+'-person').textContent = person;
+        const back = get(id+'-answer');
+        back.hidden = !reveal;
+        back.textContent = reveal ? choices[choice] : '';
+      }
+      options.replaceChildren();
+      next.hidden = picking;
+      get('guess-end').hidden = !finish;
+      let label = '', title = '', note = '', action = '';
+      if (picking) {
+        label = stage === 'pick' ? who + ', escolha em segredo' : other + ', qual é seu palpite?';
+        title = prompt.replace('@', who);
+        choices.forEach((choice, index) => {
+          const button = document.createElement('button');
+          const mark = document.createElement('span');
+          mark.setAttribute('aria-hidden','true');
+          mark.textContent = 'ABCD'[index];
+          button.type = 'button';
+          button.append(mark, choice);
+          button.onclick = () => {
+            if (stage !== part) return;
+            if (stage === 'pick') {
+              answer = index;
+              show('pass');
+            } else {
+              guess = index;
+              show('ready');
+            }
+          };
+          options.append(button);
+        });
+      } else if (stage === 'pass') {
+        label = 'Resposta escondida';
+        title = 'Agora é com ' + other + '!';
+        note = 'Passe o celular sem contar o que escolheu.';
+        action = 'Sou ' + other + ', ver pergunta';
+      } else if (stage === 'ready') {
+        label = 'Palpite feito';
+        title = 'Olhem juntos agora.';
+        note = 'Será que vocês escolheram a mesma coisa?';
+        action = 'Revelar respostas';
+      } else if (reveal) {
+        label = who + ' escolheu · ' + other + ' tentou adivinhar';
+        title = answer === guess ? 'Em sintonia!' : 'Essa surpreendeu!';
+        note = follow;
+        action = results.length === rounds ? 'Ver resultado' : 'Próxima rodada →';
+      } else {
+        label = 'Vocês dois';
+        title = score + ' de ' + rounds + ' palpites certos';
+        note = score === rounds ? 'Até os detalhes vocês acertaram. Qual foi a mais fácil?' :
+          'Qual resposta vocês menos esperavam ouvir?';
+        action = 'Jogar de novo';
+      }
+      get('guess-person').textContent = label;
+      get('guess-prompt').textContent = title;
+      get('guess-note').textContent = note;
+      get('guess-note').hidden = !note;
+      next.textContent = action;
+      if (moveFocus) {
+        get('guess-copy').focus({preventScroll:true});
+        board.scrollIntoView({block:'nearest'});
+      }
+    }
+    function begin(moveFocus = false) {
+      answer = guess = null;
+      show(results.length === rounds ? 'finish' : 'pick', moveFocus);
+    }
+    next.onclick = () => {
+      if (stage === 'pass') return show('guess');
+      if (stage === 'ready') {
+        results.push(answer === guess);
+        saveRound();
+        return show('reveal');
+      }
+      if (stage === 'finish') {
+        const last = hand[rounds-1];
+        hand = deal();
+        if (last === hand[0]) [hand[0],hand[1]] = [hand[1],hand[0]];
+        results = [];
+        saveRound();
+      }
+      begin(true);
+    };
+    begin();
+    return () => begin();
+  })();
+
 })();
 </script>
 <script>
@@ -1394,6 +1900,113 @@ function notify(msg) {
     playOpening();
   };
   if (!location.hash || location.hash === '#inicio') playOpening();
+})();
+</script>
+<script>
+// O filme continua mesmo quando o navegador não consegue reproduzir o áudio.
+(() => {
+  const get = id => document.getElementById(id);
+  const dialog = get('film');
+  const scene = get('film-scene');
+  const lines = scene.querySelectorAll('.film-lines p');
+  const audio = get('film-audio');
+  const play = get('film-play');
+  const mute = get('film-mute');
+  const notice = get('film-notice');
+  const home = get('film-home');
+  const duration = 28;
+  let elapsed = 0;
+  let clock = 0;
+  let frame = -1;
+  let tick = 0;
+  let running = false;
+  let sound = false;
+  let audioRequest = 0;
+
+  function paint() {
+    const slide = elapsed < 6 ? 0 : elapsed < 12 ? 1 : elapsed < 22 ? 2 : 3;
+    if (slide !== frame) {
+      frame = slide;
+      scene.dataset.frame = String(frame);
+      lines.forEach((line, index) => line.setAttribute('aria-hidden', String(index !== frame)));
+    }
+    get('film-bar').style.transform = 'scaleX(' + (elapsed / duration) + ')';
+    const count = String(Math.floor(elapsed)).padStart(2,'0');
+    get('film-time').textContent = '0:' + count + ' / 0:28';
+  }
+  function controls() {
+    const finished = elapsed >= duration;
+    play.textContent = finished ? 'Ver de novo' : running ? 'Pausar' : 'Continuar';
+    mute.hidden = finished;
+    mute.textContent = sound ? 'Silenciar' : 'Ligar música';
+    home.hidden = !finished;
+  }
+  function syncSound() {
+    const request = ++audioRequest;
+    if (!running || !sound) {
+      audio.pause();
+      return;
+    }
+    function silent() {
+      if (request !== audioRequest) return;
+      sound = false;
+      notice.textContent = 'A música não carregou. O filme continua sem som.';
+      controls();
+    }
+    try {
+      audio.currentTime = elapsed;
+      audio.play().catch(silent);
+    } catch { silent(); }
+  }
+  function pause() {
+    running = false;
+    cancelAnimationFrame(tick);
+    syncSound();
+    controls();
+  }
+  function advance(now) {
+    if (!running) return;
+    elapsed = Math.min(duration, Math.max(0,(now-clock)/1000));
+    paint();
+    if (elapsed >= duration) pause();
+    else tick = requestAnimationFrame(advance);
+  }
+  function resume() {
+    if (elapsed >= duration) elapsed = 0;
+    clock = performance.now() - elapsed * 1000;
+    running = true;
+    paint();
+    controls();
+    syncSound();
+    tick = requestAnimationFrame(advance);
+  }
+  function start(withSound) {
+    if (dialog.open) return;
+    sound = withSound;
+    notice.textContent = '';
+    elapsed = 0;
+    frame = -1;
+    dialog.showModal();
+    resume();
+  }
+  get('film-start').onclick = () => start(true);
+  get('film-silent').onclick = () => start(false);
+  get('film-close').onclick = home.onclick = () => {
+    pause();
+    dialog.close();
+  };
+  dialog.onclose = () => { if (!dialog.open) pause(); };
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && running) pause();
+  });
+  window.addEventListener('pagehide',pause);
+  play.onclick = () => running ? pause() : resume();
+  mute.onclick = () => {
+    sound = !sound;
+    notice.textContent = '';
+    syncSound();
+    controls();
+  };
 })();
 </script>
 </body></html>
