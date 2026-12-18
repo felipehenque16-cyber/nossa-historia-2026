@@ -12,7 +12,85 @@
 @media(max-width:700px){.months{grid-template-columns:repeat(3,1fr)}.gallery{grid-template-columns:repeat(2,1fr)}.section-head{display:block}.form{grid-template-columns:1fr}.wide{grid-column:auto}.top{font-size:10px}.presentation .gallery{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:420px){.months{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:1fr}}
 
-.mime-panel{background:var(--panel);border:1px solid var(--line);padding:clamp(16px,4vw,30px)}.mime-themes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:24px}.mime-theme{background:transparent;border:1px solid var(--line);color:var(--muted);padding:10px 13px;font:11px Arial,sans-serif;letter-spacing:.05em}.mime-theme.active{border-color:var(--gold);background:#342c20;color:var(--paper)}.mime-card{min-height:260px;border:1px solid var(--line);background:radial-gradient(ellipse at center,#40342155,transparent 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px}.mime-word{font-size:clamp(34px,7vw,64px);line-height:1.1;margin:18px 0 8px;color:var(--paper)}.mime-card p{color:var(--muted);margin:0 0 22px}.mime-controls{display:grid;grid-template-columns:1fr 1.5fr;gap:14px;margin-top:14px}.mime-timer,.mime-score{border:1px solid var(--line);padding:18px;text-align:center}.mime-timer strong{display:block;font:400 clamp(38px,7vw,56px) Georgia,serif;color:var(--gold);margin:10px 0}.mime-timer-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.teams{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.teams>div{display:grid;justify-items:center;gap:7px}.teams label{font:11px Arial,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}.teams strong{font:400 38px Georgia,serif;color:var(--gold)}.mime-reset{background:transparent;border:0;color:var(--muted);text-decoration:underline;font:11px Arial,sans-serif;padding:8px}.mime-note{margin:16px 0 0}@media(max-width:650px){.mime-controls{grid-template-columns:1fr}.mime-card{min-height:230px}}</style>
+.mime-panel{background:var(--panel);border:1px solid var(--line);padding:clamp(16px,4vw,30px)}.mime-themes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:24px}.mime-theme{background:transparent;border:1px solid var(--line);color:var(--muted);padding:10px 13px;font:11px Arial,sans-serif;letter-spacing:.05em}.mime-theme.active{border-color:var(--gold);background:#342c20;color:var(--paper)}.mime-card{min-height:260px;border:1px solid var(--line);background:radial-gradient(ellipse at center,#40342155,transparent 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px}.mime-word{font-size:clamp(34px,7vw,64px);line-height:1.1;margin:18px 0 8px;color:var(--paper)}.mime-card p{color:var(--muted);margin:0 0 22px}.mime-controls{display:grid;grid-template-columns:1fr 1.5fr;gap:14px;margin-top:14px}.mime-timer,.mime-score{border:1px solid var(--line);padding:18px;text-align:center}.mime-timer strong{display:block;font:400 clamp(38px,7vw,56px) Georgia,serif;color:var(--gold);margin:10px 0}.mime-timer-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.teams{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.teams>div{display:grid;justify-items:center;gap:7px}.teams label{font:11px Arial,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}.teams strong{font:400 38px Georgia,serif;color:var(--gold)}.mime-reset{background:transparent;border:0;color:var(--muted);text-decoration:underline;font:11px Arial,sans-serif;padding:8px}.mime-note{margin:16px 0 0}@media(max-width:650px){.mime-controls{grid-template-columns:1fr}.mime-card{min-height:230px}}
+/* Roleta reflexiva */
+a.wheel-shortcut{display:inline-flex;align-items:center;gap:9px;text-decoration:none}
+a.wheel-shortcut svg{color:var(--gold)}
+a.wheel-shortcut:hover,#roleta .wheel-secondary:hover,#category-filters button:hover{border-color:var(--gold)}
+#roleta [hidden]{display:none}
+#roleta :focus-visible,a.wheel-shortcut:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+#roleta .section-head{align-items:center}
+#roleta .section-head p{margin-bottom:0}
+#roleta button:disabled,#roleta fieldset:disabled label{cursor:default;opacity:.65}
+#roleta .wheel-secondary,#category-filters button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:transparent;color:var(--paper);font:14px Arial,sans-serif;border:1px solid #685942;min-height:42px;padding:9px 14px;border-radius:2px}
+#btn-sound{white-space:nowrap}
+#btn-sound[aria-pressed="true"] #icon-sound-off,#btn-sound[aria-pressed="false"] #icon-sound-on{display:none}
+.wheel-panel{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;background:var(--panel);border:1px solid var(--line)}
+.wheel-stage{display:grid;justify-items:center;align-content:center;align-self:stretch;padding:48px 24px 26px;background:radial-gradient(ellipse at 50% 45%,#50402a77,transparent 69%),#1c1a16}
+.wheel-disc{position:relative;width:min(100%,360px);aspect-ratio:1;border-radius:50%;background:#322a1f;border:1px solid var(--gold);box-shadow:0 0 0 5px #211c15,0 0 0 6px #766040,0 16px 35px #08060294}
+.wheel-disc::before{content:"";position:absolute;inset:1.2%;border:2px dotted #d4b678;border-radius:50%}
+#wheel-canvas{position:absolute;inset:3.6%;width:92.8%;height:92.8%;border-radius:50%;box-shadow:0 0 0 2px #dec18c}
+.wheel-pointer{position:absolute;width:11%;top:-6%;left:44.5%;filter:drop-shadow(0 2px 2px #0006);z-index:1}
+#btn-spin-center{position:absolute;inset:36%;border-radius:50%;padding:0;background:radial-gradient(circle at 40% 30%,#413425,#191714 78%);border:3px solid #e1bd7c;box-shadow:0 3px 9px #26150566,0 0 0 4px #211b15;color:#ffe5b9;font:clamp(18px,3vw,29px) Georgia,serif}
+#btn-spin-center:hover:enabled{color:white;border-color:#fff1d3}
+#btn-spin-center:active:enabled{transform:scale(.96)}
+#roleta #btn-spin-center:disabled{opacity:1;font-size:clamp(14px,2.3vw,20px)}
+#roleta .wheel-hint{margin:28px 0 0;max-width:370px;text-align:center;font-size:15px;font-style:italic}
+.wheel-controls{min-width:0;padding:clamp(22px,3.5vw,46px);font:14px Arial,sans-serif}
+.wheel-controls h3{margin:0;font:400 clamp(25px,3vw,36px)/1.15 Georgia,serif;overflow-wrap:anywhere}
+#screen-setup>p{margin:12px 0 24px}
+#screen-setup .note{margin:16px 0 0}
+.wheel-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#setup-mode-badge,#progress-text{color:var(--gold);font-size:13px}
+#form-player{display:flex;gap:8px;margin-top:10px}
+#input-player{min-width:0;flex:1;background:var(--bg);border:1px solid #685942;color:var(--paper);padding:12px;font-size:16px;border-radius:2px}
+#input-player::placeholder{font-size:14px;color:var(--muted)}
+#screen-setup #player-error{color:#ffb8b8;margin:8px 0}
+#players-list{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;max-height:155px;overflow:auto;margin:14px 0 22px}
+#players-list li{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:#342c20;padding-left:11px;border-radius:20px;max-width:100%;overflow-wrap:anywhere}
+#players-list button,.wheel-close{border:0;background:none;color:var(--gold);font:22px Arial,sans-serif;width:36px;height:36px;flex-shrink:0}
+#btn-start,#btn-mark-answered{width:100%;min-height:46px}
+.wheel-link{padding:10px 0;background:none;color:var(--gold);text-decoration:underline;text-underline-offset:4px;border:0;font:13px Arial,sans-serif}
+#wheel-options{border:0;padding:0;margin:24px 0 0;min-width:0}
+#wheel-options legend{padding:0}
+#category-filters{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+#category-filters button{font-size:13px;padding:9px 11px;min-height:38px;text-align:left;justify-content:space-between;max-width:100%;border-color:#524837}
+#category-filters button span{color:var(--muted);font-size:12px}
+#category-filters button[aria-pressed="true"]{background:#382f20;color:#ffe7b8;border-color:var(--gold)}
+#specials-label{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:36px}
+#toggle-specials{margin:0;width:17px;height:17px;accent-color:var(--gold)}
+.wheel-stats{margin:18px 0 9px;font-size:13px;color:var(--muted)}
+.wheel-track{height:5px;background:#4b4236;margin-bottom:6px}
+#progress-bar{height:100%;background:var(--gold);width:0}
+#modal-question{background:var(--panel);color:var(--paper);border:1px solid var(--gold);width:min(510px,92vw);padding:0;max-height:92dvh;overscroll-behavior:contain}
+#modal-question::backdrop{background:#090807ce;backdrop-filter:blur(5px)}
+body:has(#modal-question[open]){overflow:hidden}
+#modal-card{position:relative;text-align:center;padding:clamp(20px,5vw,40px);background:radial-gradient(ellipse at top,#4a3c2855,transparent 85%)}
+.wheel-close{position:absolute;top:6px;right:6px}
+#modal-accent{width:48px;height:4px;margin:8px auto 22px}
+#modal-category-badge{line-height:1.7}
+#modal-player-badge{font:15px Arial,sans-serif;margin-top:12px;overflow-wrap:anywhere}
+#modal-question-text{font-size:clamp(23px,4vw,32px);line-height:1.3;color:var(--paper);margin:24px 0 30px;text-wrap:pretty}
+.wheel-alternatives{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media(max-width:820px){
+  .wheel-panel{grid-template-columns:minmax(0,1fr)}
+  #roleta .section-head{display:block}
+  #btn-sound{margin-top:15px}
+  .wheel-stage{padding:36px 24px 20px}
+  .wheel-disc{width:min(100%,320px)}
+  .wheel-controls{padding:24px 18px}
+  #btn-spin-center{font-size:clamp(18px,6vw,26px)}
+  #roleta .wheel-hint{font-size:14px;margin-top:22px}
+  .wheel-panel:has(#screen-game[hidden]) .wheel-controls{grid-row:1}
+}
+@media(max-width:420px){
+  #roleta .wheel-secondary{padding:8px 10px;font-size:13px}
+  #input-player{padding:10px 8px}
+  #category-filters button{font-size:12px}
+  #category-filters{display:grid;grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 <header class="wrap top"><span class="brand">Filipe & Thati</span><span>Uma história chamada nós · 2026</span></header>
@@ -21,7 +99,7 @@
 <div class="eyebrow">Retrospectiva de um ano inteiro</div>
 <h1>Nossa <em>história</em><br>em 2026.</h1>
 <p class="intro">Um ano de pequenos instantes, grandes sentimentos e lembranças que merecem ficar.</p>
-<div class="actions"><button class="btn" onclick="document.querySelector('#memories').scrollIntoView()">Relembrar nosso ano</button><button class="btn ghost" id="presentBtn">Modo TV / apresentação</button></div>
+<div class="actions"><button class="btn" onclick="document.querySelector('#memories').scrollIntoView()">Relembrar nosso ano</button><button class="btn ghost" id="presentBtn">Modo TV / apresentação</button><a class="btn ghost wheel-shortcut" href="#roleta"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>Roleta de fim de ano</a></div>
 </section>
 <section class="section wrap" id="monthsSection">
 <div class="section-head"><div><div class="eyebrow">Capítulo por capítulo</div><h2>Doze meses, tantas histórias.</h2><p>Escolha um mês para encontrar as lembranças.</p></div></div>
@@ -43,7 +121,90 @@
 <div class="mime-score"><span class="eyebrow">PLACAR</span><div class="teams"><div><label>Time 1</label><strong id="scoreOne">0</strong><button class="btn ghost" id="pointOne">+1 ponto</button></div><div><label>Time 2</label><strong id="scoreTwo">0</strong><button class="btn ghost" id="pointTwo">+1 ponto</button></div></div><button class="mime-reset" id="resetScore">Zerar placar</button></div>
 </div>
 <p class="note mime-note">Regras rápidas: não pode falar, escrever letras no ar ou apontar para objetos com palavras escritas. Vale usar o corpo todo! Cada acerto vale 1 ponto. Quando o tempo acabar, passa a vez.</p>
-</div></section>\n<section class="section wrap" id="addSection">
+</div></section>
+
+<section id="roleta" class="section wrap" aria-labelledby="wheel-title">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Uma pausa para conversar</div>
+      <h2 id="wheel-title">Roleta reflexiva de fim de ano.</h2>
+      <p>Um encontro gentil para celebrar 2026 e acolher 2027.</p>
+    </div>
+    <button type="button" id="btn-sound" class="wheel-secondary" aria-label="Som da roleta" aria-pressed="true">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5 6 9H2v6h4l5 4Z"/>
+        <path id="icon-sound-on" d="M15 8.5a5 5 0 0 1 0 7M18 5a10 10 0 0 1 0 14"/>
+        <path id="icon-sound-off" d="m16 9 6 6m0-6-6 6"/>
+      </svg>
+      <span id="sound-text">Som ligado</span>
+    </button>
+  </div>
+  <div class="wheel-panel">
+    <div class="wheel-stage">
+      <div class="wheel-disc">
+        <svg class="wheel-pointer" aria-hidden="true" viewBox="0 0 38 46">
+          <path d="M19 44C16 38 4 24 4 16a15 15 0 0 1 30 0c0 8-12 22-15 28Z" fill="#c7a66b" stroke="#332510" stroke-width="1.5"/>
+          <circle cx="19" cy="16" r="5.4" fill="#211f1a" stroke="#f7deb1" stroke-width="1.5"/>
+        </svg>
+        <canvas id="wheel-canvas" aria-hidden="true"></canvas>
+        <button type="button" id="btn-spin-center">Girar</button>
+      </div>
+      <p class="wheel-hint">Quando cair uma pergunta emocionante, não há pressa. Deixem a conversa acontecer.</p>
+    </div>
+    <div class="wheel-controls">
+      <div id="screen-setup">
+        <h3>Quem vai participar hoje?</h3>
+        <p>Adicione um nome por vez, até 20 pessoas. Para jogar só, deixe a lista vazia.</p>
+        <div class="wheel-row">
+          <label for="input-player">Participantes</label>
+          <span id="setup-mode-badge" aria-live="polite">Modo solo</span>
+        </div>
+        <form id="form-player" novalidate>
+          <input type="text" id="input-player" maxlength="24" autocomplete="off" placeholder="Nome de quem vai jogar" aria-describedby="player-error">
+          <button class="wheel-secondary" type="submit" id="btn-add-player">Adicionar</button>
+        </form>
+        <p id="player-error" role="alert" hidden></p>
+        <ul id="players-list"></ul>
+        <button class="btn" type="button" id="btn-start">Começar</button>
+        <p class="note" id="storage-hint">Os nomes e o progresso ficam neste navegador. A roleta não grava suas respostas.</p>
+      </div>
+      <div id="screen-game" hidden>
+        <div class="wheel-row">
+          <h3 id="turn-text" aria-live="polite"></h3>
+          <button type="button" class="wheel-secondary" id="btn-back-setup">Jogadores</button>
+        </div>
+        <button type="button" class="wheel-link" id="btn-skip-turn" hidden>Passar a vez →</button>
+        <fieldset id="wheel-options">
+          <legend class="eyebrow">Escolha um tema</legend>
+          <div id="category-filters"></div>
+          <label id="specials-label"><input type="checkbox" id="toggle-specials" checked> Incluir 3 momentos especiais</label>
+          <div class="wheel-row wheel-stats">
+            <span id="status-text" role="status"></span>
+            <span id="progress-text"></span>
+          </div>
+          <div class="wheel-track"><div id="progress-bar"></div></div>
+          <button class="wheel-link" type="button" id="btn-reset">Reiniciar progresso</button>
+        </fieldset>
+      </div>
+    </div>
+  </div>
+  <dialog id="modal-question" aria-labelledby="modal-question-text" aria-describedby="modal-player-badge">
+    <div id="modal-card">
+      <button class="wheel-close" type="button" id="close-question" aria-label="Fechar pergunta">×</button>
+      <div id="modal-accent"></div>
+      <div id="modal-category-badge" class="eyebrow"></div>
+      <div id="modal-player-badge"></div>
+      <p id="modal-question-text"></p>
+      <button type="button" class="btn" id="btn-mark-answered">Marcar como respondida ✓</button>
+      <div class="wheel-alternatives">
+        <button type="button" class="wheel-secondary" id="btn-pass-turn">Passar a vez</button>
+        <button type="button" class="wheel-secondary" id="btn-spin-again">Girar novamente</button>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<section class="section wrap" id="addSection">
 <div class="eyebrow">Esse espaço é de vocês</div><h2>Guardar uma lembrança.</h2><p>Adicione fotos e vídeos direto deste aparelho. Eles ficam guardados neste navegador, sem precisar de conta ou assinatura.</p>
 <form class="form" id="memoryForm">
 <label class="wide">Foto ou vídeo<input id="file" type="file" accept="image/*,video/*" required></label>
@@ -56,7 +217,7 @@
 </section>
 </main>
 <footer class="footer wrap"><div class="eyebrow">E a história continua</div><div class="big">Não precisamos de um ano perfeito. Só queremos continuar escolhendo viver a vida lado a lado.</div><div>Com carinho, para nós dois. ✦</div></footer>
-<div class="slideshow" id="slideshow"><button class="btn ghost" id="exitShow" style="position:absolute;top:18px;right:18px">Sair ✕</button><div id="slideStage"></div><div class="slide-caption" id="slideCaption"></div><div class="slide-controls"><button id="prevSlide">← Anterior</button><span class="slide-count" id="slideCount">0 / 0</span><button id="nextSlide">Próxima →</button><button id="pauseShow">Pausar</button></div><p class="note">Use ← e → para navegar · Espaço para pausar · Esc para sair</p></div><div class="modal" id="viewer"><button class="btn" id="closeViewer">Fechar ✕</button><div id="viewerContent"></div></div><div class="toast" id="toast"></div>
+<div class="slideshow" id="slideshow"><button class="btn ghost" id="exitShow" style="position:absolute;top:18px;right:18px">Sair ✕</button><div id="slideStage"></div><div class="slide-caption" id="slideCaption"></div><div class="slide-controls"><button id="prevSlide">← Anterior</button><span class="slide-count" id="slideCount">0 / 0</span><button id="nextSlide">Próxima →</button><button id="pauseShow">Pausar</button></div><p class="note">Use ← e → para navegar · Espaço para pausar · Esc para sair</p></div><div class="modal" id="viewer"><button class="btn" id="closeViewer">Fechar ✕</button><div id="viewerContent"></div></div><div class="toast" id="toast" role="status"></div>
 <script>
 const monthNames=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 let selectedMonth='all', db, showItems=[], showIndex=0, showTimer=null, showPaused=false;
@@ -67,7 +228,7 @@ request.onerror=()=>notify('Não foi possível abrir o álbum neste navegador.')
 function notify(msg){const t=document.querySelector('#toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2800)}
 function tx(mode='readonly'){return db.transaction('memories',mode).objectStore('memories')}
 function renderMonths(){document.querySelector('#months').innerHTML=monthNames.map((m,i)=>'<button class="month '+(selectedMonth===i?'active':'')+'" data-month="'+i+'"><strong>'+m+'</strong><small>CAPÍTULO '+String(i+1).padStart(2,'0')+'</small></button>').join('');document.querySelectorAll('[data-month]').forEach(b=>b.onclick=()=>{selectedMonth=Number(b.dataset.month);render()})}
-let fixedMemories=[];fetch('./media/memories.json').then(r=>r.ok?r.json():[]).then(data=>{fixedMemories=Array.isArray(data)?data.map((x,i)=>({...x,id:'fixed-'+i,fixed:true})):[];render()}).catch(()=>{});
+let fixedMemories=[];if(location.protocol!=='file:')fetch('./media/memories.json').then(r=>r.ok?r.json():[]).then(data=>{fixedMemories=Array.isArray(data)?data.map((x,i)=>({...x,id:'fixed-'+i,fixed:true})):[];render()}).catch(()=>{});
 function render(){if(!db)return;renderMonths();tx().getAll().onsuccess=e=>{const all=[...fixedMemories,...e.target.result].sort((a,b)=>a.date.localeCompare(b.date));const items=selectedMonth==='all'?all:all.filter(x=>new Date(x.date+'T12:00:00').getMonth()===selectedMonth);document.querySelector('#galleryTitle').textContent=selectedMonth==='all'?'Nossas lembranças':monthNames[selectedMonth];document.querySelector('#galleryDesc').textContent=items.length+' lembrança(s) guardada(s)';const g=document.querySelector('#gallery');if(!items.length){g.innerHTML='<div class="empty">Ainda não há lembranças por aqui. Que tal adicionar a primeira? 💛</div>';return}g.innerHTML=items.map(x=>'<article class="item"><div class="media" data-id="'+x.id+'">'+((x.type==='video'||x.type.startsWith('video/'))?'<video src="'+(x.url||x.src)+'" muted playsinline></video>':'<img src="'+(x.url||x.src)+'" alt="'+escapeHtml(x.title||'')+'">')+'</div><div class="meta"><time>'+formatDate(x.date)+'</time><h3>'+escapeHtml(x.title||'Um momento nosso')+'</h3><p>'+escapeHtml(x.caption||'')+'</p>'+(x.fixed?'':'<button class="note" data-delete="'+x.id+'">Remover</button>')+'</div></article>').join('');g.querySelectorAll('[data-id]').forEach(el=>el.onclick=()=>openViewer(items.find(x=>String(x.id)===el.dataset.id)));g.querySelectorAll('[data-delete]').forEach(el=>el.onclick=()=>{if(confirm('Remover esta lembrança deste navegador?'))tx('readwrite').delete(Number(el.dataset.delete)).onsuccess=render()})}}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function formatDate(s){return new Date(s+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'})}
@@ -104,5 +265,523 @@ document.querySelector('#pointOne').onclick=()=>{mimeScores[0]++;updateMimeScore
 document.querySelector('#pointTwo').onclick=()=>{mimeScores[1]++;updateMimeScores()};
 document.querySelector('#resetScore').onclick=()=>{if(confirm('Zerar o placar dos dois times?')){mimeScores=[0,0];updateMimeScores()}};
 
+</script>
+<script>
+// Roleta reflexiva de fim de ano
+(() => {
+  'use strict';
+  const root = document.getElementById('roleta');
+  const el = id => root.querySelector('#' + id);
+  const setup = el('screen-setup');
+  const game = el('screen-game');
+  const nameInput = el('input-player');
+  const spin = el('btn-spin-center');
+  const canvas = el('wheel-canvas');
+  const dialog = el('modal-question');
+  const categories = el('category-filters');
+  const sound = el('btn-sound');
+  const specials = el('toggle-specials');
+  const circle = Math.PI * 2;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let angle = 0;
+  let spinning = false;
+  let selected = null;
+  let category = 'all';
+  let audioCtx;
+
+  const STORAGE_KEY = 'roleta_reflexiva_2026_v2';
+  const MAX_PLAYERS = 20;
+  const SLICE_COLORS = [
+    '#FDE2E4',
+    '#E2ECE9',
+    '#E8E0F5',
+    '#FFF1E6',
+    '#FAD2E1',
+    '#DDE7C7'
+  ];
+  const CATEGORIES = [
+    { id: 'gratidao', name: 'Gratidão', emoji: '🌸' },
+    { id: 'autoconhecimento', name: 'Autoconhecimento', emoji: '🪞' },
+    { id: 'relacionamentos', name: 'Relacionamentos', emoji: '💞' },
+    { id: 'sonhos', name: 'Sonhos & Futuro', emoji: '✨' },
+    { id: 'desapego', name: 'Desapego & Aprendizados', emoji: '🍃' },
+    { id: 'espiritualidade', name: 'Espiritualidade', emoji: '🕊️' },
+    { id: 'conquistas', name: 'Conquistas, desafios e diversão', emoji: '🎉' }
+  ];
+
+  const QUESTIONS_BY_CATEGORY = {
+    gratidao: [
+      'Qual foi o momento mais simples deste ano que te fez sorrir de verdade?',
+      'Por qual pessoa você é mais grato(a) em 2026 e por quê?',
+      'Qual foi a pequena vitória do dia a dia que merece ser celebrada?',
+      'Qual lugar ou rotina te trouxe paz neste ano?',
+      'O que em você mesmo merece um "obrigado" por ter aguentado firme em 2026?'
+    ],
+    autoconhecimento: [
+      'O que você aprendeu sobre si mesmo neste ano?',
+      'Em qual momento de 2026 você se sentiu mais fiel a quem você é?',
+      'Qual hábito novo te fez muito bem e você quer levar para 2027?',
+      'O que te drenou energia este ano e como você pode cuidar melhor disso?',
+      'Se você pudesse dar um abraço no seu "eu" de janeiro, o que diria?'
+    ],
+    relacionamentos: [
+      'Qual conversa deste ano você vai guardar no coração por muito tempo?',
+      'Como você se sentiu mais amado(a) ou acolhido(a) em 2026?',
+      'Existe alguém para quem você quer estar mais presente em 2027?',
+      'Qual memória boa com amigos, família ou quem você ama se destacou?',
+      'O que você aprendeu sobre amar e se deixar ser cuidado(a) este ano?'
+    ],
+    sonhos: [
+      'Complete a frase: "Em 2027, eu quero me permitir..."',
+      'Que conselho você daria para alguém que está começando 2027?',
+      'Qual sonho pequeno você quer tirar do papel no próximo ano?',
+      'Se 2027 fosse uma palavra só, qual você escolheria?',
+      'O que você quer sentir com mais frequência no novo ano?'
+    ],
+    desapego: [
+      'Se pudesse apagar uma preocupação deste ano, qual seria?',
+      'Qual ciclo, medo ou cobrança você está pronto(a) para deixar em 2026?',
+      'Qual erro deste ano virou um ótimo aprendizado?',
+      'O que você achou que precisava controlar, mas percebeu que podia soltar?',
+      'Qual mudança inesperada acabou te trazendo algo bom?'
+    ],
+    espiritualidade: [
+      'Em qual momento deste ano você sentiu uma paz que não sabia explicar?',
+      'Que coincidência ou sinal fez você acreditar que estava no caminho certo?',
+      'Como você cuidou da sua conexão interior ou da sua fé em 2026?',
+      'Qual valor ou propósito guiou suas decisões mais importantes?',
+      'O que você deseja atrair para a sua energia em 2027?'
+    ],
+    conquistas: [
+      'Se nossa história de 2026 fosse um filme, qual seria o título?',
+      'Qual foi sua maior conquista neste ano, mesmo que pareça pequena?',
+      'Qual desafio você enfrentou e hoje percebe que foi mais forte do que imaginava?',
+      'Qual foi a situação mais engraçada que você viveu em 2026?',
+      'Qual música representa o seu ano e por quê?'
+    ]
+  };
+
+  const SPECIAL_MOMENTS = [
+    {
+      id: 'sp_abraco',
+      text: '💌 Vale um abraço: quem girou escolhe alguém para abraçar.'
+    },
+    {
+      id: 'sp_brinde',
+      text: '🥂 Brinde à vida: cada um fala algo pelo qual é grato.'
+    },
+    {
+      id: 'sp_declaracao',
+      text: '❤️ Declaração surpresa: diga algo que talvez nunca tenha falado para a pessoa ao seu lado.'
+    }
+  ];
+  function sanitizeName(raw) {
+    if (typeof raw !== 'string') return '';
+    return raw
+      .replace(/[\u0000-\u001F\u007F]/g, '')
+      .replace(/[^a-zA-ZÀ-ÖØ-öø-ÿ\s'\-]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 24);
+  }
+
+  function buildQuestions() {
+    const list = [];
+    CATEGORIES.forEach(function (cat) {
+      const items = QUESTIONS_BY_CATEGORY[cat.id] || [];
+      items.forEach(function (text, idx) {
+        list.push({
+          id: cat.id + '_' + idx,
+          category: cat.id,
+          text: text,
+          isSpecial: false,
+          answered: false
+        });
+      });
+    });
+
+    SPECIAL_MOMENTS.forEach(function (sp) {
+      list.push({
+        id: sp.id,
+        category: 'especiais',
+        text: sp.text,
+        isSpecial: true,
+        answered: false
+      });
+    });
+
+    return list;
+  }
+
+  function getCategoryInfo(id) {
+    if (id === 'especiais') {
+      return { id: 'especiais', name: 'Momento Especial', emoji: '💌' };
+    }
+    return CATEGORIES.find(function (c) { return c.id === id; }) || CATEGORIES[0];
+  }
+
+  const questions = buildQuestions();
+  const appState = { players: [], currentPlayerIndex: 0, includeSpecials: true, soundEnabled: true };
+  function restore() {
+    try {
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (!data) return;
+      if (Array.isArray(data.players)) {
+        appState.players = data.players.map(sanitizeName).filter(Boolean).slice(0, MAX_PLAYERS);
+      }
+      if (Number.isInteger(data.currentPlayerIndex) && data.currentPlayerIndex >= 0 &&
+          data.currentPlayerIndex < appState.players.length) {
+        appState.currentPlayerIndex = data.currentPlayerIndex;
+      }
+      appState.soundEnabled = data.soundEnabled !== false;
+      appState.includeSpecials = data.includeSpecials !== false;
+      if (Array.isArray(data.answeredIds)) {
+        questions.forEach(q => { q.answered = data.answeredIds.includes(q.id); });
+      }
+    } catch { /* A partida também funciona sem armazenamento local. */ }
+  }
+
+  function save() {
+    const answeredIds = questions.filter(q => q.answered).map(q => q.id);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...appState, answeredIds }));
+    } catch {
+      el('storage-hint').textContent = 'O armazenamento está indisponível. O progresso vale só para esta sessão.';
+    }
+  }
+
+  function ensureAudio() {
+    try {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(function () {});
+      }
+    } catch (err) {
+      audioCtx = null;
+    }
+  }
+
+  function playTick() {
+    if (!appState.soundEnabled || !audioCtx) return;
+    try {
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(600, now);
+      osc.frequency.exponentialRampToValueAtTime(300, now + 0.03);
+      gain.gain.setValueAtTime(0.025, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.04);
+    } catch (err) {
+      // Silencioso
+    }
+  }
+
+  function playChime() {
+    if (!appState.soundEnabled || !audioCtx) return;
+    try {
+      const now = audioCtx.currentTime;
+      const freqs = [523.25, 659.25, 783.99];
+      freqs.forEach(function (freq, i) {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + i * 0.09);
+        gain.gain.setValueAtTime(0.001, now + i * 0.09);
+        gain.gain.linearRampToValueAtTime(0.055, now + i * 0.09 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.5);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + i * 0.09);
+        osc.stop(now + i * 0.09 + 0.55);
+      });
+    } catch (err) {
+      // Silencioso
+    }
+  }
+  function renderSound() {
+    sound.setAttribute('aria-pressed', String(appState.soundEnabled));
+    el('sound-text').textContent = appState.soundEnabled ? 'Som ligado' : 'Som desligado';
+  }
+  sound.onclick = () => {
+    appState.soundEnabled = !appState.soundEnabled;
+    renderSound();
+    if (appState.soundEnabled) ensureAudio();
+    save();
+  };
+
+  // Jogadores e turnos
+  const currentPlayer = () => appState.players[appState.currentPlayerIndex];
+  function showTurn() {
+    el('turn-text').textContent = currentPlayer() ? 'Vez de ' + currentPlayer() : 'Seu momento de reflexão';
+    el('btn-skip-turn').hidden = appState.players.length < 2;
+  }
+  function nextTurn() {
+    if (appState.players.length > 1) {
+      appState.currentPlayerIndex = (appState.currentPlayerIndex + 1) % appState.players.length;
+    }
+    showTurn();
+    save();
+  }
+  function renderPlayers() {
+    const list = el('players-list');
+    const total = appState.players.length;
+    el('setup-mode-badge').textContent = total ? total + (total === 1 ? ' jogador' : ' jogadores') : 'Modo solo';
+    list.replaceChildren();
+    appState.players.forEach((name, index) => {
+      const player = document.createElement('li');
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.textContent = '×';
+      remove.setAttribute('aria-label', 'Remover ' + name);
+      remove.onclick = () => {
+        appState.players.splice(index, 1);
+        if (index < appState.currentPlayerIndex) appState.currentPlayerIndex--;
+        if (appState.currentPlayerIndex >= appState.players.length) appState.currentPlayerIndex = 0;
+        save();
+        renderPlayers();
+        el('player-error').hidden = true;
+        nameInput.focus();
+      };
+      player.append(name, remove);
+      list.append(player);
+    });
+  }
+
+  function addPlayer() {
+    const name = sanitizeName(nameInput.value);
+    const error = el('player-error');
+    let message = '';
+    if (!/[a-zA-ZÀ-ÖØ-öø-ÿ]/.test(name) || name !== nameInput.value.trim().replace(/\s+/g, ' ')) {
+      message = 'Use apenas letras, espaços, hífen ou apóstrofo.';
+    } else if (appState.players.length >= MAX_PLAYERS) {
+      message = 'O limite é de 20 participantes.';
+    } else if (appState.players.some(p => p.toLowerCase() === name.toLowerCase())) {
+      message = 'Esse nome já foi adicionado.';
+    }
+    error.hidden = !message;
+    error.textContent = message;
+    if (message) {
+      nameInput.focus();
+      return false;
+    }
+    appState.players.push(name);
+    nameInput.value = '';
+    save();
+    renderPlayers();
+    el('players-list').scrollTop = el('players-list').scrollHeight;
+    return true;
+  }
+
+  el('form-player').onsubmit = event => {
+    event.preventDefault();
+    if (addPlayer()) nameInput.focus();
+  };
+  nameInput.oninput = () => { el('player-error').hidden = true; };
+  el('btn-skip-turn').onclick = nextTurn;
+  el('btn-back-setup').onclick = () => {
+    if (spinning) return;
+    game.hidden = true;
+    setup.hidden = false;
+    el('btn-start').focus({ preventScroll: true });
+    setup.scrollIntoView({ block: 'nearest' });
+  };
+  function startGame() {
+    if (nameInput.value.trim() && !addPlayer()) return false;
+    setup.hidden = true;
+    game.hidden = false;
+    showTurn();
+    updateWheel();
+    (spin.disabled ? el('btn-reset') : spin).focus({ preventScroll: true });
+    root.querySelector('.wheel-panel').scrollIntoView({ block: 'start' });
+    return true;
+  }
+  el('btn-start').onclick = startGame;
+
+  // Filtros e progresso
+  function forCategory(id) {
+    return questions.filter(q => id === 'all' ? appState.includeSpecials || !q.isSpecial : q.category === id);
+  }
+  const available = () => forCategory(category).filter(q => !q.answered);
+  function createFilters() {
+    for (const theme of [{id: 'all', name: 'Todas', emoji: '🌈'}, ...CATEGORIES]) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.theme = theme.id;
+      button.append(theme.emoji + ' ' + theme.name, document.createElement('span'));
+      button.onclick = () => {
+        if (spinning) return;
+        category = theme.id;
+        updateWheel();
+      };
+      categories.append(button);
+    }
+  }
+  function updateWheel() {
+    for (const button of categories.children) {
+      const id = button.dataset.theme;
+      const items = forCategory(id);
+      button.setAttribute('aria-pressed', String(id === category));
+      button.lastElementChild.textContent = items.filter(q => q.answered).length + '/' + items.length;
+    }
+    specials.checked = appState.includeSpecials;
+    el('specials-label').hidden = category !== 'all';
+    const pool = available();
+    const total = forCategory(category).length;
+    const done = total - pool.length;
+    el('progress-bar').style.width = (100 * done / total) + '%';
+    el('progress-text').textContent = done + '/' + total;
+    el('status-text').textContent = pool.length === 0 ? 'Rodada concluída!' :
+      pool.length + (pool.length === 1 ? ' disponível na roleta' : ' disponíveis na roleta');
+    el('btn-reset').textContent = category === 'all' ? 'Reiniciar progresso' : 'Reiniciar este tema';
+    spin.disabled = !pool.length;
+    spin.textContent = pool.length ? 'Girar' : 'Fim';
+    drawWheel(pool);
+  }
+  specials.onchange = () => {
+    appState.includeSpecials = specials.checked;
+    save();
+    updateWheel();
+  };
+  el('btn-reset').onclick = () => {
+    const scope = forCategory(category);
+    if (!scope.some(q => q.answered)) return notify('Todas as perguntas já estão disponíveis.');
+    scope.forEach(q => { q.answered = false; });
+    save();
+    updateWheel();
+    notify('Progresso reiniciado!');
+  };
+
+  // Desenha uma vez por mudança de tema ou de progresso. Durante o giro, só a rotação muda.
+  function drawWheel(pool) {
+    const ctx = canvas.getContext('2d');
+    const size = 360;
+    canvas.width = canvas.height = size * 3;
+    ctx.scale(3, 3);
+    ctx.translate(size / 2, size / 2);
+    if (!pool.length) {
+      canvas.style.transform = 'none';
+      ctx.fillStyle = '#FFF1E6';
+      ctx.fillRect(-180, -180, size, size);
+      ctx.fillStyle = '#5D4E60';
+      ctx.font = '20px Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Rodada concluída', 0, -82);
+      return;
+    }
+    const sector = circle / pool.length;
+    pool.forEach((q, i) => {
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, 180, i * sector, (i + 1) * sector);
+      ctx.closePath();
+      ctx.fillStyle = SLICE_COLORS[i % SLICE_COLORS.length];
+      ctx.fill();
+      ctx.lineWidth = pool.length > 26 ? 1.2 : 2;
+      ctx.strokeStyle = '#FFF9F5';
+      ctx.stroke();
+      ctx.save();
+      ctx.rotate((i + 0.5) * sector);
+      ctx.fillStyle = '#5D4E60';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = q.isSpecial ? '19px Georgia,serif' : (pool.length > 24 ? '14px' : '18px') + ' Georgia,serif';
+      ctx.fillText(q.isSpecial ? '♥' : String(i + 1), 151, 0);
+      ctx.restore();
+    });
+    canvas.style.transform = 'rotate(' + angle + 'rad)';
+  }
+
+  function lockSpin(locked) {
+    spinning = locked;
+    spin.disabled = locked;
+    el('wheel-options').disabled = locked;
+    el('btn-skip-turn').disabled = locked;
+    el('btn-back-setup').disabled = locked;
+    spin.textContent = locked ? 'Girando' : 'Girar';
+  }
+
+  function spinWheel() {
+    if (spinning || dialog.open) return;
+    if (!setup.hidden && !startGame()) return;
+    const pool = available();
+    if (!pool.length) return;
+    if (appState.soundEnabled) ensureAudio();
+    lockSpin(true);
+    const sector = circle / pool.length;
+    const chosen = Math.floor(Math.random() * pool.length);
+    // Alinha o centro da fatia sorteada ao ponteiro fixo no alto.
+    const stop = circle * 0.75 - (chosen + 0.5) * sector;
+    const delta = (stop - angle + circle * 2) % circle;
+    const turns = 5 + Math.floor(Math.random() * 3);
+    const travel = reducedMotion.matches ? 0 : turns * circle + delta;
+    const duration = reducedMotion.matches ? 0 : 3800 + Math.random() * 800;
+    const start = performance.now();
+    let lastIndex = -1;
+
+    function step(now) {
+      const progress = duration ? Math.min(Math.max(0, now - start) / duration, 1) : 1;
+      const rotation = progress === 1 ? stop : angle + travel * (1 - (1 - progress) ** 3);
+      canvas.style.transform = 'rotate(' + rotation + 'rad)';
+      const index = Math.floor((circle * 0.75 - rotation) / sector);
+      if (duration && index !== lastIndex) playTick();
+      lastIndex = index;
+      if (progress < 1) return requestAnimationFrame(step);
+      angle = stop;
+      lockSpin(false);
+      playChime();
+      selected = pool[chosen];
+      el('modal-accent').style.background = SLICE_COLORS[chosen % SLICE_COLORS.length];
+      const theme = getCategoryInfo(selected.category);
+      el('modal-category-badge').textContent = theme.emoji + ' ' + theme.name;
+      el('modal-player-badge').textContent = currentPlayer() ? 'Para ' + currentPlayer() : '';
+      el('modal-question-text').textContent = selected.text;
+      el('btn-pass-turn').textContent = appState.players.length > 1 ? 'Passar a vez' : 'Pular pergunta';
+      dialog.showModal();
+    }
+    requestAnimationFrame(step);
+  }
+  spin.onclick = spinWheel;
+
+  function closeQuestion() {
+    dialog.close();
+    selected = null;
+    (spin.disabled ? el('btn-reset') : spin).focus({ preventScroll: true });
+  }
+  el('btn-mark-answered').onclick = () => {
+    selected.answered = true;
+    nextTurn();
+    updateWheel();
+    closeQuestion();
+    notify('Pergunta marcada como respondida.');
+  };
+  el('btn-pass-turn').onclick = () => {
+    nextTurn();
+    closeQuestion();
+    notify(appState.players.length > 1 ? 'Vez de ' + currentPlayer() : 'Pergunta mantida na roleta.');
+  };
+  el('btn-spin-again').onclick = () => {
+    closeQuestion();
+    spinWheel();
+  };
+  el('close-question').onclick = closeQuestion;
+  dialog.onclick = event => { if (event.target === dialog) closeQuestion(); };
+  dialog.oncancel = event => { event.preventDefault(); closeQuestion(); };
+
+  restore();
+  renderSound();
+  renderPlayers();
+  createFilters();
+  updateWheel();
+})();
 </script>
 </body></html>
