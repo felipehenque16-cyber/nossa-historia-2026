@@ -111,18 +111,19 @@ html{scroll-padding-top:calc(var(--nav-height) + 8px)}
 #menu-trigger{display:none}
 .masthead button:hover,.opening-game:hover{border-color:var(--champagne);background:#3c2a19}
 .opening :focus-visible,.masthead :focus-visible{outline:2px solid var(--champagne);outline-offset:4px}
-.opening{position:relative;isolation:isolate;display:grid;align-content:center;min-height:clamp(640px,96vh,75vw);min-height:clamp(640px,96svh,75vw);padding:calc(var(--nav-height) + 54px) var(--edge) 110px;overflow:hidden;background:#110d09;color:var(--light)}
-.moonlight,.moonlight img,.moonlight::after,.stardust{position:absolute;inset:0;width:100%;height:100%}
-.moonlight{z-index:-1;overflow:hidden}
-.moonlight img{object-fit:cover;object-position:75% 50%}
-.moonlight::after{content:"";background:linear-gradient(0deg,var(--bg),transparent 15%),linear-gradient(90deg,#0e0a0699,transparent 65%)}
-.stardust{z-index:1;pointer-events:none}
+/* Foto original em preto e branco. O cabeçalho ocupa uma faixa própria. */
+.opening{--night:#090909;position:relative;isolation:isolate;display:grid;align-content:center;min-height:clamp(580px,95vh,calc(50vw + var(--nav-height)));min-height:clamp(580px,95svh,calc(50vw + var(--nav-height)));padding:calc(var(--nav-height) + 54px) var(--edge) 110px;overflow:hidden;background:linear-gradient(to top,var(--bg),var(--night) 16%);color:var(--light)}
+.portrait{position:absolute;z-index:-2;inset:var(--nav-height) 0 0 auto;width:78%;height:min(50vw,calc(100% - var(--nav-height)));margin-block:auto;overflow:hidden}
+.portrait img,.portrait::after{position:absolute;inset:0;width:100%;height:100%}
+.portrait img{object-fit:cover;object-position:24% top}
+.portrait::after{content:"";background:linear-gradient(to top,var(--bg),transparent 17%),linear-gradient(to bottom,var(--night),transparent 10%),linear-gradient(90deg,var(--night) 1%,#090909e8 17%,#09090991 31%,transparent 46%)}
+.stardust{position:absolute;inset:0 48% 0 0;z-index:-1;pointer-events:none}
 .stardust i{position:absolute;width:3px;aspect-ratio:1;border-radius:50%;background:#ffe8ad;box-shadow:0 0 7px 1px #faaf4399;opacity:0}
 .opening-inner{position:relative;justify-self:start}
 .opening-kicker{display:flex;gap:14px;align-items:center;color:var(--champagne);font:12px/1.5 Arial,sans-serif;text-transform:uppercase;letter-spacing:.3em}
 .opening-kicker i{width:56px;height:1px;background:linear-gradient(to right,#97703b, var(--champagne));position:relative;margin-right:6px}
 .opening-kicker i::after{content:"";position:absolute;top:-5px;right:-5px;width:11px;height:11px;clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%);background:var(--champagne)}
-.opening h1{font:normal clamp(76px,8.7vw,150px)/1.1 Georgia,'Times New Roman',serif;letter-spacing:-.047em;margin:24px 0;white-space:nowrap}
+.opening h1{font:normal clamp(68px,8.25vw,149px)/1.1 Georgia,'Times New Roman',serif;letter-spacing:-.047em;margin:24px 0;white-space:nowrap}
 .opening h1 span,.opening h1 em{display:inline-block}
 .opening h1 em{font-size:.84em;color:var(--champagne);letter-spacing:-.06em}
 .opening-inner p{font:clamp(19px,1.6vw,26px)/1.55 Georgia,serif;max-width:min(45vw,500px);margin:0;color:#decfba;text-wrap:pretty}
@@ -137,9 +138,9 @@ html{scroll-padding-top:calc(var(--nav-height) + 8px)}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes names{from{opacity:0;transform:translateY(20px);filter:blur(7px)}to{opacity:1;transform:none;filter:none}}
 @keyframes glint{0%,100%{opacity:0}35%{opacity:.9}65%{opacity:.35}100%{transform:translate(12px,-44px)}}
-@keyframes moonrise{from{opacity:.2}to{opacity:1}}
+@keyframes revealPortrait{from{opacity:.2}to{opacity:1}}
 @media(prefers-reduced-motion:no-preference){
-  .opening.playing .moonlight{animation:moonrise 1.6s both}
+  .opening.playing .portrait{animation:revealPortrait 1.6s both}
   .opening.playing .stardust i{animation:glint 2.5s var(--delay) both}
   .opening.playing .opening-kicker{animation:rise .75s both}
   .opening.playing h1>*{animation:names 1.15s cubic-bezier(.17,.73,.24,1) .18s both}
@@ -160,7 +161,7 @@ html{scroll-padding-top:calc(var(--nav-height) + 8px)}
   #site-nav a,#presentBtn,#menu-trigger{font-size:13px}
   #presentBtn{padding:10px 13px}
   .opening-actions a{font-size:14px;padding-inline:16px}
-  .opening h1{font-size:9vw}
+  .opening h1{font-size:8.3vw}
 }
 @media(max-width:850px){
   .mast-inner{gap:10px}
@@ -174,13 +175,14 @@ html{scroll-padding-top:calc(var(--nav-height) + 8px)}
   .opening-actions a{padding:13px;min-height:46px}
   .opening-actions{gap:10px}
 }
-@media(max-width:760px){
+@media(max-width:850px){
   :root{--nav-height:62px}
   .monogram{font-size:26px}
-  .opening{--scene:clamp(340px,56svh,640px);min-height:100svh;align-content:end;padding:calc(var(--scene) - 22px) var(--edge) 72px;background:var(--bg);text-align:center}
-  .moonlight{height:var(--scene)}
-  .moonlight img{object-position:85% center}
-  .moonlight::after{background:linear-gradient(to top,var(--bg),transparent 23%),linear-gradient(#110d09ad,transparent 24%)}
+  .opening{--scene:min(92vw,520px);min-height:0;align-content:start;padding:calc(var(--nav-height) + var(--scene) - 8px) var(--edge) 72px;background:linear-gradient(to bottom,var(--night) var(--nav-height),var(--bg) var(--scene));text-align:center}
+  .portrait{inset:var(--nav-height) 0 auto;width:100%;height:var(--scene)}
+  .portrait img{object-position:75% top}
+  .portrait::after{background:linear-gradient(to top,var(--bg),transparent 21%),linear-gradient(to bottom,var(--night),transparent 9%)}
+  .stardust{inset:calc(var(--nav-height) + var(--scene) - 10px) 0 0}
   .opening-inner{justify-self:center;min-width:0}
   .opening-kicker{font-size:10px;letter-spacing:.24em;gap:10px;justify-content:center}
   .opening-kicker i{display:none}
@@ -190,7 +192,6 @@ html{scroll-padding-top:calc(var(--nav-height) + 8px)}
   .opening-actions .opening-main{gap:8px}
   .replay{bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap}
 }
-@media(min-width:560px) and (max-width:760px){.moonlight img{object-position:94% center}}
 @media(max-width:490px){
   .opening-actions{display:grid;grid-template-columns:1fr;margin-inline:auto;max-width:340px}
   .opening-actions a{font-size:15px}
@@ -243,10 +244,10 @@ html{scroll-padding-top:calc(var(--nav-height) + 8px)}
 </header>
 <main>
 <section class="opening" id="inicio" aria-labelledby="couple-title">
-  <div class="moonlight" aria-hidden="true">
-    <img src="./media/luar.webp" width="1859" height="846" alt="" fetchpriority="high">
-    <div class="stardust"></div>
+  <div class="portrait">
+    <img src="./media/capa.webp" width="1328" height="747" alt="Filipe e Thati abraçados, em preto e branco" fetchpriority="high">
   </div>
+  <div class="stardust" aria-hidden="true"></div>
   <div class="opening-inner">
     <div class="opening-kicker"><i aria-hidden="true"></i>Nossa história <span>·</span> 2026</div>
     <h1 id="couple-title"><span>Filipe</span> <em>&amp;</em> <span>Thati</span></h1>
