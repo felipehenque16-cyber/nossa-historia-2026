@@ -1134,7 +1134,10 @@ document.querySelector('#resetScore').onclick=()=>{if(confirm('Zerar o placar do
     void opening.offsetWidth;
     opening.classList.add('playing');
   }
-  document.getElementById('replay').onclick = playOpening;
+  document.getElementById('replay').onclick = () => {
+    window.scrollTo({top: 0, behavior: 'instant'});
+    playOpening();
+  };
   if (!location.hash || location.hash === '#inicio') playOpening();
 })();
 </script>
