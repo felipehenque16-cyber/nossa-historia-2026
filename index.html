@@ -3,90 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#171613">
+<meta name="theme-color" content="#100f0e">
 <title>Nossa história · 2026</title>
 <style>
-:root{--bg:#171613;--panel:#211f1a;--paper:#eee6d8;--muted:#b6aa98;--gold:#c7a66b;--line:#40392e}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--paper);font-family:Georgia,'Times New Roman',serif}button,input{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}.eyebrow{font:11px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}.btn{border:1px solid var(--gold);background:var(--gold);color:#1b1914;padding:13px 20px;border-radius:2px;font:12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}.btn.ghost{background:transparent;color:var(--paper);border-color:var(--line)}.section{padding:65px 0;border-top:1px solid var(--line)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px}.section h2{font-size:clamp(32px,5vw,48px);font-weight:400;margin:10px 0}.section p{color:var(--muted);line-height:1.6}.note{font:12px Arial,sans-serif;color:var(--muted);line-height:1.6}.footer{text-align:center;padding:65px 15px 90px;color:var(--muted)}.footer .big{font-size:clamp(28px,5vw,48px);color:var(--paper);line-height:1.2;margin:18px auto;max-width:750px}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--paper);color:#171613;padding:12px 18px;display:none;font:13px Arial,sans-serif;z-index:20}
-@media(max-width:700px){.section-head{display:block}}
-
-.mime-panel{background:var(--panel);border:1px solid var(--line);padding:clamp(16px,4vw,30px)}.mime-themes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:24px}.mime-theme{background:transparent;border:1px solid var(--line);color:var(--muted);padding:10px 13px;font:11px Arial,sans-serif;letter-spacing:.05em}.mime-theme.active{border-color:var(--gold);background:#342c20;color:var(--paper)}.mime-card{min-height:260px;border:1px solid var(--line);background:radial-gradient(ellipse at center,#40342155,transparent 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px}.mime-word{font-size:clamp(34px,7vw,64px);line-height:1.1;margin:18px 0 8px;color:var(--paper)}.mime-card p{color:var(--muted);margin:0 0 22px}.mime-controls{display:grid;grid-template-columns:1fr 1.5fr;gap:14px;margin-top:14px}.mime-timer,.mime-score{border:1px solid var(--line);padding:18px;text-align:center}.mime-timer strong{display:block;font:400 clamp(38px,7vw,56px) Georgia,serif;color:var(--gold);margin:10px 0}.mime-timer-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.teams{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.teams>div{display:grid;justify-items:center;gap:7px}.teams label{font:11px Arial,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}.teams strong{font:400 38px Georgia,serif;color:var(--gold)}.mime-reset{background:transparent;border:0;color:var(--muted);text-decoration:underline;font:11px Arial,sans-serif;padding:8px}.mime-note{margin:16px 0 0}@media(max-width:650px){.mime-controls{grid-template-columns:1fr}.mime-card{min-height:230px}}
-/* Roleta reflexiva */
-#roleta .wheel-secondary:hover,#category-filters button:hover{border-color:var(--gold)}
-#roleta [hidden]{display:none}
-#roleta :focus-visible{outline:2px solid var(--gold);outline-offset:4px}
-#roleta .section-head{align-items:center}
-#roleta .section-head p{margin-bottom:0}
-#roleta button:disabled,#roleta fieldset:disabled label{cursor:default;opacity:.65}
-#roleta .wheel-secondary,#category-filters button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:transparent;color:var(--paper);font:14px Arial,sans-serif;border:1px solid #685942;min-height:42px;padding:9px 14px;border-radius:2px}
-#btn-sound{white-space:nowrap}
-#btn-sound[aria-pressed="true"] #icon-sound-off,#btn-sound[aria-pressed="false"] #icon-sound-on{display:none}
-.wheel-panel{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;background:var(--panel);border:1px solid var(--line)}
-.wheel-stage{display:grid;justify-items:center;align-content:center;align-self:stretch;padding:48px 24px 26px;background:radial-gradient(ellipse at 50% 45%,#50402a77,transparent 69%),#1c1a16}
-.wheel-disc{position:relative;width:min(100%,360px);aspect-ratio:1;border-radius:50%;background:#322a1f;border:1px solid var(--gold);box-shadow:0 0 0 5px #211c15,0 0 0 6px #766040,0 16px 35px #08060294}
-.wheel-disc::before{content:"";position:absolute;inset:1.2%;border:2px dotted #d4b678;border-radius:50%}
-#wheel-canvas{position:absolute;inset:3.6%;width:92.8%;height:92.8%;border-radius:50%;box-shadow:0 0 0 2px #dec18c}
-.wheel-pointer{position:absolute;width:11%;top:-6%;left:44.5%;filter:drop-shadow(0 2px 2px #0006);z-index:1}
-#btn-spin-center{position:absolute;inset:36%;border-radius:50%;padding:0;background:radial-gradient(circle at 40% 30%,#413425,#191714 78%);border:3px solid #e1bd7c;box-shadow:0 3px 9px #26150566,0 0 0 4px #211b15;color:#ffe5b9;font:clamp(18px,3vw,29px) Georgia,serif}
-#btn-spin-center:hover:enabled{color:white;border-color:#fff1d3}
-#btn-spin-center:active:enabled{transform:scale(.96)}
-#roleta #btn-spin-center:disabled{opacity:1;font-size:clamp(14px,2.3vw,20px)}
-#roleta .wheel-hint{margin:28px 0 0;max-width:370px;text-align:center;font-size:15px;font-style:italic}
-.wheel-controls{min-width:0;padding:clamp(22px,3.5vw,46px);font:14px Arial,sans-serif}
-.wheel-controls h3{margin:0;font:400 clamp(25px,3vw,36px)/1.15 Georgia,serif;overflow-wrap:anywhere}
-#screen-setup>p{margin:12px 0 24px}
-#screen-setup .note{margin:16px 0 0}
-.wheel-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-#setup-mode-badge,#progress-text{color:var(--gold);font-size:13px}
-#form-player{display:flex;gap:8px;margin-top:10px}
-#input-player{min-width:0;flex:1;background:var(--bg);border:1px solid #685942;color:var(--paper);padding:12px;font-size:16px;border-radius:2px}
-#input-player::placeholder{font-size:14px;color:var(--muted)}
-#screen-setup #player-error{color:#ffb8b8;margin:8px 0}
-#players-list{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;max-height:155px;overflow:auto;margin:14px 0 22px}
-#players-list li{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:#342c20;padding-left:11px;border-radius:20px;max-width:100%;overflow-wrap:anywhere}
-#players-list button,.wheel-close{border:0;background:none;color:var(--gold);font:22px Arial,sans-serif;width:36px;height:36px;flex-shrink:0}
-#btn-start,#btn-mark-answered{width:100%;min-height:46px}
-.wheel-link{padding:10px 0;background:none;color:var(--gold);text-decoration:underline;text-underline-offset:4px;border:0;font:13px Arial,sans-serif}
-#wheel-options{border:0;padding:0;margin:24px 0 0;min-width:0}
-#wheel-options legend{padding:0}
-#category-filters{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
-#category-filters button{font-size:13px;padding:9px 11px;min-height:38px;text-align:left;justify-content:space-between;max-width:100%;border-color:#524837}
-#category-filters button span{color:var(--muted);font-size:12px}
-#category-filters button[aria-pressed="true"]{background:#382f20;color:#ffe7b8;border-color:var(--gold)}
-#specials-label{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:36px}
-#toggle-specials{margin:0;width:17px;height:17px;accent-color:var(--gold)}
-.wheel-stats{margin:18px 0 9px;font-size:13px;color:var(--muted)}
-.wheel-track{height:5px;background:#4b4236;margin-bottom:6px}
-#progress-bar{height:100%;background:var(--gold);width:0}
-#modal-question{background:var(--panel);color:var(--paper);border:1px solid var(--gold);width:min(510px,92vw);padding:0;max-height:92dvh;overscroll-behavior:contain}
-#modal-question::backdrop{background:#090807ce;backdrop-filter:blur(5px)}
-body:has(#modal-question[open]){overflow:hidden}
-#modal-card{position:relative;text-align:center;padding:clamp(20px,5vw,40px);background:radial-gradient(ellipse at top,#4a3c2855,transparent 85%)}
-.wheel-close{position:absolute;top:6px;right:6px}
-#modal-accent{width:48px;height:4px;margin:8px auto 22px}
-#modal-category-badge{line-height:1.7}
-#modal-player-badge{font:15px Arial,sans-serif;margin-top:12px;overflow-wrap:anywhere}
-#modal-question-text{font-size:clamp(23px,4vw,32px);line-height:1.3;color:var(--paper);margin:24px 0 30px;text-wrap:pretty}
-.wheel-alternatives{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-@media(max-width:820px){
-  .wheel-panel{grid-template-columns:minmax(0,1fr)}
-  #roleta .section-head{display:block}
-  #btn-sound{margin-top:15px}
-  .wheel-stage{padding:36px 24px 20px}
-  .wheel-disc{width:min(100%,320px)}
-  .wheel-controls{padding:24px 18px}
-  #btn-spin-center{font-size:clamp(18px,6vw,26px)}
-  #roleta .wheel-hint{font-size:14px;margin-top:22px}
-  .wheel-panel:has(#screen-game[hidden]) .wheel-controls{grid-row:1}
+:root{
+  --bg:#100f0e;--panel:#1a1917;--paper:#fff3df;--muted:#c2b7a7;
+  --gold:#e1be82;--line:#ddbb802d;--sans:Arial,Helvetica,sans-serif;
 }
-@media(max-width:420px){
-  #roleta .wheel-secondary{padding:8px 10px;font-size:13px}
-  #input-player{padding:10px 8px}
-  #category-filters button{font-size:12px}
-  #category-filters{display:grid;grid-template-columns:minmax(0,1fr)}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--paper);font-family:Georgia,'Times New Roman',serif}
+button,input{font:inherit;color:inherit}
+button{padding:0;border:none;background:transparent;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1120px,90%);margin-inline:auto}
+.section{padding-block:clamp(32px,4.8vh,58px) clamp(42px,6vw,88px)}
+.section+.section,.footer{border-top:1px solid var(--line)}
+.section svg:not(.sky,.wheel-pointer){width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.section-head,.wheel-row,.duet-top,.turn-line,.duet-actions{display:flex;align-items:center;gap:14px}
+.section-head,.wheel-row{justify-content:space-between}
+.section-head{align-items:end;margin-bottom:26px}
+.eyebrow{font:500 11px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.game-label{display:flex;gap:13px;align-items:center}
+.game-label i{display:block;width:38px;height:1px;background:#e1be8299}
+.section h2,.wheel-controls h3,.duet-board h3{font-weight:400;letter-spacing:-.035em;text-wrap:balance}
+.section h2{font-size:clamp(38px,4.45vw,58px);line-height:1.05;margin:10px 0 0}
+.section h2 em{color:var(--gold)}
+.btn,.wheel-secondary,.circle-btn,.icon-action,.mode-choice button,#category-filters button{display:inline-flex;align-items:center;justify-content:center;gap:9px;font:14px/1.4 var(--sans);transition:background-color .2s,border-color .2s,color .2s,box-shadow .2s,transform .2s}
+.btn,.wheel-secondary,.circle-btn{border-radius:100px}
+.btn{min-height:48px;padding:12px 25px;gap:14px;background:linear-gradient(110deg,#f4d59e,#dfb775);box-shadow:inset 0 1px #ffecbf,0 3px 16px #100b053d;color:#231809;font-weight:600}
+.btn:hover{box-shadow:inset 0 1px #ffecbf,0 2px 22px #ecbd782b;background:#f5d59f;transform:translateY(-1px)}
+.btn:active{transform:scale(.98)}
+.wheel-secondary,.circle-btn{border:1px solid #f4d7a442;color:#e8ddca;min-height:42px;padding:9px 16px}
+.wheel-secondary svg,.wheel-link,.icon-action{color:var(--gold)}
+.wheel-secondary:hover:enabled,.circle-btn:hover:enabled,.icon-action:hover{background-color:#ebc38310;border-color:#ecc683a6;color:var(--paper)}
+.wheel-link{font:13px/1.4 var(--sans);padding-block:8px}
+.wheel-link:hover:enabled{color:#ffe6b7;text-decoration:underline;text-underline-offset:4px}
+.icon-action,.circle-btn{border-radius:50%;width:44px;height:44px;flex:none;padding:0}
+.circle-btn:disabled{opacity:.42}
+#btn-sound{margin-bottom:4px;white-space:nowrap}
+#btn-sound[aria-pressed=true] #icon-sound-off,#btn-sound[aria-pressed=false] #icon-sound-on{display:none}
+.footer{text-align:center;padding:62px 10px 78px;color:var(--muted);font:14px/1.6 var(--sans)}
+.footer .big{font:400 clamp(26px,3.35vw,43px)/1.23 Georgia,serif;letter-spacing:-.03em;color:var(--paper);margin:24px auto;max-width:760px;text-wrap:balance}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;border-radius:18px;background:var(--paper);color:#171613;text-align:center;padding:12px 20px;display:none;font:14px/1.4 var(--sans);z-index:20;box-shadow:0 12px 40px #0005;pointer-events:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 
 /* Abertura e navegação */
 :root{--nav-height:76px;--champagne:#e5c287;--edge:max(6vw,calc((100vw - 1310px)/2))}
@@ -194,27 +156,179 @@ html{scroll-padding-top:calc(var(--nav-height) + 8px)}
   .opening-actions a{font-size:15px}
   #menu-trigger{padding:9px;gap:6px}
 }
-/* Modos da roleta */
-.mode-choice,.pair-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:24px}
-.mode-choice{border:1px solid #695333;border-radius:4px;background:#191712;gap:3px;padding:4px}
-.mode-choice button{display:flex;justify-content:center;align-items:center;gap:7px;min-height:44px;padding:9px 6px;border:1px solid transparent;border-radius:2px;background:none;color:#cec1aa;font:14px Arial,sans-serif}
-.mode-choice button[aria-pressed="true"]{color:#ffdfa3;background:#3a3021;border-color:#9b7a49}
+/* Mesa da roleta */
+.wheel-panel,.duet-board{position:relative;isolation:isolate;border-radius:24px;overflow:hidden;border:1px solid #e3bd7938;box-shadow:0 24px 64px -30px #000b}
+.wheel-panel{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;background:linear-gradient(120deg,#22211e,#191816);scroll-margin-top:18px}
+.wheel-stage{position:relative;isolation:isolate;align-self:stretch;display:grid;align-items:center;justify-items:center;overflow:hidden;background:radial-gradient(ellipse at center,#225149 0%,#0c2725 60%,#091b19 100%);padding:42px 34px 38px;border-right:1px solid var(--line)}
+.sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1;color:#ecc77e;pointer-events:none}
+.wheel-disc{position:relative;width:min(84%,432px);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 20deg,#a9723c,#ffe2a4 12%,#c89a55 19%,#885724 26%,#f2c982 39%,#fff1bc 46%,#97642d 59%,#ebba77 68%,#fce4ae 76%,#b37c38 84%,#fdd99c 93%,#a9723c);box-shadow:0 1px 0 1px #ffdf94,0 0 0 4px #28231b,0 0 0 5px #b4935b,0 16px 18px #010a099e,0 0 50px #e5b85a13;container-type:inline-size}
+.wheel-disc::before{content:"";position:absolute;inset:1.4%;background:repeating-conic-gradient(#fadca7 0 1deg,transparent 1deg 5deg),#392d1c;border-radius:50%;border:1px solid #674219}
+#wheel-canvas{position:absolute;inset:3.3%;width:93.4%;height:93.4%;border-radius:50%;box-shadow:0 0 0 2px #ffdb96,0 0 0 3px #462f1a;background:#143936}
+.wheel-pointer{position:absolute;width:10%;top:-5.7%;left:45%;filter:drop-shadow(0 3px 2px #0009);z-index:1}
+#btn-spin-center{position:absolute;inset:36.5%;border-radius:50%;padding:0;background:radial-gradient(circle at 32% 22%,#fff0bc,#e4ba75 63%,#be8943);border:1px solid #fff0be;box-shadow:0 0 0 3px #3b2918,0 0 0 5px #d7ac66,0 6px 16px 6px #031a17a8,inset 0 -3px 4px #9f673e99;color:#322211;font:italic 26px/1 Georgia,serif;font-size:7.1cqw;letter-spacing:-.04em;transition:filter .25s,transform .25s}
+#btn-spin-center::before{content:"";position:absolute;inset:5%;border:1px solid #966d3888;border-radius:50%}
+#btn-spin-center:hover:enabled{filter:brightness(1.08);transform:scale(1.04)}
+#btn-spin-center:active:enabled{transform:scale(.97)}
+#btn-spin-center:disabled{font-size:5.5cqw}
+.wheel-controls{min-width:0;padding:30px clamp(26px,3.4vw,46px);font:14px/1.5 var(--sans);color:var(--muted)}
+.wheel-controls h3{margin:0;font:400 clamp(29px,2.8vw,37px)/1.15 Georgia,serif;color:var(--paper);overflow-wrap:anywhere}
+#turn-text{min-width:0}
+#couple-game{margin-bottom:8px}
+#btn-back-setup{flex:none;min-height:40px;padding:8px 14px;gap:7px;font-size:13px}
+#btn-skip-turn{margin-top:1px;color:#d5c3a8}
+#wheel-options{border:none;min-width:0;padding:0;margin:15px 0 0}
+#wheel-options legend{width:100%;padding:17px 0 10px;border-top:1px solid var(--line)}
+#category-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px}
+#category-filters button{position:relative;justify-content:start;padding:8px 14px;min-height:41px;font-size:14px;font-weight:400;border:1px solid transparent;border-radius:30px;color:#ddd3c4;gap:11px;text-align:left}
+#category-filters svg{width:17px;height:17px;stroke-width:1.55;color:#d6b789}
+#category-filters button:hover:enabled{background:#f1cea80a;border-color:#f1cea835}
+#category-filters button[aria-pressed=true]{color:#ffe1ab;border-color:#dcb47470;background:#d7a3651a}
+#category-filters button[aria-pressed=true]::after{content:"";width:5px;height:5px;border-radius:50%;background:#e7c78f;margin-left:auto}
+#category-filters button[aria-pressed=true] svg{color:#ffe1ab}
+#specials-label{cursor:pointer;display:flex;gap:11px;align-items:center;font-size:13px;min-height:42px;margin:6px 0 0}
+#toggle-specials{appearance:none;margin:0;border:1px solid #716654;border-radius:18px;width:32px;height:18px;padding:2px;background:#3a3732;cursor:pointer}
+#toggle-specials::before{content:"";display:block;width:12px;height:12px;background:#d0c6b7;border-radius:50%;transition:transform .2s}
+#toggle-specials:checked{border-color:#c1a064;background:#7e623b}
+#toggle-specials:checked::before{transform:translateX(14px);background:#fce5b7}
+.wheel-stats{margin-top:13px;font-size:13px}
+#progress-text{font-variant-numeric:tabular-nums;color:var(--paper)}
+.wheel-track,.duet-progress{border-radius:4px;height:3px;background:#fbe3bf21;overflow:hidden}
+#progress-bar,.duet-progress i{display:block;height:100%;background:var(--gold);transition:width .35s}
+.wheel-track{margin:9px 0 4px}
+#btn-reset{font-size:12px;color:#beae97;padding:9px 0}
+#btn-reset:disabled{opacity:.5}
+#wheel-options:disabled,#btn-skip-turn:disabled,#btn-back-setup:disabled{opacity:.74}
+
+/* Participantes */
+#screen-setup{scroll-margin-top:18px}
+.mode-choice,.pair-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:26px}
+.mode-choice{border:1px solid var(--line);border-radius:26px;background:#12110f;gap:3px;padding:4px}
+.mode-choice button{border-radius:24px;min-height:41px;color:#cec1aa}
+.mode-choice button[aria-pressed=true]{color:#ffdfa3;background:#3a3021;box-shadow:inset 0 0 0 1px #dcb47466}
 .mode-choice button:hover{color:#ffdfa3}
-#screen-setup #classic-setup p,#screen-setup #couple-setup p{margin:12px 0 20px}
-.pair-fields label{min-width:0;display:grid;gap:8px;color:var(--muted)}
-.pair-fields input{min-width:0;width:100%;background:var(--bg);border:1px solid #685942;color:var(--paper);font:16px Arial,sans-serif;padding:12px;border-radius:2px}
-#pair-error{color:#ffb8b8}
-#couple-game{margin:0 0 10px}
-#modal-player-badge.pair-turn{display:inline-block;color:#f3d49b;padding:7px 14px;background:#392f20;border:1px solid #77613d;border-radius:20px;max-width:100%}
-#btn-mark-answered{overflow-wrap:anywhere;line-height:1.5}
-#screen-game .wheel-row h3{min-width:0}
-#btn-back-setup{flex-shrink:0}
-.wheel-panel,#screen-setup{scroll-margin-top:15px}
-@media(max-width:460px){
-  .mode-choice button{font-size:13px;gap:5px}
-  .wheel-panel .wheel-controls{padding:20px 14px}
-  .pair-fields input{padding:10px 8px}
-  .mode-choice svg{display:none}
+#screen-setup p{margin:12px 0 22px}
+.pair-fields label{display:grid;gap:8px}
+#screen-setup input{min-width:0;width:100%;background:#121210;border:1px solid #d7b78649;color:var(--paper);font:16px var(--sans);padding:13px;border-radius:12px}
+#screen-setup [role=alert]{color:#ffb8b8}
+#form-player{display:flex;gap:10px;margin-top:8px}
+#setup-mode-badge{font-size:13px;color:var(--gold)}
+#players-list{display:flex;align-items:center;list-style:none;max-height:135px;flex-wrap:wrap;padding:0;gap:6px;overflow:auto;margin:13px 0 20px}
+#players-list li{background:#fff2da0c;border-radius:18px;padding-left:14px;overflow-wrap:anywhere;max-width:100%;color:var(--paper);display:flex;align-items:center}
+#players-list button{width:36px;height:36px;flex:none;color:var(--gold);font-size:20px}
+#btn-start{width:100%}
+#screen-setup #storage-hint{font-size:12px;text-align:center;margin:13px auto 0;max-width:36ch;text-wrap:balance}
+
+/* Pergunta sorteada */
+#modal-question{position:fixed;width:min(520px,92vw);border-radius:26px;margin:auto;overflow:auto;border:1px solid #ccb17785;box-shadow:0 35px 110px #0009;padding:0;color:var(--paper);background:#191815;max-height:88dvh}
+#modal-question::backdrop{background:#030807b8;backdrop-filter:blur(8px)}
+#modal-question[open]{animation:rise .28s ease-out}
+#modal-card{padding:38px clamp(22px,4vw,44px) 28px;position:relative;text-align:center;background:radial-gradient(ellipse at 50% 0,#173d34,transparent 72%)}
+#close-question{position:absolute;top:9px;right:9px}
+#modal-accent{margin:0 auto 16px;color:var(--gold);display:flex;align-items:center;justify-content:center;gap:14px}
+#modal-accent::before,#modal-accent::after{content:"";width:48px;height:1px;background:#dfbb7859}
+#modal-accent svg{width:30px;height:30px;stroke-width:1.25}
+#modal-category-badge{line-height:1.6;text-wrap:balance}
+#modal-player-badge{font:14px/1.55 var(--sans);color:#eee2cb;margin-top:12px;overflow-wrap:anywhere}
+#modal-question-text{font:400 clamp(26px,3vw,35px)/1.22 Georgia,serif;letter-spacing:-.03em;margin:26px auto 32px;text-wrap:balance}
+#btn-mark-answered{width:100%;overflow-wrap:anywhere}
+.wheel-alternatives{display:flex;justify-content:space-around;gap:8px;margin-top:12px}
+.wheel-alternatives .wheel-secondary{font-size:13px;border-color:transparent;padding:8px;color:#d8c6aa}
+.wheel-alternatives .wheel-secondary:hover{border-color:transparent}
+body:has(dialog[open]){overflow:hidden}
+
+/* Entre nós */
+.duet-guide{margin:0 0 4px;font:15px/1.55 var(--sans);color:var(--muted);max-width:32ch;text-wrap:balance}
+.duet-board{background:#110c09;color:#fff3dc;display:grid;align-items:center;min-height:clamp(456px,41vw,520px)}
+.duet-board::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#100a079c,#100a0740 51%,transparent 67%),url('./media/entre-nos.webp') 75% center/cover no-repeat}
+.duet-content{width:60%;padding:44px 8% 44px 6%}
+.duet-top{gap:12px;color:var(--gold)}
+.duet-top svg[aria-hidden]{width:26px;height:26px;stroke-width:1.3}
+.duet-progress{width:96px;height:2px;margin-left:6px}
+.duet-turn{display:flex;flex-direction:column;margin:30px 0}
+.turn-line{font:15px/1.55 var(--sans);gap:5px;overflow-wrap:anywhere;color:#dfd3bf}
+.turn-line strong{color:#f5d295;font-weight:600}
+.turn-separator{display:inline-block;margin:0 5px;color:var(--gold)}
+.duet-board h3{display:flex;align-items:center;margin:12px 0 0;font-size:clamp(34px,3.75vw,48px);min-height:3.36em;line-height:1.12;letter-spacing:-.025em}
+.duet-actions .btn{min-height:50px;padding-inline:26px}
+.duet-actions .circle-btn{width:50px;height:50px}
+.duet-actions svg[aria-hidden]{width:20px;height:20px}
+.opening-actions a{border-radius:30px}
+.opening-actions .opening-main{gap:10px}
+
+@media(min-width:851px) and (max-width:1030px){
+  .wheel-panel{grid-template-columns:1fr 1fr}
+  .wheel-controls{padding:26px 22px}
+  .wheel-stage{padding-inline:15px}
+  #category-filters{column-gap:6px}
+  #category-filters button{font-size:13px;gap:9px;padding-inline:10px}
+  .duet-content{width:64%;padding-inline:5%}
+}
+@media(min-width:851px) and (max-height:810px){
+  .section{padding-top:22px}
+  .section-head{margin-bottom:20px}
+  .section h2{font-size:46px}
+  .wheel-stage{padding-block:30px}
+  .wheel-disc{width:min(78%,394px)}
+  .wheel-controls{padding-block:22px}
+  #wheel-options{margin-top:9px}
+  #wheel-options legend{padding-top:13px}
+  #category-filters button{min-height:37px;padding-block:6px}
+}
+@media(max-width:850px){
+  .wrap{width:min(94%,600px)}
+  .section{padding-block:32px 48px}
+  .section-head{gap:10px;margin:0 5px 20px}
+  .section h2{font-size:clamp(31px,6.8vw,44px)}
+  .eyebrow{font-size:10px;letter-spacing:.16em}
+  .wheel-panel,.duet-board{border-radius:20px}
+  .wheel-panel{grid-template-columns:minmax(0,1fr)}
+  .wheel-stage{border-right:none;border-bottom:1px solid var(--line);padding:34px 12px 26px}
+  .wheel-disc{width:min(74vw,325px)}
+  .wheel-controls{padding:24px clamp(18px,5.5vw,36px) 16px}
+  #wheel-options{margin-top:10px}
+  #wheel-options legend{padding-top:16px}
+  #category-filters{gap:4px 10px}
+  #category-filters button{min-height:44px;font-size:14px;gap:9px;padding-inline:12px}
+  #specials-label,#btn-reset{min-height:44px}
+  #screen-setup{padding-bottom:9px}
+  #entre-nos .section-head{display:block}
+  .duet-guide{margin:12px 0 0;font-size:14px;max-width:none}
+  .duet-board{display:block;background:#100b08;padding:0}
+  .duet-board::before{inset:0 0 auto;height:clamp(212px,56vw,305px);background:linear-gradient(0deg,#100b08 0%,transparent 23%),url('./media/entre-nos.webp') 92% 42%/cover no-repeat}
+  .duet-content{width:auto;padding:clamp(196px,53vw,290px) 7% 34px}
+  .duet-top{gap:10px}
+  .duet-turn{margin:13px 0 24px}
+  .turn-line{font-size:14px}
+  .duet-board h3{margin-top:8px;font-size:clamp(29px,7.6vw,40px);min-height:3.45em;line-height:1.15}
+  .duet-actions .btn{flex:1;max-width:245px}
+}
+@media(max-width:530px){
+  .section-head{align-items:center}
+  #sound-text{display:none}
+  #btn-sound{width:44px;height:44px;min-height:0;padding:0;margin:8px 0 0}
+  .wheel-controls h3{font-size:28px}
+  #btn-back-setup{font-size:12px;gap:6px;padding:8px 12px}
+  #btn-back-setup svg{width:16px;height:16px}
+  .wheel-row{gap:8px}
+  .mode-choice button{font-size:13px}
+  .pair-fields{gap:10px}
+  .duet-actions .btn{padding-inline:12px}
+  .turn-separator{margin:0 2px}
+  #category-filters{column-gap:6px}
+  #category-filters button{font-size:13px;gap:8px;padding-inline:10px}
+}
+@media(max-width:380px){
+  .section h2{font-size:28px}
+  .section{padding-top:23px}
+  .wheel-controls{padding-inline:12px}
+  .wheel-controls h3{font-size:25px}
+  #category-filters button{padding-inline:7px;gap:6px}
+  #category-filters svg{width:15px;height:15px}
+  #btn-back-setup svg,.mode-choice svg{display:none}
+  .duet-content{padding-inline:6%}
+  .turn-line{font-size:13px}
+  .duet-actions{gap:9px}
+  .duet-actions .btn{font-size:13px;gap:8px}
 }
 </style>
 </head>
@@ -224,8 +338,8 @@ html{scroll-padding-top:calc(var(--nav-height) + 8px)}
     <a class="monogram" href="#inicio" aria-label="Filipe e Thati, início">F<em>&amp;</em>T</a>
     <nav id="site-nav" aria-label="Navegação principal">
       <a href="#inicio" aria-current="location">Início</a>
-      <a href="#mimeSection">Mímica</a>
       <a href="#roleta">Roleta</a>
+      <a href="#entre-nos">Entre nós</a>
     </nav>
     <button type="button" id="menu-trigger" aria-controls="site-nav" aria-expanded="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg>Menu
@@ -241,14 +355,15 @@ html{scroll-padding-top:calc(var(--nav-height) + 8px)}
   <div class="opening-inner">
     <div class="opening-kicker"><i aria-hidden="true"></i>Nossa história <span>·</span> 2026</div>
     <h1 id="couple-title"><span>Filipe</span> <em>&amp;</em> <span>Thati</span></h1>
-    <p>Uma rodada de mímica para rir juntos. Um giro na roleta para conversar sobre o nosso ano.</p>
+    <p>Um giro pelo nosso ano e 24 perguntas só sobre nós dois.</p>
     <div class="opening-actions">
-      <a href="#mimeSection" class="opening-main">Jogar mímica
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-      </a>
-      <a href="#roleta" class="opening-game">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/><circle cx="12" cy="12" r="3" fill="#171613"/></svg>
+      <a href="#roleta" class="opening-main">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/><circle cx="12" cy="12" r="3" fill="#e5c287"/></svg>
         Roleta de fim de ano
+      </a>
+      <a href="#entre-nos" class="opening-game">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5l-6 5Z"/><path d="M12 14s-4-2.5-4-5a2.1 2.1 0 0 1 4-1 2.1 2.1 0 0 1 4 1c0 2.5-4 5-4 5Z"/></svg>
+        Perguntas a dois
       </a>
     </div>
   </div>
@@ -256,24 +371,11 @@ html{scroll-padding-top:calc(var(--nav-height) + 8px)}
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M4 10a8.5 8.5 0 1 1 .8 7"/></svg>Rever abertura
   </button>
 </section>
-<section class="section wrap" id="mimeSection">
-<div class="section-head"><div><div class="eyebrow">Hora de rir juntos</div><h2>Desafio da mímica.</h2><p>Escolham um tema, sorteiem uma palavra e tentem fazer o outro adivinhar sem falar!</p></div></div>
-<div class="mime-panel">
-<div class="mime-themes" id="mimeThemes" aria-label="Temas da mímica"></div>
-<div class="mime-card" aria-live="polite"><div class="eyebrow" id="mimeCategory">PRONTO PARA JOGAR?</div><div class="mime-word" id="mimeWord">🎭</div><p id="mimeHint">Escolha um tema e toque em “Sortear desafio”.</p><button class="btn" id="drawMime">Sortear desafio</button></div>
-<div class="mime-controls">
-<div class="mime-timer"><span class="eyebrow">TEMPO DA RODADA</span><strong id="mimeClock">01:00</strong><div class="mime-timer-actions"><button class="btn ghost" id="startMimeTimer">Iniciar</button><button class="btn ghost" id="resetMimeTimer">Zerar</button></div></div>
-<div class="mime-score"><span class="eyebrow">PLACAR</span><div class="teams"><div><label>Time 1</label><strong id="scoreOne">0</strong><button class="btn ghost" id="pointOne">+1 ponto</button></div><div><label>Time 2</label><strong id="scoreTwo">0</strong><button class="btn ghost" id="pointTwo">+1 ponto</button></div></div><button class="mime-reset" id="resetScore">Zerar placar</button></div>
-</div>
-<p class="note mime-note">Regras rápidas: não pode falar, escrever letras no ar ou apontar para objetos com palavras escritas. Vale usar o corpo todo! Cada acerto vale 1 ponto. Quando o tempo acabar, passa a vez.</p>
-</div></section>
-
 <section id="roleta" class="section wrap" aria-labelledby="wheel-title">
   <div class="section-head">
     <div>
-      <div class="eyebrow">Uma pausa para conversar</div>
-      <h2 id="wheel-title">Roleta reflexiva de fim de ano.</h2>
-      <p>Um encontro gentil para celebrar 2026 e acolher 2027.</p>
+      <div class="eyebrow game-label">01 <i></i> Retrospectiva 2026</div>
+      <h2 id="wheel-title">Roleta de <em>fim de ano</em></h2>
     </div>
     <button type="button" id="btn-sound" class="wheel-secondary" aria-label="Som da roleta" aria-pressed="true">
       <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -286,18 +388,48 @@ html{scroll-padding-top:calc(var(--nav-height) + 8px)}
   </div>
   <div class="wheel-panel">
     <div class="wheel-stage">
+      <svg class="sky" aria-hidden="true" viewBox="0 0 600 540" preserveAspectRatio="xMidYMid slice" fill="none">
+        <defs>
+          <path id="twinkle" fill="currentColor" d="M0-10C1.2-1.5 1.5-1.2 8 0 1.5 1.2 1.2 1.5 0 10-1.2 1.5-1.5 1.2-8 0-1.5-1.2-1.2-1.5 0-10Z"/>
+          <pattern id="night-sky" width="183" height="170" patternUnits="userSpaceOnUse">
+            <g fill="currentColor">
+              <circle cx="18" cy="31" r="1.1" opacity=".7"/><circle cx="137" cy="14" r=".9"/>
+              <circle cx="106" cy="108" r="1.3" opacity=".5"/><circle cx="80" cy="149" r=".7"/>
+              <circle cx="46" cy="92" r=".9"/><circle cx="162" cy="69" r=".8" opacity=".5"/>
+              <circle cx="159" cy="128" r=".9"/><circle cx="69" cy="45" r=".9" opacity=".4"/>
+            </g>
+          </pattern>
+        </defs>
+        <path fill="url(#night-sky)" d="M0 0h600v540H0z"/>
+        <g stroke="currentColor" stroke-width=".7" opacity=".29">
+          <circle cx="300" cy="270" r="252"/><circle cx="300" cy="270" r="265" stroke-dasharray="1 6"/>
+          <ellipse cx="300" cy="270" rx="338" ry="145" transform="rotate(-34 300 270)"/>
+          <ellipse cx="300" cy="270" rx="338" ry="145" transform="rotate(34 300 270)"/>
+        </g>
+        <use href="#twinkle" transform="translate(78 102) scale(1.15)"/>
+        <use href="#twinkle" transform="translate(90 84) scale(.53)"/>
+        <use href="#twinkle" transform="translate(48 270) scale(.65)"/>
+        <use href="#twinkle" transform="translate(110 435) scale(.85)"/>
+        <use href="#twinkle" transform="translate(518 111) scale(.86)"/>
+        <use href="#twinkle" transform="translate(552 270) scale(.6)"/>
+        <use href="#twinkle" transform="translate(513 390) scale(1.24)"/>
+        <use href="#twinkle" transform="translate(529 406) scale(.65)"/>
+      </svg>
       <div class="wheel-disc">
-        <svg class="wheel-pointer" aria-hidden="true" viewBox="0 0 38 46">
-          <path d="M19 44C16 38 4 24 4 16a15 15 0 0 1 30 0c0 8-12 22-15 28Z" fill="#c7a66b" stroke="#332510" stroke-width="1.5"/>
-          <circle cx="19" cy="16" r="5.4" fill="#211f1a" stroke="#f7deb1" stroke-width="1.5"/>
+        <svg class="wheel-pointer" aria-hidden="true" viewBox="0 0 42 52">
+          <defs><linearGradient id="metal" x2=".85" y2=".7"><stop stop-color="#b78042"/><stop offset=".45" stop-color="#ffebaf"/><stop offset="1" stop-color="#c78d44"/></linearGradient></defs>
+          <path d="M21 50 3 16 8 4Q21 0 34 4L39 16Z" fill="url(#metal)" stroke="#533614" stroke-width="1.3"/>
+          <path d="M21 47 6 17 21 25 36 17Z" fill="#805224" opacity=".65"/>
+          <path d="M21 47V25L36 17Z" fill="#ffe09a"/>
+          <circle cx="21" cy="14" r="6.4" fill="#173d39" stroke="#845121"/>
+          <circle cx="20" cy="13" r="4.3" fill="#24685f"/>
         </svg>
         <canvas id="wheel-canvas" aria-hidden="true"></canvas>
         <button type="button" id="btn-spin-center">Girar</button>
       </div>
-      <p class="wheel-hint">Quando cair uma pergunta emocionante, não há pressa. Deixem a conversa acontecer.</p>
     </div>
     <div class="wheel-controls">
-      <div id="screen-setup">
+      <div id="screen-setup" hidden>
         <div class="mode-choice" role="group" aria-label="Como jogar">
           <button type="button" id="mode-couple" aria-pressed="true" aria-controls="couple-setup">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21S2 14 2 8a5 5 0 0 1 10-1A5 5 0 0 1 22 8c0 6-10 13-10 13Z"/></svg>
@@ -331,11 +463,13 @@ html{scroll-padding-top:calc(var(--nav-height) + 8px)}
         <button class="btn" type="button" id="btn-start">Começar a dois</button>
         <p class="note" id="storage-hint">Os nomes e o progresso ficam neste navegador. A roleta não grava suas respostas.</p>
       </div>
-      <div id="screen-game" hidden>
+      <div id="screen-game">
         <div class="eyebrow" id="couple-game" hidden>Modo casal</div>
         <div class="wheel-row">
           <h3 id="turn-text" aria-live="polite"></h3>
-          <button type="button" class="wheel-secondary" id="btn-back-setup">Jogadores</button>
+          <button type="button" class="wheel-secondary" id="btn-back-setup">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 3a4 4 0 0 1 0 8m2 3a5 5 0 0 1 4 5v2"/></svg>
+            Jogadores</button>
         </div>
         <button type="button" class="wheel-link" id="btn-skip-turn" hidden>Passar a vez →</button>
         <fieldset id="wheel-options">
@@ -354,8 +488,8 @@ html{scroll-padding-top:calc(var(--nav-height) + 8px)}
   </div>
   <dialog id="modal-question" aria-labelledby="modal-question-text" aria-describedby="modal-player-badge">
     <div id="modal-card">
-      <button class="wheel-close" type="button" id="close-question" aria-label="Fechar pergunta">×</button>
-      <div id="modal-accent"></div>
+      <button class="icon-action" type="button" id="close-question" aria-label="Fechar pergunta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+      <div id="modal-accent" aria-hidden="true"></div>
       <div id="modal-category-badge" class="eyebrow"></div>
       <div id="modal-player-badge" aria-live="polite" aria-atomic="true"></div>
       <p id="modal-question-text"></p>
@@ -367,28 +501,55 @@ html{scroll-padding-top:calc(var(--nav-height) + 8px)}
     </div>
   </dialog>
 </section>
+
+<section id="entre-nos" class="section wrap" aria-labelledby="duet-title">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow game-label">02 <i></i> Perguntas a dois</div>
+      <h2 id="duet-title">Entre <em>nós</em></h2>
+    </div>
+    <p class="duet-guide">Leiam a pergunta em voz alta. A cada carta, vocês trocam de papel.</p>
+  </div>
+  <div class="duet-board">
+    <div class="duet-content">
+      <div class="duet-top">
+        <svg aria-hidden="true" viewBox="0 0 28 28"><path d="m8 20-4-1a2 2 0 0 1-1.4-2.4l3.3-12a2 2 0 0 1 2.4-1.4L17 5.5"/><rect x="10" y="6" width="14" height="19" rx="2.5" transform="rotate(10 17 15.5)"/><path d="M16.5 19s-3-3.3-2.5-5.1a1.8 1.8 0 0 1 3.4-.2 1.8 1.8 0 0 1 3.2 1.5c-.3 1.6-4.1 3.8-4.1 3.8Z"/></svg>
+        <span class="eyebrow" id="card-index"></span>
+        <div class="duet-progress" aria-hidden="true"><i id="card-progress"></i></div>
+      </div>
+      <div class="duet-turn" aria-live="polite" aria-atomic="true">
+        <div class="turn-line">
+          <span><strong id="card-asker"></strong> pergunta <span class="turn-separator" aria-hidden="true">·</span> <strong id="card-listener"></strong> responde</span>
+          <button type="button" id="card-swap" class="icon-action" aria-label="Trocar quem pergunta" title="Trocar quem pergunta">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h17l-4-4m5 14H4l4 4"/></svg>
+          </button>
+        </div>
+        <h3 id="card-question"></h3>
+      </div>
+      <div class="duet-actions">
+        <button type="button" id="card-prev" class="circle-btn" aria-label="Carta anterior" title="Carta anterior">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+        </button>
+        <button type="button" id="card-next" class="btn">
+          <span id="card-action">Próxima carta</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 <footer class="footer wrap"><div class="eyebrow">E a história continua</div><div class="big">Não precisamos de um ano perfeito. Só queremos continuar escolhendo viver a vida lado a lado.</div><div>Com carinho, para nós dois. ✦</div></footer>
 <div class="toast" id="toast" role="status"></div>
 <script>
-function notify(msg){const t=document.querySelector('#toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2800)}
-
-const mimeDecks={'Misturado':['Fazer café','Andar de bicicleta','Escovar os dentes','Perder o ônibus','Dançar forró','Tirar uma selfie','Montar uma barraca','Procurar a chave','Tomar chuva','Apagar uma vela','Fazer uma ligação','Abrir um presente'],'Animais':['Pinguim','Macaco','Girafa','Caranguejo','Canguru','Gato assustado','Cachorro pedindo carinho','Galinha botando ovo','Sapo pulando','Elefante','Preguiça','Pavão'],'Profissões':['Bombeiro','Professor','Cozinheiro','Fotógrafo','Dentista','Astronauta','Cabeleireiro','Pescador','Dançarino','Médico','Jardineiro','Garçom'],'Objetos':['Guarda-chuva','Liquidificador','Escova de cabelo','Ventilador','Controle remoto','Mala de viagem','Relógio','Óculos escuros','Secador de cabelo','Violão','Cadeira de balanço','Chave'],'Ações':['Fugir de uma abelha','Pisar em algo gelado','Amarrar o cadarço','Carregar muitas sacolas','Cantar no chuveiro','Tentar abrir um pote','Surfar numa onda','Fazer musculação','Montar um móvel','Pegar no sono','Soltar pipa','Derrubar pipoca'],'Filmes e séries':['Titanic','Harry Potter','Homem-Aranha','Divertida Mente','O Rei Leão','Procurando Nemo','Stranger Things','Round 6','Wandinha','Jurassic Park','Toy Story','Missão Impossível'],'Sentimentos':['Alegria','Vergonha','Ciúme','Surpresa','Medo de barata','Ansiedade antes de uma viagem','Orgulho','Saudade','Paixão','Confusão','Alívio','Sono'],'Vida a dois':['Primeiro encontro','Pedido de namoro','Escolher um filme por uma hora','Disputar o controle da TV','Tirar foto de casal','Preparar jantar juntos','Dançar na sala','Fazer as pazes','Montar uma viagem','Acordar atrasado','Escolher o que pedir para comer','Abraço de Ano-Novo'],'Ano de 2026':['Uma conquista','Uma viagem marcante','Uma comida que virou favorita','Um dia de muita chuva','Uma comemoração','Uma foto engraçada','Uma meta realizada','Um passeio a dois','Uma surpresa','Uma música que marcou o ano','Uma lembrança inesquecível','A contagem regressiva da virada']};
-let mimeTheme='Misturado',mimeUsed={},mimeTime=60,mimeInterval=null,mimeScores=[0,0];
-function renderMimeThemes(){const el=document.querySelector('#mimeThemes');el.innerHTML=Object.keys(mimeDecks).map(t=>'<button class="mime-theme '+(mimeTheme===t?'active':'')+'" data-mime-theme="'+t+'">'+t+'</button>').join('');el.querySelectorAll('[data-mime-theme]').forEach(b=>b.onclick=()=>{mimeTheme=b.dataset.mimeTheme;renderMimeThemes();document.querySelector('#mimeCategory').textContent=mimeTheme.toUpperCase();document.querySelector('#mimeWord').textContent='🎭';document.querySelector('#mimeHint').textContent='Tema selecionado. Sorteie um desafio!'})}
-function drawMime(){const deck=mimeDecks[mimeTheme];let used=mimeUsed[mimeTheme]||[];if(used.length>=deck.length){used=[];mimeUsed[mimeTheme]=used;notify('Todos os desafios deste tema já saíram. O baralho vai recomeçar!')}const choices=deck.map((v,i)=>({v,i})).filter(x=>!used.includes(x.i));const pick=choices[Math.floor(Math.random()*choices.length)];used.push(pick.i);mimeUsed[mimeTheme]=used;document.querySelector('#mimeCategory').textContent=mimeTheme.toUpperCase();document.querySelector('#mimeWord').textContent=pick.v;document.querySelector('#mimeHint').textContent='Faça a mímica sem dizer nenhuma palavra!'}
-function paintMimeClock(){document.querySelector('#mimeClock').textContent=String(Math.floor(mimeTime/60)).padStart(2,'0')+':'+String(mimeTime%60).padStart(2,'0')}
-function stopMimeTimer(){clearInterval(mimeInterval);mimeInterval=null;document.querySelector('#startMimeTimer').textContent='Iniciar'}
-function startMimeTimer(){if(mimeInterval)return;if(mimeTime<=0)mimeTime=60;document.querySelector('#startMimeTimer').textContent='Pausar';mimeInterval=setInterval(()=>{mimeTime--;paintMimeClock();if(mimeTime<=0){stopMimeTimer();notify('Tempo esgotado! Troquem a vez 🎭')}},1000)}
-function updateMimeScores(){document.querySelector('#scoreOne').textContent=mimeScores[0];document.querySelector('#scoreTwo').textContent=mimeScores[1]}
-renderMimeThemes();paintMimeClock();
-document.querySelector('#drawMime').onclick=drawMime;
-document.querySelector('#startMimeTimer').onclick=()=>mimeInterval?stopMimeTimer():startMimeTimer();
-document.querySelector('#resetMimeTimer').onclick=()=>{stopMimeTimer();mimeTime=60;paintMimeClock()};
-document.querySelector('#pointOne').onclick=()=>{mimeScores[0]++;updateMimeScores()};
-document.querySelector('#pointTwo').onclick=()=>{mimeScores[1]++;updateMimeScores()};
-document.querySelector('#resetScore').onclick=()=>{if(confirm('Zerar o placar dos dois times?')){mimeScores=[0,0];updateMimeScores()}};
-
+let noticeTimer;
+function notify(msg) {
+  const toast = document.getElementById('toast');
+  clearTimeout(noticeTimer);
+  toast.textContent = msg;
+  toast.style.display = 'block';
+  noticeTimer = setTimeout(() => { toast.style.display = 'none'; }, 2800);
+}
 </script>
 <script>
 // Roleta reflexiva de fim de ano
@@ -415,23 +576,35 @@ document.querySelector('#resetScore').onclick=()=>{if(confirm('Zerar o placar do
 
   const STORAGE_KEY = 'roleta_reflexiva_2026_v2';
   const MAX_PLAYERS = 20;
-  const SLICE_COLORS = [
-    '#FDE2E4',
-    '#E2ECE9',
-    '#E8E0F5',
-    '#FFF1E6',
-    '#FAD2E1',
-    '#DDE7C7'
-  ];
+  // Os rótulos curtos aparecem nos botões. A carta mostra o tema por extenso.
+  const allThemes = { id: 'all', name: 'Todos os temas', label: 'Todos', path:
+    'M10 3c.9 6.4 2 7.6 8 9-6 1.4-7.1 2.6-8 9-.9-6.4-2-7.6-8-9 6-1.4 7.1-2.6 8-9Zm9-1v6m-3-3h6' };
   const CATEGORIES = [
-    { id: 'gratidao', name: 'Gratidão', emoji: '🌸' },
-    { id: 'autoconhecimento', name: 'Autoconhecimento', emoji: '🪞' },
-    { id: 'relacionamentos', name: 'Relacionamentos', emoji: '💞' },
-    { id: 'sonhos', name: 'Sonhos & Futuro', emoji: '✨' },
-    { id: 'desapego', name: 'Desapego & Aprendizados', emoji: '🍃' },
-    { id: 'espiritualidade', name: 'Espiritualidade', emoji: '🕊️' },
-    { id: 'conquistas', name: 'Conquistas, desafios e diversão', emoji: '🎉' }
+    { id: 'gratidao', name: 'Gratidão', label: 'Gratidão', path:
+      'M12 21S2 15 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 7-10 13-10 13Z' },
+    { id: 'autoconhecimento', name: 'Autoconhecimento', label: 'Sobre mim', path:
+      'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-1a7 6 0 0 1 7-6h2a7 6 0 0 1 7 6v1' },
+    { id: 'relacionamentos', name: 'Relacionamentos', label: 'Relações', path:
+      'M14 12a6 6 0 1 1-12 0 6 6 0 0 1 12 0Zm8 0a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z' },
+    { id: 'sonhos', name: 'Sonhos e futuro', label: 'Sonhos', path:
+      'M21 14a9.5 9.5 0 0 1-11-11 9.5 9.5 0 1 0 11 11ZM17 3v6m-3-3h6' },
+    { id: 'desapego', name: 'Desapego e aprendizados', label: 'Desapego', path:
+      'M6 18C-2 4 15 7 21 3c0 11-3 20-15 15Zm-3 3 12-11' },
+    { id: 'espiritualidade', name: 'Espiritualidade', label: 'Fé e paz', path:
+      'M3 18h18M6 21h12M6 15a6 6 0 0 1 12 0M12 3v3M4 6l2 2m12 0 2-2M2 13h1m18 0h1' },
+    { id: 'conquistas', name: 'Conquistas, desafios e diversão', label: 'Conquistas', path:
+      'm12 2 3 6.5 7 1-5.2 5.1 1.2 7L12 18l-6 3.6 1.2-7L2 9.5l7-1Z' }
   ];
+  function themeIcon(theme) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    const path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', theme.path);
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.append(path);
+    return svg;
+  }
 
   const QUESTIONS_BY_CATEGORY = {
     gratidao: [
@@ -539,7 +712,7 @@ document.querySelector('#resetScore').onclick=()=>{if(confirm('Zerar o placar do
 
   function getCategoryInfo(id) {
     if (id === 'especiais') {
-      return { id: 'especiais', name: 'Momento Especial', emoji: '💌' };
+      return { id: 'especiais', name: 'Momento Especial', path: CATEGORIES[0].path };
     }
     return CATEGORIES.find(function (c) { return c.id === id; }) || CATEGORIES[0];
   }
@@ -689,6 +862,7 @@ document.querySelector('#resetScore').onclick=()=>{if(confirm('Zerar o placar do
     }
     error.hidden = true;
     appState.coupleNames = names;
+    refreshCardNames();
     return true;
   }
 
@@ -778,6 +952,7 @@ document.querySelector('#resetScore').onclick=()=>{if(confirm('Zerar o placar do
     if (spinning) return;
     game.hidden = true;
     setup.hidden = false;
+    updateWheel();
     el('btn-start').focus({ preventScroll: true });
     setup.scrollIntoView({ block: 'nearest' });
   };
@@ -802,11 +977,12 @@ document.querySelector('#resetScore').onclick=()=>{if(confirm('Zerar o placar do
   }
   const available = () => forCategory(category).filter(q => !q.answered);
   function createFilters() {
-    for (const theme of [{id: 'all', name: 'Todas', emoji: '🌈'}, ...CATEGORIES]) {
+    for (const theme of [allThemes, ...CATEGORIES]) {
       const button = document.createElement('button');
       button.type = 'button';
       button.dataset.theme = theme.id;
-      button.append(theme.emoji + ' ' + theme.name, document.createElement('span'));
+      button.append(themeIcon(theme), theme.label);
+      button.title = theme.name;
       button.onclick = () => {
         if (spinning) return;
         category = theme.id;
@@ -820,7 +996,8 @@ document.querySelector('#resetScore').onclick=()=>{if(confirm('Zerar o placar do
       const id = button.dataset.theme;
       const items = forCategory(id);
       button.setAttribute('aria-pressed', String(id === category));
-      button.lastElementChild.textContent = items.filter(q => q.answered).length + '/' + items.length;
+      const done = items.filter(q => q.answered).length;
+      button.setAttribute('aria-description', button.title + ' · ' + done + ' de ' + items.length + ' concluídas');
     }
     specials.checked = appState.includeSpecials;
     el('specials-label').hidden = category !== 'all';
@@ -832,6 +1009,7 @@ document.querySelector('#resetScore').onclick=()=>{if(confirm('Zerar o placar do
     el('status-text').textContent = pool.length === 0 ? 'Rodada concluída!' :
       pool.length + (pool.length === 1 ? ' disponível na roleta' : ' disponíveis na roleta');
     el('btn-reset').textContent = category === 'all' ? 'Reiniciar progresso' : 'Reiniciar este tema';
+    el('btn-reset').disabled = !done;
     spin.disabled = !pool.length;
     spin.textContent = pool.length ? 'Girar' : 'Fim';
     drawWheel(pool);
@@ -853,40 +1031,70 @@ document.querySelector('#resetScore').onclick=()=>{if(confirm('Zerar o placar do
   // Desenha uma vez por mudança de tema ou de progresso. Durante o giro, só a rotação muda.
   function drawWheel(pool) {
     const ctx = canvas.getContext('2d');
-    const size = 360;
-    canvas.width = canvas.height = size * 3;
+    canvas.width = canvas.height = 1080;
     ctx.scale(3, 3);
-    ctx.translate(size / 2, size / 2);
+    ctx.translate(180, 180);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
     if (!pool.length) {
       canvas.style.transform = 'none';
-      ctx.fillStyle = '#FFF1E6';
-      ctx.fillRect(-180, -180, size, size);
-      ctx.fillStyle = '#5D4E60';
-      ctx.font = '20px Georgia, serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('Rodada concluída', 0, -82);
+      ctx.fillStyle = '#103c38';
+      ctx.fillRect(-180, -180, 360, 360);
+      ctx.fillStyle = '#f8deb0';
+      ctx.font = '19px Georgia, serif';
+      ctx.fillText('Rodada concluída', 0, -95);
       return;
     }
     const sector = circle / pool.length;
+    const enamel = [
+      ['#0d3432','#246257','#194f49'], ['#092425','#103f3b','#0b302e'],
+      ['#5c2032','#ad5364','#80304a']
+    ].map(colors => {
+      const gradient = ctx.createRadialGradient(0, 0, 44, 0, 0, 180);
+      gradient.addColorStop(0, colors[0]);
+      gradient.addColorStop(.66, colors[1]);
+      gradient.addColorStop(1, colors[2]);
+      return gradient;
+    });
+    const small = pool.length > 24;
     pool.forEach((q, i) => {
+      ctx.save();
+      ctx.rotate((i + .5) * sector);
       ctx.beginPath();
       ctx.moveTo(0, 0);
-      ctx.arc(0, 0, 180, i * sector, (i + 1) * sector);
+      ctx.arc(0, 0, 180, -sector/2, sector/2);
       ctx.closePath();
-      ctx.fillStyle = SLICE_COLORS[i % SLICE_COLORS.length];
+      ctx.fillStyle = enamel[q.isSpecial ? 2 : i % 2];
       ctx.fill();
-      ctx.lineWidth = pool.length > 26 ? 1.2 : 2;
-      ctx.strokeStyle = '#FFF9F5';
-      ctx.stroke();
-      ctx.save();
-      ctx.rotate((i + 0.5) * sector);
-      ctx.fillStyle = '#5D4E60';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.font = q.isSpecial ? '19px Georgia,serif' : (pool.length > 24 ? '14px' : '18px') + ' Georgia,serif';
-      ctx.fillText(q.isSpecial ? '♥' : String(i + 1), 151, 0);
+      ctx.lineWidth = small ? .62 : 1;
+      ctx.strokeStyle = '#f2cf8899';
+      if (pool.length > 1) ctx.stroke();
+
+      ctx.fillStyle = '#e9c27e';
+      ctx.beginPath();
+      ctx.moveTo(88, 0);
+      ctx.lineTo(80, 2.1);
+      ctx.lineTo(72, 0);
+      ctx.lineTo(80, -2.1);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(116, 0, 1.35, 0, circle);
+      ctx.fill();
+      ctx.translate(147, 0);
+      ctx.rotate(Math.PI/2);
+      ctx.fillStyle = '#fff1c9';
+      ctx.font = (q.isSpecial ? 18 : small ? 14 : 20) + 'px Georgia, serif';
+      ctx.fillText(q.isSpecial ? '♥' : String(i + 1).padStart(2, '0'), 0, .4);
       ctx.restore();
     });
+    for (const radius of [61, 65, 125, 168, 171, 179]) {
+      ctx.beginPath();
+      ctx.arc(0, 0, radius, 0, circle);
+      ctx.lineWidth = radius === 168 ? 1.15 : .6;
+      ctx.strokeStyle = radius === 125 ? '#f2cf8855' : '#eec981c7';
+      ctx.stroke();
+    }
     canvas.style.transform = 'rotate(' + angle + 'rad)';
   }
 
@@ -929,12 +1137,12 @@ document.querySelector('#resetScore').onclick=()=>{if(confirm('Zerar o placar do
       lockSpin(false);
       playChime();
       selected = pool[chosen];
-      el('modal-accent').style.background = SLICE_COLORS[chosen % SLICE_COLORS.length];
       const theme = getCategoryInfo(selected.category);
-      el('modal-category-badge').textContent = theme.emoji + ' ' + theme.name;
+      el('modal-accent').replaceChildren(themeIcon(theme));
+      el('modal-category-badge').textContent = theme.name;
       secondAnswer = false;
       updateQuestionTurn();
-      el('modal-question-text').textContent = selected.text;
+      el('modal-question-text').textContent = selected.text.replace(/^[^A-Za-zÀ-ÿ]+/u, '');
       dialog.showModal();
     }
     requestAnimationFrame(step);
@@ -995,6 +1203,104 @@ document.querySelector('#resetScore').onclick=()=>{if(confirm('Zerar o placar do
   el('pair-first').value = appState.coupleNames[0];
   el('pair-second').value = appState.coupleNames[1];
   setMode(appState.coupleMode);
+  showTurn();
+
+  // Entre nós. Só a ordem das cartas e a vez de cada um ficam no navegador.
+  const refreshCardNames = (() => {
+    const cards = [
+      'Qual música te faz lembrar de mim?',
+      'Qual mania minha você já pegou sem perceber?',
+      'Se eu abrisse uma lanchonete, qual seria o prato da casa?',
+      'Que momento nosso daria uma ótima capa de disco?',
+      'Se eu fosse um personagem de desenho, quem eu seria?',
+      'Que frase minha você consegue imitar direitinho?',
+      'Qual foi a última vez que eu te fiz rir sem querer?',
+      'Se a gente saísse agora sem destino, pra onde você acha que eu iria?',
+      'Que coisinha eu faço que deixa seu dia mais gostoso?',
+      'Se eu fosse cantar no karaokê, que música você escolheria pra mim?',
+      'Qual é o meu pedido mais previsível quando a gente sai pra comer?',
+      'Que foto nossa você escolheria pra colocar na sala?',
+      'Se a gente tivesse um programa de TV, qual seria o nome?',
+      'Que presente de até dez reais teria a minha cara?',
+      'Qual foi o primeiro detalhe que você reparou em mim?',
+      'Se eu te mandasse só um emoji agora, qual seria?',
+      'Que lugar você quer me mostrar só pra ver a minha reação?',
+      'Qual apelido engraçado combina comigo e por quê?',
+      'Se eu preparasse um café da manhã pra nós dois, o que não ia faltar?',
+      'Que piada só a gente entende?',
+      'O que eu faço quando estou tentando segurar o riso?',
+      'Qual passeio simples comigo você toparia repetir amanhã?',
+      'Que talento escondido meu merecia uma plateia?',
+      'Se você pudesse guardar um som nosso, qual seria?'
+    ];
+    const key = 'entre_nos_2026_v1';
+    const byId = id => document.getElementById(id);
+    const next = byId('card-next');
+    const prev = byId('card-prev');
+    const question = byId('card-question');
+    const total = cards.length;
+    const shuffle = (first = false) => {
+      const order = cards.map((_, i) => i);
+      const start = first ? 1 : 0;
+      for (let i = total - 1; i > start; i--) {
+        const j = start + Math.floor(Math.random() * (i - start + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+      return order;
+    };
+    let order = shuffle(true);
+    let pos = 0;
+    let first = 0;
+    try {
+      const state = JSON.parse(localStorage.getItem(key));
+      const inDeck = i => Number.isInteger(i) && i >= 0 && i < total;
+      if (state && inDeck(state.pos) && Array.isArray(state.order) && state.order.length === total &&
+          new Set(state.order).size === total && state.order.every(inDeck)) {
+        pos = state.pos;
+        order = state.order;
+        first = state.first === 1 ? 1 : 0;
+      }
+    } catch { /* É possível jogar mesmo sem armazenamento. */ }
+    function turns() {
+      const index = (pos + first) % 2;
+      byId('card-asker').textContent = appState.coupleNames[index];
+      byId('card-listener').textContent = appState.coupleNames[1 - index];
+    }
+    function renderCard(animate = false) {
+      turns();
+      byId('card-index').textContent = 'Carta ' + String(pos + 1).padStart(2, '0') + ' de ' + total;
+      byId('card-progress').style.width = (pos + 1) * 100 / total + '%';
+      question.textContent = cards[order[pos]];
+      prev.disabled = pos === 0;
+      byId('card-action').textContent = pos === total - 1 ? 'Jogar de novo' : 'Próxima carta';
+      if (animate && !reducedMotion.matches && question.animate) {
+        question.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 350, easing: 'ease-out' });
+      }
+      try { localStorage.setItem(key, JSON.stringify({ order, pos, first })); } catch {}
+    }
+    next.onclick = () => {
+      if (pos === total - 1) {
+        const last = order[pos];
+        order = shuffle();
+        if (last === order[0]) [order[0], order[1]] = [order[1], order[0]];
+        pos = 0;
+      } else pos++;
+      renderCard(true);
+    };
+    prev.onclick = () => {
+      if (!pos) return;
+      pos--;
+      renderCard(true);
+      if (prev.disabled) next.focus({ preventScroll: true });
+    };
+    byId('card-swap').onclick = () => {
+      first = 1 - first;
+      renderCard();
+    };
+    renderCard();
+    return turns;
+  })();
 })();
 </script>
 <script>
