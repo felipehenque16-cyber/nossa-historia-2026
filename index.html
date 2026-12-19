@@ -348,80 +348,6 @@ body:has(dialog[open]){overflow:hidden}
 #surprise form{display:grid;gap:4px}
 #surprise .wheel-link{min-height:44px}
 
-/* Palpites */
-.guess-board{display:grid;grid-template-columns:47% minmax(0,1fr);border:1px solid #e3bd7938;border-radius:24px;overflow:hidden;background:linear-gradient(120deg,#252328,#191819);box-shadow:0 24px 64px -30px #000b;scroll-margin-top:15px;scroll-margin-bottom:16px}
-.guess-table{min-height:470px;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 46% 45%,#42385b,#201e36 56%,#131424);border-right:1px solid var(--line)}
-.guess-table .sky{color:#efcd90}
-.guess-pair{width:88%;display:flex;align-items:center;justify-content:center;container-type:inline-size}
-.guess-card{--foil:#f7d397;position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;gap:5%;width:43%;aspect-ratio:.67;border:1px solid #ffd590;border-radius:8%;color:var(--foil);text-align:center;box-shadow:0 2px 0 #b58750,0 4px 0 #392833,0 19px 24px #0805117d,inset 0 0 22px #0003;transition:transform .55s cubic-bezier(.19,.77,.3,1),filter .4s}
-.guess-card::before,.guess-card::after{content:"";position:absolute;pointer-events:none;border-radius:6%;inset:4%;border:1px solid #ffd5939c;z-index:-1}
-.guess-card::after{inset:6%;border:1px dashed #ffd59357}
-.sun-card{background:linear-gradient(145deg,#86424c,#682633 56%,#481e2c);transform:translate(-1%,1%) rotate(-12deg)}
-.moon-card{background:linear-gradient(145deg,#3b4d70,#253653 50%,#151c35);transform:translate(-4%,1%) rotate(11deg)}
-.guess-card span{width:80%;font:italic clamp(14px,5cqw,24px)/1.2 Georgia,serif;overflow-wrap:anywhere}
-.guess-card strong{color:#fff4df;font:400 clamp(16px,5.5cqw,25px)/1.05 Georgia,serif;width:84%;text-wrap:balance;overflow-wrap:anywhere;letter-spacing:-.025em}
-#palpites .emblem{width:68%;height:auto;stroke-width:1;filter:drop-shadow(0 2px 8px #ffd09324)}
-.guess-board[data-stage=pick] .moon-card,.guess-board[data-stage=guess] .sun-card{filter:brightness(.76)}
-.guess-board[data-stage=pick] .sun-card{transform:translate(-1%,-6%) rotate(-10deg);z-index:1}
-.guess-board[data-stage=guess] .moon-card{transform:translate(-4%,-6%) rotate(9deg)}
-.guess-board[data-stage=reveal] .guess-card{transform:rotate(0);margin:0 2%;width:46%;gap:4%;animation:showcard .52s ease-out}
-#guess-board[data-stage=reveal] .emblem{width:36%}
-.guess-board[data-stage=reveal] span[id$="-person"]{font:500 clamp(12px,3.4cqw,16px)/1.2 var(--sans)}
-@keyframes showcard{from{transform:perspective(600px) rotateY(85deg);opacity:.35}}
-.guess-play{min-width:0;padding:clamp(30px,3.8vw,54px) clamp(28px,4vw,54px);align-self:center}
-.guess-count{display:flex;justify-content:space-between;align-items:center;gap:10px}
-#guess-score{color:#dfd2c2;font:14px/1.5 var(--sans)}
-#guess-strip{display:flex;gap:5px;margin:13px 0 34px}
-#guess-strip i{height:3px;border-radius:3px;background:#fff1da22;flex:1}
-#guess-strip .now{background:#f1d292}
-#guess-strip .hit{background:#90d1ba}
-#guess-strip .miss{background:#ce8596}
-.guess-copy{min-width:0;outline:none;overflow-wrap:anywhere}
-#guess-person{color:var(--gold);font:15px/1.45 var(--sans)}
-#guess-prompt{font:400 clamp(30px,3vw,41px)/1.11 Georgia,serif;letter-spacing:-.035em;text-wrap:balance;margin:10px 0 0}
-#guess-note{font:16px/1.5 var(--sans);color:var(--muted);max-width:39ch;text-wrap:pretty;margin:16px 0 0}
-#guess-options:not(:empty){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
-#guess-options button{display:flex;align-items:center;gap:12px;min-height:65px;text-align:left;background:#ffffff04;border:1px solid #f6d89b40;border-radius:16px;color:var(--paper);font:15px/1.35 var(--sans);padding:12px 15px;transition:border-color .2s,background-color .2s}
-#guess-options button span{display:grid;place-items:center;width:28px;height:28px;flex:none;background:#e6bf810f;border:1px solid #e6bf8136;border-radius:50%;color:var(--gold);font:14px Georgia,serif}
-@media(hover:hover){
-  #guess-options button:hover{border-color:#e9c78dbb;background-color:#f6d89b0b}
-  #guess-options button:hover span{background-color:var(--champagne);color:#231c1a}
-}
-#guess-options button:active{border-color:var(--gold)}
-.guess-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px}
-.guess-actions:has(.btn:not([hidden])){margin-top:28px}
-#guess-next{overflow-wrap:anywhere;max-width:100%}
-@media(min-width:851px) and (max-width:1020px){
-  .guess-board{grid-template-columns:44% minmax(0,1fr)}
-  .guess-play{padding-inline:23px}
-  #guess-options button{font-size:14px;padding:10px;gap:8px}
-}
-@media(max-width:850px){
-  #palpites .section-head{display:block}
-  .guess-board{display:block;border-radius:20px}
-  .guess-table{min-height:0;height:clamp(195px,55vw,268px);border-right:none;border-bottom:1px solid var(--line)}
-  .guess-pair{width:min(75vw,344px)}
-  .guess-card{width:43%;aspect-ratio:.73}
-  #guess-board[data-stage=reveal] .guess-pair{width:min(86vw,390px)}
-  .guess-board[data-stage=reveal] .guess-card{aspect-ratio:.87}
-  #guess-board[data-stage=reveal] .emblem{width:25%}
-  .guess-board[data-stage=reveal] span[id$="-person"]{font-size:12px}
-  .guess-play{padding:22px clamp(16px,5vw,30px) 26px}
-  #guess-strip{margin:10px 0 21px}
-  #guess-prompt{font-size:clamp(25px,6.8vw,32px)}
-  #guess-person,#guess-score{font-size:13px}
-  #guess-options:not(:empty){gap:9px;margin-top:20px}
-  #guess-options button{font-size:14px;gap:8px;padding:10px;min-height:60px}
-  #guess-options button span{width:23px;height:23px;font-size:12px}
-  #guess-note{font-size:15px}
-  .guess-actions{justify-content:center}
-  #guess-next{width:100%}
-}
-@media(max-width:385px){
-  #guess-options button{font-size:13px;gap:5px;padding:9px 7px;overflow-wrap:anywhere}
-  #guess-options button span{display:none}
-  #guess-options button{justify-content:center;text-align:center}
-}
 </style>
 <link rel="stylesheet" href="./virada.css?v=5">
 <link rel="stylesheet" href="./romance.css?v=7">
@@ -436,7 +362,6 @@ body:has(dialog[open]){overflow:hidden}
       <a href="#inicio" aria-current="location">Início</a>
       <a href="#roleta">Roleta</a>
       <a href="#entre-nos">Entre nós</a>
-      <a href="#palpites">Palpites</a>
       <a href="#mural">Fotos</a>
       <a href="#virada">Virada</a>
     </nav>
@@ -468,10 +393,6 @@ body:has(dialog[open]){overflow:hidden}
       <a href="#mural" class="opening-game">
         <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m4 17 4-4 3 3 5-6 5 6"/></svg>
         Mural de fotos
-      </a>
-      <a href="#palpites" class="opening-game">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="5" width="12" height="17" rx="2" transform="rotate(10 15 13)"/><path d="m6 18-3-1a2 2 0 0 1-1-2L5 4a2 2 0 0 1 2-1l6 1m2 6v6m-3-3h6"/></svg>
-        Palpites
       </a>
     </div>
   </div>
@@ -680,76 +601,6 @@ body:has(dialog[open]){overflow:hidden}
       </form>
     </div>
   </dialog>
-</section>
-
-<section id="palpites" class="section wrap" aria-labelledby="guess-title">
-  <div class="section-head">
-    <div>
-      <div class="eyebrow">Jogo de palpites</div>
-      <h2 id="guess-title">Será que <em>me conhece?</em></h2>
-    </div>
-    <p class="duet-guide">Um escolhe em segredo. O outro tenta adivinhar. Depois, vocês revelam juntos.</p>
-  </div>
-  <div class="guess-board" id="guess-board" data-stage="pick">
-    <div class="guess-table">
-      <svg aria-hidden="true" class="sky" viewBox="0 0 600 540" preserveAspectRatio="xMidYMid slice">
-        <path fill="url(#night-sky)" d="M0 0h600v540H0z"/>
-        <g fill="none" stroke="currentColor" stroke-width=".7" opacity=".37">
-          <circle cx="300" cy="270" r="215" stroke-dasharray="2 8"/>
-          <circle cx="300" cy="270" r="205"/>
-          <path d="M-50 175Q240-76 648 270M-30 330Q340 646 635 305"/>
-        </g>
-        <use href="#twinkle" transform="translate(130 100)"/>
-        <use href="#twinkle" transform="translate(476 125) scale(1.3)"/>
-        <use href="#twinkle" transform="translate(83 392) scale(.75)"/>
-        <use href="#twinkle" transform="translate(446 453)"/>
-      </svg>
-      <div class="guess-pair">
-        <div class="guess-card sun-card" id="sun-card">
-          <svg aria-hidden="true" class="emblem" viewBox="0 0 152 152">
-            <defs>
-              <g id="sunbeam"><path d="M76 6 79 37 76 42 73 37Z" fill="currentColor" stroke="none"/><path d="m85 35 6-19"/><circle cx="89" cy="11" r="1"/></g>
-              <g id="rays"><use href="#sunbeam"/><use href="#sunbeam" transform="rotate(22.5 76 76)"/><use href="#sunbeam" transform="rotate(45 76 76)"/><use href="#sunbeam" transform="rotate(67.5 76 76)"/></g>
-            </defs>
-            <use href="#rays"/><use href="#rays" transform="rotate(90 76 76)"/><use href="#rays" transform="rotate(180 76 76)"/><use href="#rays" transform="rotate(270 76 76)"/>
-            <circle cx="76" cy="76" r="32"/><circle cx="76" cy="76" r="28" stroke-dasharray="1 3"/>
-            <path d="M76 57q0 19 17 19-17 0-17 19 0-19-17-19 17 0 17-19Z" fill="currentColor"/>
-          </svg>
-          <span id="sun-person"></span>
-          <strong id="sun-answer" hidden></strong>
-        </div>
-        <div class="guess-card moon-card" id="moon-card">
-          <svg aria-hidden="true" class="emblem" viewBox="0 0 152 152">
-            <circle cx="76" cy="76" r="65" stroke-dasharray="1 5"/>
-            <path d="M76 22a54 54 0 1 0 50 75A49 49 0 0 1 76 22Z" fill="currentColor" fill-opacity=".18"/>
-            <path d="M69 26a51 51 0 0 0 52 73M62 30a56 56 0 0 0 52 74M55 36a61 61 0 0 0 51 72"/>
-            <use href="#twinkle" transform="translate(92 61) scale(2)"/>
-            <use href="#twinkle" transform="translate(117 78) scale(.65)"/>
-            <use href="#twinkle" transform="translate(106 34) scale(.6)"/>
-            <circle cx="78" cy="79" r="1.5"/><circle cx="119" cy="54" r="1"/>
-          </svg>
-          <span id="moon-person"></span>
-          <strong id="moon-answer" hidden></strong>
-        </div>
-      </div>
-    </div>
-    <div class="guess-play">
-      <div class="guess-count">
-        <span class="eyebrow" id="guess-number"></span>
-        <span id="guess-score"></span>
-      </div>
-      <div id="guess-strip" aria-hidden="true"></div>
-      <div class="guess-copy" tabindex="-1" id="guess-copy" aria-labelledby="guess-person guess-prompt guess-note" role="group">
-        <div id="guess-person"></div>
-        <h3 id="guess-prompt"></h3>
-        <p id="guess-note"></p>
-      </div>
-      <div id="guess-options"></div>
-      <div class="guess-actions">
-        <button type="button" id="guess-next" class="btn" hidden></button>
-      </div>
-    </div>
-  </div>
 </section>
 
 <section class="section wrap" id="mural" aria-labelledby="foto-titulo">
@@ -1179,10 +1030,8 @@ function notify(msg) {
       return false;
     }
     error.hidden = true;
-    const changed = names.some((name, i) => name !== appState.coupleNames[i]);
     appState.coupleNames = names;
     refreshCardNames();
-    if (changed) refreshGuessNames();
     return true;
   }
 
@@ -1718,163 +1567,6 @@ function notify(msg) {
     };
     renderCard();
     return turns;
-  })();
-
-  // O gabarito desta rodada é a escolha de quem está com o celular.
-  const refreshGuessNames = (() => {
-    const bank = [
-      ['Como @ passaria uma sexta à noite?', ['Filme no sofá', 'Jantar fora', 'Música ao vivo', 'Jogo a dois'], 'Quando foi a última vez que vocês fizeram esse programa?'],
-      ['Se a viagem fosse amanhã, qual seria o destino de @?', ['Uma praia', 'Uma cabana', 'Uma cidade nova', 'Uma cachoeira'], 'Que lugar vocês gostariam de conhecer juntos?'],
-      ['Que mimo deixaria @ mais feliz hoje?', ['Um bilhete', 'Uma massagem', 'Um doce', 'Uma playlist'], 'Vale colocar a ideia em prática ainda hoje.'],
-      ['Qual lanche @ pediria agora?', ['Pizza', 'Hambúrguer', 'Açaí', 'Pastel'], 'E o que vocês pediriam pra dividir?'],
-      ['Qual seria o superpoder de @?', ['Voar', 'Voltar no tempo', 'Ler pensamentos', 'Teletransporte'], 'O que vocês fariam com esse poder por um dia?'],
-      ['Que foto @ colocaria na tela do celular?', ['Um beijo', 'Uma careta', 'Um passeio', 'Um abraço'], 'Qual foto de vocês merece sair do celular e ir pra parede?'],
-      ['Qual seria a primeira compra de @ ao ganhar na loteria?', ['Uma casa', 'Uma passagem', 'Um carro', 'Um presentão'], 'E qual seria o primeiro presente pro outro?'],
-      ['Qual mania combina mais com @?', ['Cantar no banho', 'Falar com a TV', 'Dormir no filme', 'Fazer mil fotos'], 'Qual mania de vocês virou piada interna?'],
-      ['Como @ começaria um domingo sem compromisso?', ['Mais uma soneca', 'Café na cama', 'Passeio ao sol', 'Música na sala'], 'O que dá pra combinar pro próximo domingo?'],
-      ['Qual doce @ escolheria pra dividir?', ['Pudim', 'Brigadeiro', 'Sorvete', 'Bolo de cenoura'], 'Quem ficaria com a última colherada?'],
-      ['O que @ levaria pra uma ilha deserta?', ['Um violão', 'Uma rede', 'Um livro', 'Um kit de pesca'], 'O que o outro levaria pra completar a mala?'],
-      ['Que aula @ faria por diversão?', ['Dança', 'Culinária', 'Fotografia', 'Cerâmica'], 'Qual dessas vocês fariam em dupla?'],
-      ['Qual filme @ escolheria pra hoje?', ['Comédia', 'Romance', 'Aventura', 'Suspense'], 'Qual filme vocês veriam juntos outra vez?'],
-      ['Qual paisagem @ pararia pra fotografar?', ['O nascer do sol', 'A lua no mar', 'Uma rua antiga', 'Luzes da cidade'], 'Que paisagem vocês já admiraram de mãos dadas?'],
-      ['Como @ mandaria um “tô com saudade”?', ['Uma música', 'Um áudio', 'Uma foto antiga', 'Uma figurinha'], 'Que música diz isso por vocês?'],
-      ['Que passeio @ escolheria pra comemorar uma data especial?', ['Piquenique', 'Show', 'Volta de carro', 'Jantar à luz de velas'], 'Que data vocês inventariam só pra comemorar de novo?']
-    ];
-    const key = 'palpites_2026_v1';
-    const rounds = 8;
-    const get = id => document.getElementById(id);
-    const board = get('guess-board');
-    const next = get('guess-next');
-    const options = get('guess-options');
-    const strip = get('guess-strip');
-    let stage, answer, guess;
-    let results = [];
-    function deal() {
-      const ids = bank.map((_, i) => i);
-      for (let i = ids.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [ids[i], ids[j]] = [ids[j], ids[i]];
-      }
-      return ids.slice(0, rounds);
-    }
-    let hand = deal();
-    try {
-      const saved = JSON.parse(localStorage.getItem(key));
-      if (Array.isArray(saved?.hand) && saved.hand.length === rounds && new Set(saved.hand).size === rounds &&
-          saved.hand.every(i => Number.isInteger(i) && !!bank[i]) && Array.isArray(saved.results) &&
-          saved.results.length <= rounds && saved.results.every(hit => typeof hit === 'boolean')) {
-        hand = saved.hand;
-        results = saved.results;
-      }
-    } catch { /* Também funciona com o armazenamento desabilitado. */ }
-    function saveRound() {
-      try { localStorage.setItem(key, JSON.stringify({ hand, results })); } catch {}
-    }
-    function show(part, moveFocus = true) {
-      stage = part;
-      const reveal = stage === 'reveal';
-      const finish = stage === 'finish';
-      const picking = stage === 'pick' || stage === 'guess';
-      const round = Math.min(rounds-1, results.length - (reveal ? 1 : 0));
-      const [prompt, choices, follow] = bank[hand[round]];
-      const who = appState.coupleNames[round % 2];
-      const other = appState.coupleNames[1 - round % 2];
-      const score = results.filter(Boolean).length;
-      const hits = score + (score === 1 ? ' acerto' : ' acertos');
-      board.dataset.stage = stage;
-      get('guess-number').textContent = finish ? 'Fim de jogo' : 'Rodada ' + (round + 1) + ' de ' + rounds;
-      get('guess-score').textContent = hits;
-      strip.replaceChildren();
-      for (let i = 0; i < rounds; i++) {
-        const dot = document.createElement('i');
-        dot.className = i < results.length ? (results[i] ? 'hit' : 'miss') : (i === round ? 'now' : '');
-        strip.append(dot);
-      }
-      for (const [id, person, choice] of [['sun',who,answer],['moon',other,guess]]) {
-        get(id+'-person').textContent = person;
-        const back = get(id+'-answer');
-        back.hidden = !reveal;
-        back.textContent = reveal ? choices[choice] : '';
-      }
-      options.replaceChildren();
-      next.hidden = picking;
-      let label = '', title = '', note = '', action = '';
-      if (picking) {
-        label = stage === 'pick' ? who + ', escolha em segredo' : other + ', qual é seu palpite?';
-        title = prompt.replace('@', who);
-        choices.forEach((choice, index) => {
-          const button = document.createElement('button');
-          const mark = document.createElement('span');
-          mark.setAttribute('aria-hidden','true');
-          mark.textContent = 'ABCD'[index];
-          button.type = 'button';
-          button.append(mark, choice);
-          button.onclick = () => {
-            if (stage !== part) return;
-            if (stage === 'pick') {
-              answer = index;
-              show('pass');
-            } else {
-              guess = index;
-              show('ready');
-            }
-          };
-          options.append(button);
-        });
-      } else if (stage === 'pass') {
-        label = 'Resposta escondida';
-        title = 'Agora é com ' + other + '!';
-        note = 'Passe o celular sem contar o que escolheu.';
-        action = 'Sou ' + other + ', ver pergunta';
-      } else if (stage === 'ready') {
-        label = 'Palpite feito';
-        title = 'Olhem juntos agora.';
-        note = 'Será que vocês escolheram a mesma coisa?';
-        action = 'Revelar respostas';
-      } else if (reveal) {
-        label = who + ' escolheu · ' + other + ' tentou adivinhar';
-        title = answer === guess ? 'Em sintonia!' : 'Essa surpreendeu!';
-        note = follow;
-        action = results.length === rounds ? 'Ver resultado' : 'Próxima rodada →';
-      } else {
-        label = 'Vocês dois';
-        title = score + ' de ' + rounds + ' palpites certos';
-        note = score === rounds ? 'Até os detalhes vocês acertaram. Qual foi a mais fácil?' :
-          'Qual resposta vocês menos esperavam ouvir?';
-        action = 'Jogar de novo';
-      }
-      get('guess-person').textContent = label;
-      get('guess-prompt').textContent = title;
-      get('guess-note').textContent = note;
-      get('guess-note').hidden = !note;
-      next.textContent = action;
-      if (moveFocus) {
-        get('guess-copy').focus({preventScroll:true});
-        board.scrollIntoView({block:'nearest'});
-      }
-    }
-    function begin(moveFocus = false) {
-      answer = guess = null;
-      show(results.length === rounds ? 'finish' : 'pick', moveFocus);
-    }
-    next.onclick = () => {
-      if (stage === 'pass') return show('guess');
-      if (stage === 'ready') {
-        results.push(answer === guess);
-        saveRound();
-        return show('reveal');
-      }
-      if (stage === 'finish') {
-        const last = hand[rounds-1];
-        hand = deal();
-        if (last === hand[0]) [hand[0],hand[1]] = [hand[1],hand[0]];
-        results = [];
-        saveRound();
-      }
-      begin(true);
-    };
-    begin();
-    return () => begin();
   })();
 
 })();
