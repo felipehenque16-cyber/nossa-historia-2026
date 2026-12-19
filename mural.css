@@ -32,9 +32,6 @@ html:has(.mural-page){scroll-behavior:smooth;scroll-padding-top:86px}
 .mural-experience .primary-btn:hover:enabled{background:#893158}
 .mural-experience .soft-btn{color:var(--rose-deep);background:var(--paper);border:1px solid #d9afc2}
 .mural-experience .soft-btn:hover:enabled{background:#f8e5ec;border-color:#c78fa8}
-.mural-experience #filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:19px}
-.mural-experience .filter{color:#714f60;background:#fffdfb;border:1px solid #ebd8e0;border-radius:100px;padding:8px 13px;font-size:14px;line-height:1.3;min-height:38px;white-space:nowrap}
-.mural-experience .filter[aria-pressed=true]{background:#f2d4e1;color:#7e3658;border-color:#d49bb5;font-weight:600}
 .mural-experience .catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .mural-experience .photo-wrap{position:relative;min-width:0}
 .mural-experience .photo-card{display:flex;flex-direction:column;width:100%;position:relative;text-align:left;background:var(--paper);border:1px solid #e5d6da;border-radius:15px;padding:0;overflow:hidden;box-shadow:0 3px 7px #4a2e3507;transition:border-color .15s,box-shadow .15s}
@@ -94,7 +91,7 @@ body:has(#showcase[open]){overflow:hidden}
 .mural-experience #showcase-note-list p{font:400 20px/1.4 Georgia,serif;margin:10px 0}
 @media(max-width:1150px){.mural-experience .content{gap:20px;grid-template-columns:minmax(0,1.35fr) minmax(310px,1fr)}.mural-experience .catalog-grid{gap:10px}.mural-experience .board-panel{padding:16px}.mural-experience .section-row h2{font-size:28px}}
 @media(max-width:1000px){.mural-experience .content{grid-template-columns:1fr;gap:25px}.mural-experience .catalog-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.mural-experience .board-panel{max-width:none}.mural-experience .board-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.mural-experience .board{min-height:200px}.mural-experience .intro-photo{width:32%}.mural-experience .shell{padding-bottom:100px}.mural-experience .mobile-jump{display:flex;justify-content:space-between;align-items:center;position:fixed;inset:auto 0 0;background:#fffaf8f5;box-shadow:0 -3px 20px #67445419;border-top:1px solid #e3c9d4;padding:8px 5%;z-index:3;gap:10px}.mural-experience .mobile-jump span{font-size:14px;color:var(--rose-deep);font-weight:600}.mural-experience .mobile-jump a{border-radius:999px;background:#9f416b;color:#fff;text-decoration:none;padding:9px 20px;font-size:14px;font-weight:600}.mural-experience .toast{bottom:72px}}
-@media(max-width:650px){.mural-experience .nav-wrap{height:58px}.mural-experience .shell{width:93%}.mural-experience .intro{margin:18px 0 22px;padding:25px 20px;min-height:172px;border-radius:19px}.mural-experience .intro-photo{width:26%;opacity:.4}.mural-experience .intro p{font-size:15px;max-width:36ch}.mural-experience .intro h1{font-size:38px;max-width:11ch}.mural-experience .section-row{align-items:start;gap:8px}.mural-experience .section-row h2{font-size:26px}.mural-experience .section-row p{max-width:24ch}.mural-experience .soft-btn{padding-inline:12px}.mural-experience .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mural-experience .photo-card .photo-title{font-size:14px;padding:10px;min-height:42px}.mural-experience .photo-card img{aspect-ratio:1.35}.mural-experience #filters{gap:6px}.mural-experience .filter{font-size:13px;padding-inline:11px}.mural-experience .board-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mural-experience .board-panel{padding:15px}.mural-experience .showcase-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mural-experience #showcase-note-list{grid-template-columns:1fr}.mural-experience .showcase-head h2{font-size:36px}}
+@media(max-width:650px){.mural-experience .nav-wrap{height:58px}.mural-experience .shell{width:93%}.mural-experience .intro{margin:18px 0 22px;padding:25px 20px;min-height:172px;border-radius:19px}.mural-experience .intro-photo{width:26%;opacity:.4}.mural-experience .intro p{font-size:15px;max-width:36ch}.mural-experience .intro h1{font-size:38px;max-width:11ch}.mural-experience .section-row{align-items:start;gap:8px}.mural-experience .section-row h2{font-size:26px}.mural-experience .section-row p{max-width:24ch}.mural-experience .soft-btn{padding-inline:12px}.mural-experience .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mural-experience .photo-card .photo-title{font-size:14px;padding:10px;min-height:42px}.mural-experience .photo-card img{aspect-ratio:1.35}.mural-experience .board-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mural-experience .board-panel{padding:15px}.mural-experience .showcase-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mural-experience #showcase-note-list{grid-template-columns:1fr}.mural-experience .showcase-head h2{font-size:36px}}
 @media(prefers-reduced-motion:reduce){html:has(.mural-page){scroll-behavior:auto}.mural-experience *{transition:none!important}}
 
 .mural-inline{--page:transparent;background:transparent}
@@ -102,7 +99,6 @@ body:has(#showcase[open]){overflow:hidden}
 .mural-experience a.soft-btn{text-decoration:none}
 .mural-experience .toast{display:block;pointer-events:none}
 .mural-experience .photo-card{font-family:var(--sans)}
-.mural-experience .catalog-grid .empty-gallery{grid-column:1/-1}
 .mural-experience .words h3,.mural-experience .empty h3{font-weight:400}
 .mural-experience .board-head h2,.mural-experience .section-row h2{margin:0;font-size:clamp(25px,3vw,31px)}
 .mural-experience #showcase .showcase-head h2{font-size:clamp(36px,6vw,79px);margin:5px 0 0}
@@ -111,3 +107,30 @@ body:has(#showcase[open]){overflow:hidden}
 .mural-experience .photo-card img{min-height:0}
 @media(max-width:1000px){.mural-inline .mobile-jump{position:static;margin-bottom:16px;border:1px solid #e3c9d4;border-radius:14px;box-shadow:none;padding:8px 12px}.mural-inline .toast{bottom:22px}.mural-inline .mural-toolbar{margin-bottom:8px}}
 @media(max-width:850px){#mural>.section-head{display:block}.mural-inline .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mural-inline .mural-toolbar{justify-content:flex-start}}
+
+/* Sem fotos importadas, o mural também funciona só com os sonhos escritos. */
+.mural-experience .no-photos{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:stretch}
+.mural-experience .no-photos .catalog{
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  min-height:300px;padding:32px 18px;text-align:center;
+  border:1px solid #e3c2d1;border-radius:22px;background-color:#faeaf0;
+  background-image:linear-gradient(#ba88aa13 1px,transparent 1px),linear-gradient(90deg,#ba88aa13 1px,transparent 1px);
+  background-size:22px 22px;
+}
+.mural-experience .no-photos .section-row{margin:0;flex-direction:column;align-items:center;gap:19px}
+.mural-experience .no-photos .section-row::before{content:"♡";color:#aa5277;font:54px/1 Georgia,serif}
+.mural-experience .no-photos .small-print{font-size:14px;max-width:32ch;margin:14px 0 0}
+.mural-experience .no-photos .board-panel{position:static;max-height:none;overflow:visible;display:flex;flex-direction:column;padding:clamp(20px,3vw,32px)}
+.mural-experience .no-photos .board-head,.mural-experience .no-photos .board{display:none}
+.mural-experience .no-photos .words{order:-1;border:0;margin:0;padding:0}
+.mural-experience .no-photos .words h3{font-size:clamp(25px,3vw,31px)}
+.mural-experience .no-photos .board-actions{grid-template-columns:1fr}
+.mural-experience #showcase-grid:empty{display:none}
+.mural-experience .photo-title{overflow-wrap:anywhere}
+.mural-experience .catalog .section-row{flex-wrap:wrap}
+@media(max-width:850px){
+  .mural-experience .no-photos{grid-template-columns:minmax(0,1fr);gap:16px}
+  .mural-experience .no-photos .catalog{min-height:220px;padding:20px 15px}
+  .mural-experience .no-photos .section-row{gap:12px}
+  .mural-experience .no-photos .section-row::before{font-size:40px}
+}

@@ -2,21 +2,17 @@
   'use strict';
   const $=id=>document.getElementById(id);
   const KEY='nossa_virada_mural_imagens_v1', NOTES='nossa_virada_bilhetes_v1';
-  const categories=[['all','Todas'],['lar','Lar'],['viagens','Viagens'],['conquistas','Conquistas'],['casal','A dois'],['bem','Bem-estar'],['custom','Minhas fotos']];
-  const originals=[
-    ['casa','Nossa casa','lar'],['aconchego','Lar aconchegante','lar'],['escritorio','Cantinho de trabalho','lar'],['plantas','Um cantinho verde','lar'],
-    ['praia','Viagem à praia','viagens'],['montanhas','Refúgio nas montanhas','viagens'],['estrada','Uma viagem de carro','viagens'],['cidade','Conhecer novas cidades','viagens'],
-    ['estudos','Estudos e formação','conquistas'],['tecnologia','Carreira em tecnologia','conquistas'],['financas','Estabilidade financeira','conquistas'],['negocio','Empreender','conquistas'],
-    ['jantar','Jantar a dois','casal'],['piquenique','Piquenique a dois','casal'],['cinema','Noites de cinema','casal'],['memorias','Novas memórias','casal'],
-    ['movimento','Cuidar da saúde','bem'],['leitura','Mais momentos de leitura','bem'],['descanso','Descanso e tranquilidade','bem'],['paz','Paz e espiritualidade','bem'],
-    ['gatos','Nossos companheirinhos','lar'],['familia','Tempo com a família','casal'],['musica','Música e criatividade','bem'],['carro','Um carro para nós','conquistas']
-  ].map(([id,title,category])=>({id,title,category,src:'./media/mural/'+id+'.webp?v=5'}));
-  let custom=[],selected=[],filter='all',toastTimer,notes={past:[],future:[]};
-  try {
-    const data=JSON.parse(localStorage.getItem(KEY));
-    if(Array.isArray(data?.custom)) custom=data.custom.filter(x=>x&&typeof x.id==='string'&&typeof x.title==='string'&&typeof x.src==='string'&&x.src.startsWith('data:image/')).slice(0,6);
-    if(Array.isArray(data?.selected)) selected=[...new Set(data.selected)].filter(id=>[...originals,...custom].some(x=>x.id===id));
-  } catch {}
+  const content=$('gallery').closest('.content');
+  let custom=[],selected=[],toastTimer,notes={past:[],future:[]};
+  function readPhotos(){
+    try {
+      const data=JSON.parse(localStorage.getItem(KEY));
+      custom=Array.isArray(data?.custom) ? data.custom.filter(x=>x&&typeof x.id==='string'&&typeof x.title==='string'&&typeof x.src==='string'&&x.src.startsWith('data:image/')).slice(0,6) : [];
+      // Ignore old preset IDs without clearing personal photos or written dreams.
+      selected=Array.isArray(data?.selected) ? [...new Set(data.selected)].filter(id=>custom.some(photo=>photo.id===id)) : [];
+    } catch {}
+  }
+  readPhotos();
   function readNotes(){
     try{
       const data=JSON.parse(localStorage.getItem(NOTES));
@@ -36,23 +32,14 @@
     try{localStorage.setItem(NOTES,JSON.stringify(notes));window.dispatchEvent(new Event('mural-notes-changed'));return true}
     catch{toast('Não foi possível salvar no navegador. Guardem uma cópia deste sonho.');return false}
   }
-  const allPhotos=()=>[...originals,...custom];
-  const chosenPhotos=()=>selected.map(id=>allPhotos().find(x=>x.id===id)).filter(Boolean);
+  const chosenPhotos=()=>selected.map(id=>custom.find(x=>x.id===id)).filter(Boolean);
   function createImg(photo,eager=false){const image=document.createElement('img');image.src=photo.src;image.alt='';image.loading=eager?'eager':'lazy';image.decoding='async';image.onerror=()=>{image.alt='Foto indisponível — '+photo.title};return image}
-  function setFilter(value){filter=value;renderFilters();renderGallery()}
-  function renderFilters(){
-    $('filters').replaceChildren(...categories.map(([id,title])=>{
-      const button=document.createElement('button');button.type='button';button.className='filter';button.dataset.filter=id;button.textContent=title;
-      button.setAttribute('aria-pressed',String(filter===id));
-      button.onclick=()=>{setFilter(id);$('filters').querySelector('[data-filter="'+id+'"]').focus({preventScroll:true})};
-      return button;
-    }));
-  }
   function togglePhoto(id){
     const next=selected.includes(id)?selected.filter(x=>x!==id):[...selected,id];
     selected=next;
     save();renderGallery();renderBoard();
-    const btn=$('gallery').querySelector('[data-photo="'+id+'"]');if(btn)btn.focus({preventScroll:true});
+    const btn=Array.from($('gallery').querySelectorAll('[data-photo]')).find(el=>el.dataset.photo===id);
+    if(btn)btn.focus({preventScroll:true});
   }
   function removeImported(photo){
     if(!confirm('Excluir esta foto importada deste navegador?')) return;
@@ -60,8 +47,12 @@
     save();renderGallery();renderBoard();toast('Foto importada excluída.');
   }
   function renderGallery(){
-    const items=allPhotos().filter(p=>filter==='all'||p.category===filter);
-    const nodes=items.map(p=>{
+    const empty=custom.length===0;
+    content.classList.toggle('no-photos',empty);
+    $('gallery').hidden=empty;
+    $('gallery-guide').hidden=empty;
+    $('mobile-jump').hidden=empty;
+    const nodes=custom.map(p=>{
       const wrap=document.createElement('div');wrap.className='photo-wrap';
       const b=document.createElement('button');b.type='button';b.className='photo-card';b.dataset.photo=p.id;
       b.setAttribute('aria-pressed',String(selected.includes(p.id)));b.setAttribute('aria-label',p.title);
@@ -69,18 +60,9 @@
       const title=document.createElement('span');title.className='photo-title';title.textContent=p.title;
       const mark=document.createElement('span');mark.className='select-mark';mark.textContent='✓';mark.setAttribute('aria-hidden','true');
       b.append(createImg(p),mark,title);wrap.append(b);
-      if(p.category==='custom'){
-        const remove=document.createElement('button');remove.type='button';remove.className='custom-remove';remove.textContent='Excluir';remove.setAttribute('aria-label','Excluir foto '+p.title);remove.onclick=()=>removeImported(p);wrap.append(remove);
-      }
+      const remove=document.createElement('button');remove.type='button';remove.className='custom-remove';remove.textContent='Excluir';remove.setAttribute('aria-label','Excluir foto '+p.title);remove.onclick=()=>removeImported(p);wrap.append(remove);
       return wrap;
     });
-    if(!nodes.length){
-      const empty=document.createElement('div');empty.className='empty empty-gallery';
-      const h=document.createElement('h3');h.textContent='Nenhuma foto sua ainda';
-      const p=document.createElement('p');p.textContent='Importem até seis fotos pessoais para deixar o mural com a cara de vocês.';
-      const b=document.createElement('button');b.type='button';b.className='soft-btn';b.textContent='Importar foto';b.onclick=()=>$('upload-files').click();b.style.marginTop='12px';
-      empty.append(h,p,b);nodes.push(empty);
-    }
     $('gallery').replaceChildren(...nodes);
   }
   function tile(photo,removable){
@@ -95,9 +77,15 @@
   function renderBoard(){
     const items=chosenPhotos(),n=items.length;
     const count=n+' '+(n===1?'escolhida':'escolhidas');$('selected-count').textContent=count;$('mobile-count').textContent=count;
-    $('present-btn').disabled=!n&&!notes.future.length;$('export-btn').disabled=!n;
+    $('present-btn').disabled=!n&&!notes.future.length;
+    $('present-btn').closest('.board-actions').hidden=!custom.length&&!notes.future.length;
+    $('present-btn').textContent=!n&&notes.future.length?'Apresentar sonhos':'Apresentar mural';
+    $('export-btn').disabled=!n;
+    $('export-btn').hidden=!custom.length;
     if(!n){
-      const el=document.createElement('div');el.className='empty';el.innerHTML='<div class="empty-icon" aria-hidden="true">♡</div><h3>Vamos sonhar juntos?</h3><p>Escolham suas primeiras imagens e comecem a criar o mural de vocês.</p>';$('board').replaceChildren(el);
+      const el=document.createElement('div');el.className='empty';
+      el.innerHTML='<div class="empty-icon" aria-hidden="true">♡</div><p>Toquem nas fotos que querem incluir no mural.</p>';
+      $('board').replaceChildren(el);
     }else{const grid=document.createElement('div');grid.className='board-grid';grid.append(...items.map(x=>tile(x,true)));$('board').replaceChildren(grid)}
   }
   function renderNotes(){
@@ -118,9 +106,12 @@
     notes.future.unshift({author:$('dream-author').value,text,date:new Date().toISOString()});const ok=saveNotes();$('dream-text').value='';
     renderNotes();renderBoard();if(ok)toast('Sonho guardado ♡');
   };
-  window.addEventListener('storage',e=>{if(e.key===NOTES){readNotes();renderNotes();renderBoard()}});
+  window.addEventListener('storage',e=>{
+    if(e.key===KEY){readPhotos();renderGallery();renderBoard()}
+    if(e.key===NOTES){readNotes();renderNotes();renderBoard()}
+  });
   window.addEventListener('virada-notes-changed',()=>{readNotes();renderNotes();renderBoard()});
-  window.addEventListener('pageshow',e=>{if(e.persisted){readNotes();renderNotes();renderBoard()}});
+  window.addEventListener('pageshow',e=>{if(e.persisted){readPhotos();readNotes();renderGallery();renderNotes();renderBoard()}});
   $('upload-btn').onclick=()=>$('upload-files').click();
   function decodeImage(src){
     return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error('Imagem inválida'));img.src=src});
@@ -142,7 +133,7 @@
       let title=file.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').trim().slice(0,42)||'Nossa fotografia';
       custom.push({id,title,category:'custom',src});selected.push(id);added++;
     }catch{errors++}}
-    const saved=save();if(added){setFilter('custom');renderBoard()}
+    const saved=save();if(added){renderGallery();renderBoard()}
     e.target.value='';$('upload-btn').disabled=false;
     if(added)toast(saved ? added+' '+(added===1?'foto adicionada':'fotos adicionadas')+(errors?' · Algumas fotos não abriram.':'')+(files.length>max?' · Limite de 6.':'') : 'Fotos disponíveis nesta sessão. Baixem o mural antes de fechar.');
     else if(errors)toast('Não consegui abrir a foto. Tente JPG, PNG ou WebP de até 15 MB.');
@@ -186,5 +177,5 @@
     }catch{toast('Não consegui gerar a imagem. Tente novamente.')}
     finally{button.disabled=!selected.length;button.textContent='Baixar em imagem'}
   };
-  renderFilters();renderGallery();renderNotes();renderBoard();
+  renderGallery();renderNotes();renderBoard();
 })();
