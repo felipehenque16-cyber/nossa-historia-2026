@@ -361,7 +361,6 @@ body:has(dialog[open]){overflow:hidden}
     <nav id="site-nav" aria-label="Navegação principal">
       <a href="#inicio" aria-current="location">Início</a>
       <a href="#roleta">Roleta</a>
-      <a href="#entre-nos">Entre nós</a>
       <a href="#mural">Fotos</a>
       <a href="#virada">Virada</a>
     </nav>
@@ -385,10 +384,6 @@ body:has(dialog[open]){overflow:hidden}
       <a href="#roleta" class="opening-main">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/><circle cx="12" cy="12" r="3" fill="#e5c287"/></svg>
         Começar pela roleta
-      </a>
-      <a href="#entre-nos" class="opening-game">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5l-6 5Z"/><path d="M12 14s-4-2.5-4-5a2.1 2.1 0 0 1 4-1 2.1 2.1 0 0 1 4 1c0 2.5-4 5-4 5Z"/></svg>
-        Entre nós
       </a>
       <a href="#mural" class="opening-game">
         <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m4 17 4-4 3 3 5-6 5 6"/></svg>
@@ -528,77 +523,6 @@ body:has(dialog[open]){overflow:hidden}
         <button type="button" class="wheel-secondary" id="btn-pass-turn">Passar a vez</button>
         <button type="button" class="wheel-secondary" id="btn-spin-again">Girar novamente</button>
       </div>
-    </div>
-  </dialog>
-</section>
-
-<section id="entre-nos" class="section wrap" aria-labelledby="duet-title">
-  <div class="section-head">
-    <div>
-      <div class="eyebrow">Perguntas a dois</div>
-      <h2 id="duet-title">Entre <em>nós</em></h2>
-    </div>
-    <p class="duet-guide">Leiam a pergunta em voz alta. A cada carta, vocês trocam de vez.</p>
-  </div>
-  <div class="duet-board" id="duet-board">
-    <div id="duet-slot">
-      <div class="duet-content" id="duet-content">
-        <div class="duet-top">
-          <span id="card-index"></span>
-          <div class="duet-progress" aria-hidden="true"><i id="card-progress"></i></div>
-          <button class="wheel-secondary" id="card-expand" type="button" aria-haspopup="dialog" aria-controls="duet-stage">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg>
-            Ampliar
-          </button>
-          <button class="wheel-secondary" id="card-close" type="button" hidden>
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg>
-            Fechar
-          </button>
-        </div>
-        <div class="duet-turn" aria-live="polite" aria-atomic="true">
-          <div class="turn-line">
-            <span><strong id="card-asker"></strong> pergunta <span class="turn-separator" aria-hidden="true">·</span> <strong id="card-listener"></strong> responde</span>
-            <button type="button" id="card-swap" class="icon-action" aria-label="Trocar quem pergunta" title="Trocar quem pergunta">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h17l-4-4m5 14H4l4 4"/></svg>
-            </button>
-          </div>
-          <div class="question-paper">
-            <h3 id="card-question"></h3>
-          </div>
-        </div>
-        <div class="duet-actions">
-          <button type="button" id="card-prev" class="wheel-secondary" aria-label="Carta anterior">Anterior</button>
-          <button type="button" id="card-next" class="btn"><span id="card-action">Próxima carta</span></button>
-        </div>
-      </div>
-    </div>
-    <div class="duet-photo">
-      <div class="duet-print">
-        <img src="./media/entre-nos.webp?v=086314c4" width="1000" height="462" loading="lazy" decoding="async" alt="O casal se beija atrás de uma mesa com bolo e flores azuis e brancas, sob um cordão de luzes.">
-        <div class="photo-seal" aria-hidden="true">♥</div>
-      </div>
-    </div>
-  </div>
-  <dialog id="duet-stage" aria-label="Entre nós em destaque"></dialog>
-  <dialog id="surprise" aria-labelledby="surprise-label" aria-describedby="surprise-text">
-    <div class="surprise-body">
-      <svg class="envelope" aria-hidden="true" viewBox="0 0 160 108">
-        <path d="M20 42 77 4q3-2 6 0l57 38v58H20Z" fill="#5e3636" stroke="#deb77d"/>
-        <path d="M31 58V20h98v38L80 85Z" fill="#fbe6c0" stroke="#bc965d"/>
-        <path d="M37 58V26h86v32" fill="none" stroke="#cfa667"/>
-        <path d="M80 57S67 48 67 41c0-6 9-8 13-2 4-6 13-4 13 2 0 7-13 16-13 16" fill="#a24657"/>
-        <path d="m20 42 60 36 60-36v58H20Z" fill="#82424e" stroke="#e1b77a"/>
-        <path d="m20 100 60-36 60 36Z" fill="#693343" stroke="#e1b77a"/>
-        <circle cx="80" cy="74" r="11" fill="#d2a467" stroke="#f8d792"/>
-        <path fill="#622d36" d="m80 66 2 6 5 2-5 2-2 6-2-6-5-2 5-2Z"/>
-        <path fill="#ffdd9d" d="m12 21 2 8 6 2-6 2-2 8-2-8-6-2 6-2Zm130-12 2 8 6 2-6 2-2 8-2-8-6-2 6-2Z"/>
-      </svg>
-      <h3 class="eyebrow" id="surprise-label">Carta surpresa</h3>
-      <p id="surprise-text"></p>
-      <form method="dialog">
-        <button type="submit" class="btn" value="done">Feito! Próxima carta</button>
-        <button type="submit" class="wheel-link" value="pass">Pular surpresa</button>
-      </form>
     </div>
   </dialog>
 </section>
@@ -1031,7 +955,6 @@ function notify(msg) {
     }
     error.hidden = true;
     appState.coupleNames = names;
-    refreshCardNames();
     return true;
   }
 
@@ -1380,194 +1303,6 @@ function notify(msg) {
   el('pair-second').value = appState.coupleNames[1];
   setMode(appState.coupleMode);
   showTurn();
-
-  // Entre nós. Só a ordem das cartas e a vez de cada um ficam no navegador.
-  const refreshCardNames = (() => {
-    const cards = [
-      "Se os gatos falassem, qual seria a primeira fofoca sobre nós?",
-      "Qual foi o nosso maior perrengue que hoje rende uma boa risada?",
-      "Se a nossa vida virasse uma série, como se chamaria o episódio de hoje?",
-      "Qual mania minha você jurou que nunca ia pegar e já pegou?",
-      "Se a gente fugisse por 24 horas, pra onde você me levaria?",
-      "Que cena nossa de 2026 merecia um prêmio de melhor comédia?",
-      "Qual foi a cantada mais brega que teria funcionado com você?",
-      "Se a gente trocasse de corpo por um dia, o que você faria primeiro?",
-      "Se eu ganhasse um troféu por uma coisa inútil, qual seria?",
-      "Que música faria você me puxar pra dançar aqui na sala?",
-      "Qual foi a maior prova de amor que eu te dei sem perceber?",
-      "Se a gente abrisse um restaurante, qual prato levaria o nosso nome?",
-      "Se eu virasse figurinha de WhatsApp, qual seria a legenda?",
-      "Quem de nós estragaria uma surpresa sem querer? Como?",
-      "Se desse pra voltar no tempo e repetir um beijo nosso, qual seria?",
-      "Que plano maluco você toparia fazer comigo em 2027?",
-      "Qual foi a coisa mais engraçada que a gente já discutiu a sério?",
-      "Que frase minha você já sabe de cor antes de eu terminar?",
-      "Se a gente entrasse num reality de casais, qual prova a gente ganharia?",
-      "Que dia comum nosso você aceitaria viver em um loop de tempo?",
-      "Se você fosse me conquistar de novo com dez reais, qual seria o plano?",
-      "Em que momento você olhou pra mim e pensou “é com essa pessoa mesmo”?",
-      "Se a gente recebesse um áudio nosso de 2037, o que você ia querer ouvir?",
-      "Qual foi a última vez que você tentou ficar de cara fechada e eu te fiz rir?"
-    ];
-    const key = 'entre_nos_2026_v1';
-    const byId = id => document.getElementById(id);
-    const next = byId('card-next');
-    const prev = byId('card-prev');
-    const question = byId('card-question');
-    const total = cards.length;
-    const content = byId('duet-content');
-    const stage = byId('duet-stage');
-    const expand = byId('card-expand');
-    const close = byId('card-close');
-    let motion, pendingDirection = 0;
-    function revealCard(direction = 1) {
-      motion?.cancel();
-      if (reducedMotion.matches || !question.animate) return;
-      const distance = direction * 32;
-      motion = question.animate([
-        {opacity: 0, transform: 'perspective(950px) translateX(' + distance + 'px) rotateY(' + (direction * -19) + 'deg) scale(.95)'},
-        {opacity: 1, offset: .68, transform: 'perspective(950px) translateX(' + (-direction * 3) + 'px) rotateY(0deg) scale(1.012)'},
-        {opacity: 1, transform: 'none'}
-      ], {duration: 460, easing:'cubic-bezier(.22,.7,.25,1)'});
-    }
-    expand.onclick = () => {
-      if (stage.open) return;
-      stage.append(content);
-      expand.hidden = true;
-      close.hidden = false;
-      stage.showModal();
-      next.focus({preventScroll:true});
-      revealCard();
-    };
-    close.onclick = () => stage.close();
-    stage.addEventListener('close', () => {
-      byId('duet-slot').append(content);
-      expand.hidden = false;
-      close.hidden = true;
-      expand.focus({preventScroll:true});
-    });
-    document.addEventListener('keydown', e => {
-      if (e.altKey || e.ctrlKey || e.metaKey || e.repeat || e.defaultPrevented ||
-          document.querySelector('dialog[open]:not(#duet-stage)')) return;
-      if (!stage.open && !content.contains(document.activeElement)) return;
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-        e.preventDefault();
-        (e.key === 'ArrowRight' ? next : prev).click();
-      }
-    });
-    const shuffle = (first = false) => {
-      const order = cards.map((_, i) => i);
-      const start = first ? 1 : 0;
-      for (let i = total - 1; i > start; i--) {
-        const j = start + Math.floor(Math.random() * (i - start + 1));
-        [order[i], order[j]] = [order[j], order[i]];
-      }
-      return order;
-    };
-    // Uma surpresa entre blocos de perguntas, sem mudar a vez de quem joga.
-    const surprises = [
-      'Deem um abraço de 20 segundos. Quem soltar primeiro faz um elogio.',
-      'Cada um inventa um apelido carinhoso pro outro. Só vale usar esse apelido na próxima rodada.',
-      'Escolham uma música e dancem juntos até o fim do refrão.',
-      'Façam um brinde como se tivessem acabado de ganhar o prêmio de casal do ano.',
-      'Façam uma selfie de capa de álbum. Agora inventem o nome da primeira faixa.',
-      'No três, digam juntos qual seria o lanche perfeito agora. Deu a mesma resposta?',
-      'Inventem um cumprimento secreto. Vale usar as mãos, o nariz e até o cotovelo.',
-      'Cada um escolhe um passeio de graça pra fazer a dois. Combinem um dia pra ir.',
-      'Olhem um para o outro por dez segundos sem rir. Quem rir primeiro escolhe a próxima música.',
-      'Cada um completa a frase “Ainda bem que em 2026 a gente…” com uma lembrança boa.'
-    ];
-    const surpriseDialog = byId('surprise');
-    function mixSurprises() {
-      const choices = surprises.map((_, i) => i);
-      return [2, 6, 11, 16, 21].map((n, i) => ({
-        at: n + (i === 0 ? 0 : Math.floor(Math.random() * 3)),
-        id: choices.splice(Math.floor(Math.random() * choices.length), 1)[0],
-        seen: false
-      }));
-    }
-    let extras = mixSurprises();
-    function validSurprises(list) {
-      return Array.isArray(list) && list.length === 5 &&
-        new Set(list.map(s => s?.id)).size === list.length &&
-        list.every((s,i) => s && Number.isInteger(s.at) && s.at > 0 && s.at < total &&
-          (!i || s.at > list[i-1].at) && Number.isInteger(s.id) && !!surprises[s.id] && typeof s.seen === 'boolean');
-    }
-    function showSurprise() {
-      const pick = extras.find(s => s.at === pos && !s.seen);
-      if (!pick) return;
-      pick.seen = true;
-      byId('surprise-text').textContent = surprises[pick.id];
-      surpriseDialog.showModal();
-    }
-    let order = shuffle(true);
-    let pos = 0;
-    let first = 0;
-    try {
-      const state = JSON.parse(localStorage.getItem(key));
-      const inDeck = i => Number.isInteger(i) && i >= 0 && i < total;
-      if (state && inDeck(state.pos) && Array.isArray(state.order) && state.order.length === total &&
-          new Set(state.order).size === total && state.order.every(inDeck)) {
-        pos = state.pos;
-        order = state.order;
-        first = state.first === 1 ? 1 : 0;
-        if (validSurprises(state.extras)) extras = state.extras;
-        else extras.forEach(item => { item.seen = item.at <= pos; });
-      }
-    } catch { /* É possível jogar mesmo sem armazenamento. */ }
-    function turns() {
-      const index = (pos + first) % 2;
-      byId('card-asker').textContent = appState.coupleNames[index];
-      byId('card-listener').textContent = appState.coupleNames[1 - index];
-    }
-    surpriseDialog.addEventListener('close', () => {
-      if (pendingDirection) revealCard(pendingDirection);
-      pendingDirection = 0;
-    });
-    function renderCard(direction = 0) {
-      turns();
-      byId('card-index').textContent = 'Carta ' + String(pos + 1).padStart(2, '0') + ' de ' + total;
-      byId('card-progress').style.width = (pos + 1) * 100 / total + '%';
-      question.textContent = cards[order[pos]];
-      prev.disabled = pos === 0;
-      byId('card-action').textContent = pos === total - 1 ? 'Jogar de novo' : 'Próxima carta';
-      content.dataset.tint = ['rose', 'lilac', 'peach'][pos % 3];
-      question.classList.toggle('long-card', question.textContent.length > 68);
-      if (direction) {
-        if (surpriseDialog.open) pendingDirection = direction;
-        else revealCard(direction);
-        if (stage.open) stage.scrollTop = 0;
-      }
-      try { localStorage.setItem(key, JSON.stringify({ order, pos, first, extras })); } catch {}
-    }
-    next.onclick = () => {
-      if (pos === total - 1) {
-        const last = order[pos];
-        order = shuffle();
-        if (last === order[0]) [order[0], order[1]] = [order[1], order[0]];
-        pos = 0;
-        extras = mixSurprises();
-      } else pos++;
-      showSurprise();
-      renderCard(1);
-    };
-    prev.onclick = () => {
-      if (!pos) return;
-      pos--;
-      renderCard(-1);
-      if (prev.disabled) next.focus({ preventScroll: true });
-    };
-    byId('card-swap').onclick = () => {
-      first = 1 - first;
-      renderCard();
-      const line = content.querySelector('.turn-line');
-      if (!reducedMotion.matches && line.animate) {
-        line.animate([{opacity:.48,transform:'translateY(-5px)'},{opacity:1,transform:'none'}],{duration:240,easing:'ease-out'});
-      }
-    };
-    renderCard();
-    return turns;
-  })();
 
 })();
 </script>
