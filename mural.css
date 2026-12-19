@@ -106,7 +106,7 @@ body:has(#showcase[open]){overflow:hidden}
 .mural-experience #showcase-words h3{font-family:Georgia,serif}
 .mural-experience .photo-card img{min-height:0}
 @media(max-width:1000px){.mural-inline .mobile-jump{position:static;margin-bottom:16px;border:1px solid #e3c9d4;border-radius:14px;box-shadow:none;padding:8px 12px}.mural-inline .toast{bottom:22px}.mural-inline .mural-toolbar{margin-bottom:8px}}
-@media(max-width:850px){#mural>.section-head{display:block}.mural-inline .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mural-inline .mural-toolbar{justify-content:flex-start}}
+@media(max-width:850px){#sonhos>.section-head{display:block}.mural-inline .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mural-inline .mural-toolbar{justify-content:flex-start}}
 
 /* Sem fotos importadas, o mural também funciona só com os sonhos escritos. */
 .mural-experience .no-photos{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:stretch}

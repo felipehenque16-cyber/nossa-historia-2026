@@ -1,0 +1,298 @@
+(() => {
+  'use strict';
+  const meses = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  // Data no nome original, descrição e posição vertical do recorte na miniatura.
+  // A visualização ampliada exibe o enquadramento inteiro.
+  const fotos = [
+    ['01-01','Filipe e Thati sorrindo no primeiro dia do ano',50,true],
+    ['01-01','Um beijo de Filipe e Thati na sala',52],
+    ['01-03','Filipe e Thati debaixo da coberta',34],
+    ['01-05','Uma selfie com Thati descansando ao fundo',44,true],
+    ['01-19','Uma colherada de doce com cobertura de chocolate',50],
+    ['01-23','Um abraço dos dois em casa',40],
+    ['01-23','Um pacotinho de doces com laço dourado',60],
+    ['01-26','Um sorriso dos dois na cozinha',50,true],
+    ['01-30','Televisão e um pacote de salgadinhos',50,true],
+    ['01-31','Thati colorindo um desenho em frente à TV',40,true],
+    ['02-05','Os dois com os gatos e um bolo na mesa',50],
+    ['02-05','O recheio de um bolo com cobertura amarela',50],
+    ['02-09','Biscoitos e pães na cozinha',50,true],
+    ['02-14','Doce no potinho com a sala ao fundo',51],
+    ['03-08','Uma caixa branca com fita rosa',50],
+    ['03-09','Thati em uma selfie no espelho',40],
+    ['03-21','Filipe montando um móvel de madeira',43],
+    ['03-31','Um doce decorado com fios de chocolate',50],
+    ['04-03','Um ovo de colher com cobertura amarela',50],
+    ['04-03','Ovo de colher na caixa de presente',50],
+    ['05-12','Thati com um livro e um gato ao lado',35],
+    ['05-12','Thati sorrindo à luz das velas',50],
+    ['05-19','Um abraço dos dois sob a luz azul',45],
+    ['05-21','Uma bolsa rosa de crochê',50],
+    ['06-16','Gatinho laranja com colar azul estampado',48],
+    ['06-16','Uma soneca na cama em frente à TV',55],
+    ['06-18','Gatinho com uma das patinhas para cima',43],
+    ['06-26','Gatinha tricolor na cama',53],
+    ['06-29','Gatinha tricolor olhando para a câmera',36],
+    ['06-30','O cochilo da gatinha na hora do jogo',57],
+    ['07-03','Gatinha tricolor de roupinha azul',45],
+    ['07-22','Os dois gatos lado a lado no corredor',53],
+    ['07-27','Os dois gatos brincando no chão',54],
+    ['07-28','Thati mostrando uma bolsa com desenho de gato',50],
+    ['08-01','Thati mostrando uma estampa com gatinhos',33],
+    ['08-17','Filipe com os gatos atrás do bolo',45],
+    ['08-17','Filipe à mesa com o gato laranja',42],
+    ['08-17','Filipe e Thati sorrindo, rosto com rosto',24],
+    ['08-17','Filipe soprando as velas do bolo',35],
+    ['08-17','Filipe sorrindo à mesa de aniversário',42],
+    ['09-04','Um colchão na loja',50],
+    ['09-08','Thati pedalando em casa',41],
+    ['09-09','Detalhe da embalagem dos pés de um móvel',50],
+    ['09-09','Os dois gatos na cama com colcha xadrez',52],
+    ['09-19','O céu de setembro sobre as luzes da cidade',50,true],
+    ['10-02','Uma selfie de Filipe de óculos',35],
+    ['10-05','Filipe ao ar livre sob o céu azul',35],
+    ['10-31','Filipe e Thati fazendo graça no sofá',40,true],
+    ['11-23','Um retrato de Thati',30]
+  ].map(([data, alt, foco, paisagem], i) => {
+    const [mes, dia] = data.split('-').map(Number);
+    const arquivo = String(i + 1).padStart(2, '0') + '.webp';
+    return {id:i+1, mes, data:dia+' de '+meses[mes-1].toLowerCase(), alt, foco, paisagem,
+      src:'./media/ano-2026/'+arquivo, mini:'./media/ano-2026/mini/'+arquivo};
+  });
+
+  const $ = id => document.getElementById(id);
+  const grade = $('album-grade');
+  const filtros = $('album-filtros');
+  const play = $('foto-play');
+  let lista = fotos;
+  let posicao = 0;
+  let tocando = false;
+  let timer;
+  let volta;
+  let telaPropria = false;
+  let painelTimer;
+  let podeExpandir = Boolean(document.fullscreenEnabled);
+  let disponivel = false;
+  let proximaImagem;
+  const svg = path => '<svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg>';
+  const icones = {
+    tocar:svg('<path d="M7 4.5v15l12-7.5Z" fill="currentColor"/>'),
+    pausar:svg('<path d="M8.5 5.5v13m7-13v13" stroke-width="3.5"/>'),
+    anterior:svg('<path d="m14.5 5-7 7 7 7"/>'),
+    proxima:svg('<path d="m9.5 5 7 7-7 7"/>'),
+    fechar:svg('<path d="m6 6 12 12M6 18 18 6"/>'),
+    ampliar:svg('<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>'),
+    reduzir:svg('<path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/>')
+  };
+
+  function filtrar(mes) {
+    lista = mes ? fotos.filter(f => f.mes === mes) : fotos;
+    for (const botao of filtros.children) {
+      botao.setAttribute('aria-pressed', String(Number(botao.value) === mes));
+    }
+    $('foto-contagem').textContent = lista.length + (lista.length === 1 ? ' foto' : ' fotos');
+    play.hidden = lista.length < 2;
+    const fragmento = document.createDocumentFragment();
+    for (const foto of lista) {
+      const link = document.createElement('a');
+      link.className = 'foto-papel' + (foto.paisagem ? ' foto-paisagem' : '');
+      link.href = foto.src;
+      link.dataset.foto = foto.id;
+      link.style.setProperty('--foco', '50% '+foto.foco+'%');
+      const imagem = document.createElement('img');
+      imagem.alt = foto.alt;
+      imagem.loading = 'lazy';
+      imagem.decoding = 'async';
+      imagem.src = foto.mini;
+      const data = document.createElement('span');
+      data.textContent = foto.data;
+      link.append(imagem, data);
+      fragmento.append(link);
+    }
+    grade.replaceChildren(fragmento);
+  }
+
+  if (grade) {
+    for (const mes of [0,...new Set(fotos.map(f => f.mes))]) {
+      const botao = document.createElement('button');
+      const nome = mes ? meses[mes-1] : 'Todas';
+      botao.type = 'button';
+      botao.value = mes;
+      botao.setAttribute('aria-label',nome);
+      botao.title = nome;
+      botao.innerHTML = '<span class="album-mes-longo">'+nome+'</span><span class="album-mes-curto">'+(mes ? nome.slice(0,3) : nome)+'</span>';
+      botao.addEventListener('click', () => {
+        filtrar(mes);
+        window.scrollTo({top:0,behavior:'instant'});
+      });
+      filtros.append(botao);
+    }
+    filtrar(0);
+  }
+
+  // Um único visualizador para a colagem e o álbum por mês.
+  const cinema = document.createElement('dialog');
+  cinema.id = 'foto-cinema';
+  cinema.setAttribute('aria-label','Retrospectiva de 2026');
+  cinema.innerHTML =
+    '<div class="foto-barra"><div class="foto-data" id="foto-data"></div>'+
+    '<button type="button" id="foto-tela"></button>'+
+    '<button type="button" id="foto-fechar" aria-label="Fechar foto" title="Fechar foto" autofocus>'+icones.fechar+'</button></div>'+
+    '<div class="foto-tela" id="foto-quadro"></div>'+
+    '<div class="foto-controles"><div class="foto-contador" id="foto-contador"></div>'+
+    '<div class="foto-transporte">'+
+    '<button type="button" id="foto-anterior" aria-label="Foto anterior" title="Foto anterior">'+icones.anterior+'</button>'+
+    '<button type="button" id="foto-tocar"></button>'+
+    '<button type="button" id="foto-proxima" aria-label="Próxima foto" title="Próxima foto">'+icones.proxima+'</button></div>'+
+    '<span class="foto-assinatura" aria-hidden="true">Filipe &amp; Thati</span></div>'+
+    '<div class="foto-trilha"><div id="foto-andamento"></div></div>';
+  document.body.append(cinema);
+  const quadro = $('foto-quadro');
+
+  function configurar(botao, rotulo, desenho) {
+    botao.setAttribute('aria-label',rotulo);
+    botao.title = rotulo;
+    botao.innerHTML = desenho;
+  }
+  function mostrarPainel() {
+    clearTimeout(painelTimer);
+    cinema.classList.remove('sem-painel');
+    if (cinema.open && cinema.classList.contains('ampliado')) {
+      painelTimer = setTimeout(() => cinema.classList.add('sem-painel'), 3000);
+    }
+  }
+  function ampliar(ativa) {
+    cinema.classList.toggle('ampliado',ativa);
+    const titulo = !document.fullscreenElement && podeExpandir ? 'Tela cheia' : 'Ampliar foto';
+    configurar($('foto-tela'), ativa ? 'Restaurar visualização' : titulo, ativa ? icones.reduzir : icones.ampliar);
+    mostrarPainel();
+  }
+  $('foto-tela').onclick = async () => {
+    if (cinema.classList.contains('ampliado')) {
+      if (telaPropria && document.fullscreenElement) await document.exitFullscreen().catch(() => {});
+      ampliar(false);
+      return;
+    }
+    ampliar(true);
+    if (!document.fullscreenElement && podeExpandir) {
+      try {
+        await document.documentElement.requestFullscreen();
+        telaPropria = true;
+      } catch { podeExpandir = false; }
+    }
+  };
+  document.addEventListener('fullscreenchange', () => {
+    if (telaPropria && !document.fullscreenElement) {
+      telaPropria = false;
+      ampliar(false);
+    }
+  });
+  for (const evento of ['pointermove','pointerdown','focusin','keydown']) {
+    cinema.addEventListener(evento,mostrarPainel);
+  }
+
+  function agendar() {
+    clearTimeout(timer);
+    if (tocando && disponivel && cinema.open && !document.hidden) {
+      timer = setTimeout(() => {
+        if (posicao === lista.length - 1) reproduzir(false);
+        else exibir(posicao + 1);
+      }, 5000);
+    }
+  }
+  function reproduzir(ativo) {
+    tocando = ativo && lista.length > 1;
+    configurar($('foto-tocar'), tocando ? 'Pausar apresentação' : 'Iniciar apresentação', tocando ? icones.pausar : icones.tocar);
+    agendar();
+  }
+  function exibir(destino) {
+    clearTimeout(timer);
+    disponivel = false;
+    posicao = (destino + lista.length) % lista.length;
+    const foto = lista[posicao];
+    $('foto-data').textContent = foto.data+' de 2026';
+    $('foto-contador').textContent = (posicao + 1)+' / '+lista.length;
+    $('foto-andamento').style.width = (posicao + 1) / lista.length * 100 + '%';
+    const imagem = new Image();
+    imagem.alt = foto.alt;
+    imagem.draggable = false;
+    imagem.onload = () => {
+      if (!quadro.contains(imagem)) return;
+      disponivel = true;
+      imagem.classList.add('pronta');
+      if (posicao + 1 < lista.length) {
+        proximaImagem = new Image();
+        proximaImagem.src = lista[posicao + 1].src;
+      }
+      agendar();
+    };
+    imagem.onerror = () => {
+      if (!quadro.contains(imagem)) return;
+      if (imagem.getAttribute('src') === foto.src) { imagem.src = foto.mini; return; }
+      quadro.textContent = 'Não foi possível abrir esta foto.';
+      disponivel = true;
+      agendar();
+    };
+    quadro.replaceChildren(imagem);
+    imagem.src = foto.src;
+  }
+  function abrir(indice, iniciar, origem) {
+    volta = origem;
+    cinema.querySelector('.foto-transporte').hidden = lista.length === 1;
+    cinema.showModal();
+    ampliar(false);
+    exibir(indice);
+    reproduzir(iniciar);
+  }
+  function alternar() {
+    if (!tocando && posicao === lista.length - 1) exibir(0);
+    reproduzir(!tocando);
+  }
+  function avancar(salto) {
+    if (lista.length < 2) return;
+    exibir(posicao + salto);
+  }
+  play.onclick = () => abrir(0, true, play);
+  (grade || document.querySelector('.foto-colagem')).addEventListener('click', e => {
+    const link = e.target.closest('a[data-foto]');
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const indice = lista.findIndex(f => f.id === Number(link.dataset.foto));
+    if (indice < 0) return;
+    e.preventDefault();
+    abrir(indice, false, link);
+  });
+  $('foto-fechar').onclick = () => cinema.close();
+  $('foto-tocar').onclick = alternar;
+  $('foto-anterior').onclick = () => avancar(-1);
+  $('foto-proxima').onclick = () => avancar(1);
+  cinema.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      avancar(e.key === 'ArrowRight' ? 1 : -1);
+    } else if (e.code === 'Space' && lista.length > 1) {
+      e.preventDefault();
+      if (!e.repeat) alternar();
+    }
+  });
+  let toque = null;
+  quadro.addEventListener('touchstart', e => {
+    toque = e.touches.length === 1 ? e.touches[0] : null;
+  },{passive:true});
+  quadro.addEventListener('touchend', e => {
+    if (!toque) return;
+    const dx = e.changedTouches[0].clientX - toque.clientX;
+    const dy = e.changedTouches[0].clientY - toque.clientY;
+    toque = null;
+    if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.5) avancar(dx < 0 ? 1 : -1);
+  },{passive:true});
+  quadro.addEventListener('touchcancel', () => { toque = null; });
+  document.addEventListener('visibilitychange', agendar);
+  cinema.addEventListener('close', () => {
+    reproduzir(false);
+    ampliar(false);
+    proximaImagem = null;
+    quadro.replaceChildren();
+    if (telaPropria && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    volta?.focus({preventScroll:true});
+  });
+})();
