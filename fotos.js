@@ -68,6 +68,11 @@
   let modoHistoria = false;
   let baralho = [];
   let ultimaFoto = -1;
+  let vezHistoria = 0;
+  let sorteando = false;
+  let animacaoHistoria;
+  const duplaHistoria = ['Filipe', 'Thati'];
+  const menosMovimento = matchMedia('(prefers-reduced-motion: reduce)');
   const perguntas = [
     'Que detalhe daquele dia só vocês dois lembram?',
     'O que aconteceu logo antes ou depois dessa foto?',
@@ -157,7 +162,8 @@
     '<button type="button" id="foto-tocar"></button>'+
     '<button type="button" id="foto-proxima" aria-label="Próxima foto" title="Próxima foto">'+icones.proxima+'</button></div>'+
     '<span class="foto-assinatura" aria-hidden="true">Filipe &amp; Thati</span></div>'+
-    '<div id="historia-rodape" hidden><div><strong>Uma foto, uma história</strong><p id="historia-pergunta" aria-live="polite"></p></div><button type="button" id="historia-outra">Sortear outra</button></div>'+
+    '<div id="historia-rodape" hidden><div><strong id="historia-vez">Vez de Filipe</strong><p id="historia-pergunta"></p></div><button type="button" id="historia-outra">Sortear outra</button></div>'+
+    '<span class="historia-sr" id="historia-anuncio" role="status" aria-atomic="true"></span>'+
     '<div class="foto-trilha"><div id="foto-andamento"></div></div>';
   document.body.append(cinema);
   const quadro = $('foto-quadro');
@@ -259,7 +265,7 @@
     cinema.querySelector('.foto-transporte').hidden = lista.length === 1;
     cinema.showModal();
     ampliar(false);
-    exibir(indice);
+    if (!contar) exibir(indice);
     reproduzir(iniciar);
   }
   function alternar() {
@@ -284,14 +290,55 @@
     }
     ultimaFoto = baralho.pop();
     const pergunta = perguntas[(fotos.length - baralho.length - 1) % perguntas.length];
-    $('historia-pergunta').textContent = fotos[ultimaFoto].data + ' · ' + pergunta;
-    return ultimaFoto;
+    return {indice:ultimaFoto, pergunta};
+  }
+  function sortearComAnimacao() {
+    if (sorteando || !cinema.open || !modoHistoria) return;
+    sorteando = true;
+    const botao = $('historia-outra');
+    const nome = duplaHistoria[vezHistoria];
+    $('historia-vez').textContent = 'Vez de ' + nome;
+    $('historia-pergunta').textContent = 'Sorteando a foto…';
+    $('foto-data').textContent = 'Sorteando foto';
+    botao.textContent = 'Sorteando…';
+    botao.setAttribute('aria-disabled', 'true');
+    const revelar = () => {
+      if (!cinema.open || !modoHistoria) return;
+      const resultado = sortear();
+      $('historia-pergunta').textContent = resultado.pergunta;
+      exibir(resultado.indice);
+      vezHistoria = 1 - vezHistoria;
+      botao.textContent = 'Sortear para ' + duplaHistoria[vezHistoria];
+      botao.removeAttribute('aria-disabled');
+      sorteando = false;
+      $('historia-anuncio').textContent = 'Vez de ' + nome + '. ' + fotos[resultado.indice].data + '. ' + resultado.pergunta;
+    };
+    if (menosMovimento.matches) { revelar(); return; }
+    const previa = [];
+    const inicio = Math.floor(Math.random() * fotos.length);
+    for (let i = 0; i < 5; i++) {
+      const mini = new Image();
+      mini.alt = '';
+      mini.setAttribute('aria-hidden', 'true');
+      mini.className = 'historia-quadro-previa';
+      mini.src = fotos[(inicio + i * 11) % fotos.length].mini;
+      previa.push(mini);
+    }
+    const intervalo = [100, 125, 155, 195, 265];
+    function passar(i) {
+      if (!cinema.open || !modoHistoria) return;
+      if (i === previa.length) { revelar(); return; }
+      quadro.replaceChildren(previa[i]);
+      animacaoHistoria = setTimeout(() => passar(i + 1), intervalo[i]);
+    }
+    passar(0);
   }
   if (historia) historia.onclick = () => {
-    abrir(sortear(), false, historia, true);
+    abrir(0, false, historia, true);
+    sortearComAnimacao();
     if (!document.fullscreenElement && podeExpandir) $('foto-tela').click();
   };
-  $('historia-outra').onclick = () => exibir(sortear());
+  $('historia-outra').onclick = sortearComAnimacao;
   play.onclick = () => abrir(0, true, play);
   (grade || document.querySelector('.foto-colagem')).addEventListener('click', e => {
     const link = e.target.closest('a[data-foto]');
@@ -309,7 +356,7 @@
     if (modoHistoria) {
       if (e.key === 'ArrowRight' && !e.repeat) {
         e.preventDefault();
-        exibir(sortear());
+        sortearComAnimacao();
       }
       return;
     }
@@ -335,6 +382,9 @@
   quadro.addEventListener('touchcancel', () => { toque = null; });
   document.addEventListener('visibilitychange', agendar);
   cinema.addEventListener('close', () => {
+    clearTimeout(animacaoHistoria);
+    sorteando = false;
+    $('historia-anuncio').textContent = '';
     reproduzir(false);
     ampliar(false);
     proximaImagem = null;

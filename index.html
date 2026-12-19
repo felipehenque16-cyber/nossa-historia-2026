@@ -367,6 +367,12 @@ body:has(dialog[open]){overflow:hidden}
 #historia-pergunta{margin:3px 0 0;font-size:clamp(.89rem,1.5vw,1.15rem)}
 #foto-cinema #historia-outra{width:auto;height:auto;min-height:44px;padding:8px 15px;border-radius:24px;background:#f9d9e6;color:#52223b;font-weight:700}
 #foto-cinema #historia-outra:hover{background:#fff1f2}
+#foto-cinema #historia-outra[aria-disabled=true]{opacity:.7;cursor:wait}
+#foto-cinema .historia-quadro-previa{opacity:.86;animation:historia-giro .22s ease-out both}
+@keyframes historia-giro{from{transform:translateX(9%) rotateY(-18deg) scale(.93);opacity:.35}to{transform:translateX(0) rotateY(0) scale(1);opacity:.86}}
+#historia-vez{display:inline-block;padding:4px 11px;border:1px solid #e3a7bf80;border-radius:24px;background:#512c40}
+.historia-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){#foto-cinema .historia-quadro-previa{animation:none}}
 </style>
 </head>
 <body>
@@ -1407,5 +1413,5 @@ function notify(msg) {
 })();
 </script>
 <script src="./virada.js?v=6"></script>
-<script src="./fotos.js?v=11"></script>
+<script src="./fotos.js?v=12"></script>
 </body></html>
