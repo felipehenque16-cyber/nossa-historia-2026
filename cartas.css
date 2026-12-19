@@ -1,0 +1,144 @@
+/* Entre nós — perguntas em primeiro plano, com a fotografia em uma moldura separada. */
+#entre-nos .duet-board{
+  display:grid;grid-template-columns:minmax(0,1.44fr) minmax(0,1fr);align-items:stretch;
+  isolation:isolate;background:#fffaf8;min-height:0;padding:0;border-color:#dfb9ca
+}
+#duet-slot{min-width:0;display:flex;align-items:stretch}
+#duet-content{
+  --tint:#f8dce6;--deep:#97385f;
+  display:flex;flex-direction:column;justify-content:space-between;
+  width:100%;min-width:0;padding:clamp(22px,3.2vw,44px);color:#52263c;
+  background:linear-gradient(135deg,#fffcfa,#fff7f5);position:relative;z-index:1
+}
+#duet-content[data-tint=lilac]{--tint:#e9def5;--deep:#734886}
+#duet-content[data-tint=peach]{--tint:#fbe0d7;--deep:#944433}
+#duet-content .duet-top{gap:16px;min-width:0;color:var(--deep);font:600 15px/1.3 var(--sans)}
+#card-index{font-variant-numeric:tabular-nums;white-space:nowrap}
+#duet-content .duet-progress{flex:1;max-width:190px;height:6px;background:#efdee5;margin:0 auto 0 0}
+#card-progress{background:var(--deep);border-radius:8px}
+#duet-content .wheel-secondary{font-size:15px;min-height:44px;color:#813854;border:1px solid #deb9ca}
+#duet-content .wheel-secondary:hover:enabled{background-color:#f9e5ee}
+#duet-content .duet-turn{flex:1;justify-content:center;gap:15px;margin:24px 0 32px;min-width:0}
+#duet-content .turn-line{font:17px/1.4 var(--sans);gap:12px;color:#694a58;flex-wrap:nowrap}
+#duet-content .turn-line strong{color:var(--deep);font-weight:700}
+#duet-content .turn-line>span{overflow-wrap:anywhere;min-width:0}
+#card-swap{width:40px;height:40px;background:var(--tint);border-color:transparent;color:var(--deep);transition:background-color .25s}
+#card-swap:hover{box-shadow:inset 0 0 0 1px var(--deep)}
+#duet-content .question-paper{display:flex;align-items:center;min-height:clamp(205px,19vw,285px)}
+#duet-content #card-question{
+  display:block;font:400 clamp(36px,3.9vw,56px)/1.1 Georgia,'Times New Roman',serif;
+  width:100%;text-wrap:balance;letter-spacing:-.035em;margin:0;min-height:0;
+  color:#4d2037;overflow-wrap:anywhere;transform-origin:30% 50%
+}
+#duet-content #card-question.long-card{font-size:clamp(34px,3.5vw,51px)}
+#duet-content .duet-actions{gap:12px;align-items:center;min-width:0}
+#duet-content .duet-actions button{min-height:52px;font:600 16px/1.3 var(--sans);padding-inline:24px}
+#duet-content #card-prev:disabled{opacity:.5}
+#duet-content #card-next{gap:9px;color:#fffafd;min-width:180px}
+#duet-content #card-next::before{content:"♡";font:23px/1 Georgia,serif}
+#duet-board .duet-photo{
+  position:relative;inset:auto;z-index:0;isolation:isolate;aspect-ratio:auto;
+  display:grid;place-items:center;padding:clamp(28px,3.3vw,46px);
+  background:radial-gradient(ellipse at top right,#e7d6ec,transparent 80%),linear-gradient(135deg,#f9e7ec,#efc8d8);
+  border-left:1px solid #ebcdd9
+}
+#duet-board .duet-photo::before,#duet-board .duet-photo::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none
+}
+#duet-board .duet-photo::before{
+  background:linear-gradient(#ae7c9616 1px,transparent 1px),linear-gradient(90deg,#ae7c9616 1px,transparent 1px);
+  background-size:24px 24px
+}
+#duet-board .duet-photo::after{background:url("./media/roleta-flores.webp") 50% 50% / 100% 100% no-repeat;opacity:.94}
+.duet-print{
+  position:relative;transform:rotate(3deg);background:#fffefa;border-radius:5px;
+  padding:clamp(9px,1vw,15px) clamp(9px,1vw,15px) 46px;box-shadow:0 16px 28px #77415b33,0 2px 3px #61334c22;
+  width:100%;max-width:460px;align-self:center
+}
+#duet-board .duet-print img{display:block;position:static;width:100%;height:auto;aspect-ratio:1.12;object-fit:cover;object-position:31% 12%;border-radius:2px}
+.photo-seal{position:absolute;inset:auto 0 10px;color:#bf648b;font:24px/1 Georgia,serif;text-align:center}
+#duet-stage{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;
+  padding:clamp(18px,4vw,54px);margin:0;border:0;overflow:auto;background:radial-gradient(ellipse at 60% 35%,#fff6f7,#f0cbde 70%,#dac8e8)}
+#duet-stage::backdrop{background:#e8ccdf}
+#duet-stage[open]{display:flex;flex-direction:column}
+#duet-stage #duet-content{width:min(1400px,100%);margin:auto;padding:clamp(30px,5vh,70px) clamp(26px,6vw,90px);
+  border-radius:28px;border:1px solid #dbb3c7;box-shadow:0 14px 65px #71324d23;
+  min-height:min(82dvh,1030px);flex-shrink:0}
+#duet-stage #duet-content .duet-top{font-size:clamp(16px,1.65vw,27px)}
+#duet-stage .duet-progress{max-width:320px}
+#duet-stage #duet-content .turn-line{justify-content:center;text-align:center;font-size:clamp(18px,2vw,32px)}
+#duet-stage #duet-content .question-paper{min-height:0;justify-content:center}
+#duet-stage #duet-content #card-question{font-size:clamp(42px,min(6.35vw,9vh),108px);line-height:1.1;text-align:center;transform-origin:50% 50%;max-width:24ch}
+#duet-stage #duet-content #card-question.long-card{font-size:clamp(38px,min(5.75vw,8vh),98px)}
+#duet-stage #duet-content .duet-actions{justify-content:center}
+#duet-stage #duet-content .duet-actions button,#duet-stage #card-close{font-size:clamp(16px,1.55vw,25px);padding:14px 28px}
+#duet-stage #duet-content .duet-turn{gap:clamp(15px,3vh,38px)}
+#duet-stage #duet-content .duet-top .wheel-secondary svg{width:1.2em;height:1.2em}
+#surprise{width:min(660px,92vw);color:#4d2037}
+#surprise #surprise-text{font-size:clamp(28px,3.3vw,48px);line-height:1.15}
+#surprise #surprise-label{font:600 14px/1.4 var(--sans)}
+#surprise .surprise-body{padding:clamp(25px,4vw,46px)}
+#surprise form{max-width:390px;margin:auto}
+#surprise .btn,#surprise .wheel-link{font-size:16px}
+#roleta #modal-question{width:min(690px,93vw);max-height:92dvh}
+#roleta #modal-question-text{font-size:clamp(29px,3.4vw,48px);color:#512039;line-height:1.14;overflow-wrap:anywhere}
+#roleta #modal-player-badge{font-size:16px}
+@media(prefers-reduced-motion:no-preference){
+  #roleta #modal-question[open] #modal-question-text,
+  #surprise[open] #surprise-text{animation:question-enter .4s cubic-bezier(.22,.7,.25,1) both}
+  @keyframes question-enter{from{opacity:0;transform:translateY(12px) scale(.965)}to{opacity:1;transform:none}}
+}
+@media(min-width:851px) and (max-height:770px){
+  #duet-content{padding:24px 32px}
+  #duet-content .duet-turn{margin:13px 0 23px;gap:10px}
+  #duet-content .question-paper{min-height:190px}
+  #duet-board .duet-print{max-width:350px}
+  #duet-content #card-question{font-size:clamp(36px,3.65vw,48px)}
+  #duet-content #card-question.long-card{font-size:clamp(34px,3.35vw,43px)}
+}
+@media(max-width:850px){
+  #entre-nos .duet-board{display:flex;flex-direction:column;border-radius:22px}
+  #duet-content{padding:24px}
+  #duet-content .duet-turn{margin:15px 0 24px;gap:10px}
+  #duet-content #card-question{font-size:clamp(33px,6.8vw,46px)}
+  #duet-content #card-question.long-card{font-size:clamp(30px,6.2vw,43px)}
+  #duet-content .question-paper{min-height:175px}
+  #duet-board .duet-photo{padding:24px 35px 26px;border:0;border-top:1px solid #ebcdd9}
+  #duet-board .duet-print{max-width:375px;transform:rotate(2deg);padding-bottom:32px}
+  #duet-board .duet-print img{aspect-ratio:1.68;object-position:30% 10%}
+  .photo-seal{font-size:19px;bottom:6px}
+  #duet-content .turn-line{font-size:16px;gap:8px}
+  #duet-content .duet-actions button{padding-inline:20px;min-height:49px}
+  #duet-content #card-next{min-width:0;max-width:none;flex:1}
+  #duet-stage #duet-content{min-height:0;flex:1 0 auto;justify-content:space-between}
+  #duet-stage #duet-content .turn-line{flex-direction:column;gap:12px}
+  #duet-stage #duet-content .duet-actions button,#duet-stage #card-close{padding:11px 15px}
+}
+@media(max-width:520px){
+  #duet-content{padding:19px}
+  #duet-content .duet-top{gap:12px;font-size:14px}
+  #duet-content .duet-top .wheel-secondary{padding:9px 13px;font-size:14px;gap:6px}
+  #duet-content .duet-actions button{font-size:15px;padding-inline:14px}
+  #duet-stage{padding:10px}
+  #duet-stage #duet-content{padding:22px 16px;border-radius:22px}
+  #duet-stage #duet-content .duet-top{font-size:14px}
+  #duet-stage #duet-content #card-question{font-size:clamp(36px,9.6vw,49px)}
+  #duet-stage #duet-content #card-question.long-card{font-size:clamp(32px,8.7vw,46px)}
+  #duet-stage #duet-content .duet-actions button{font-size:15px;padding-inline:12px}
+  #roleta #modal-card{padding-inline:18px}
+  #roleta #modal-question-text{font-size:clamp(26px,7.4vw,36px);margin:18px auto 24px}
+}
+@media(max-width:370px){
+  #duet-content{padding:16px 13px}
+  #duet-content #card-next::before{display:none}
+  #duet-content .duet-actions{gap:8px}
+  #duet-content .turn-line{font-size:15px}
+}
+@media(max-height:530px) and (orientation:landscape){
+  #duet-stage{padding:8px}
+  #duet-stage #duet-content{padding:12px 22px;min-height:100%;height:auto}
+  #duet-stage #duet-content .duet-turn{gap:8px;margin:8px 0}
+  #duet-stage #duet-content .turn-line{flex-direction:row;gap:8px;font-size:16px}
+  #duet-stage #duet-content #card-question,#duet-stage #duet-content #card-question.long-card{font-size:clamp(25px,4.4vw,40px)}
+  #duet-stage #duet-content .duet-actions button,#duet-stage #card-close{min-height:39px;padding:8px 15px}
+}

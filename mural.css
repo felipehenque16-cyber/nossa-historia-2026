@@ -1,0 +1,113 @@
+.mural-experience{--page:#fbf6f3;--paper:#fffdfb;--ink:#533041;--rose:#a74b72;--rose-deep:#803650;--muted:#785b67;--border:#ead8dd;--blush:#f7e2ea;--gold:#b19765;--sans:Arial,Helvetica,sans-serif}
+.mural-experience *{box-sizing:border-box}
+.mural-experience [hidden]{display:none!important}
+html:has(.mural-page){scroll-behavior:smooth;scroll-padding-top:86px}
+.mural-experience{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 var(--sans)}
+.mural-experience button,.mural-experience input,.mural-experience textarea,.mural-experience select{font:inherit}
+.mural-experience button,.mural-experience a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.mural-experience button{cursor:pointer}
+.mural-experience button:disabled{cursor:default;opacity:.45}
+.mural-experience button:focus-visible,.mural-experience a:focus-visible,.mural-experience textarea:focus-visible,.mural-experience select:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.mural-experience .header{background:#fffaf7e8;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:4;backdrop-filter:blur(12px)}
+.mural-experience .nav-wrap{width:min(1240px,92%);height:67px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.mural-experience .monogram{font:32px/1 Georgia,serif;text-decoration:none;color:var(--rose-deep);letter-spacing:-.06em}
+.mural-experience .monogram span{font-size:.78em;color:var(--gold);margin-inline:2px}
+.mural-experience .back{color:var(--rose-deep);text-decoration:none;font-size:14px;font-weight:600;display:flex;gap:9px;align-items:center}
+.mural-experience .back span{font-size:25px;line-height:1;display:inline-block}
+.mural-experience .shell{width:min(1240px,92%);margin:auto;padding-bottom:70px}
+.mural-experience .intro{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:192px;margin:28px 0 26px;padding:34px 42px;border:1px solid #ead0da;border-radius:24px;background:radial-gradient(ellipse at 86% 20%,#efd3e1,#fff7f4 68%);position:relative;overflow:hidden;isolation:isolate}
+.mural-experience .intro>div:first-child{position:relative;z-index:1;min-width:0}
+.mural-experience .kicker{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:#985373}
+.mural-experience h1,.mural-experience h2,.mural-experience h3{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.035em;font-weight:400;margin:0;line-height:1.13}
+.mural-experience h1{font-size:clamp(36px,4.6vw,60px);margin:9px 0 11px;max-width:780px;text-wrap:balance}
+.mural-experience .intro p{margin:0;color:var(--muted);max-width:58ch;font-size:16px;line-height:1.55}
+.mural-experience .intro-photo{position:absolute;inset:-5% 0 -8% auto;width:35%;z-index:0;pointer-events:none;background:url("./media/roleta-flores.webp") center/cover no-repeat;opacity:.73;mask-image:linear-gradient(90deg,transparent,#000 27%)}
+.mural-experience .content{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(330px,1fr);gap:27px;align-items:start}
+.mural-experience .catalog{min-width:0}
+.mural-experience .section-row{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:5px 0 18px}
+.mural-experience .section-row h2{font-size:30px}
+.mural-experience .section-row p{font-size:14px;color:var(--muted);margin:7px 0 0}
+.mural-experience .primary-btn,.mural-experience .soft-btn{display:inline-flex;justify-content:center;align-items:center;padding:10px 17px;min-height:44px;border-radius:999px;font:600 14px/1.3 var(--sans);white-space:nowrap;transition:background .17s,border-color .17s,box-shadow .17s}
+.mural-experience .primary-btn{background:linear-gradient(120deg,#ad507b,#92385e);color:#fffcfb;border:1px solid #973e64;box-shadow:0 3px 8px #87304f20}
+.mural-experience .primary-btn:hover:enabled{background:#893158}
+.mural-experience .soft-btn{color:var(--rose-deep);background:var(--paper);border:1px solid #d9afc2}
+.mural-experience .soft-btn:hover:enabled{background:#f8e5ec;border-color:#c78fa8}
+.mural-experience #filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:19px}
+.mural-experience .filter{color:#714f60;background:#fffdfb;border:1px solid #ebd8e0;border-radius:100px;padding:8px 13px;font-size:14px;line-height:1.3;min-height:38px;white-space:nowrap}
+.mural-experience .filter[aria-pressed=true]{background:#f2d4e1;color:#7e3658;border-color:#d49bb5;font-weight:600}
+.mural-experience .catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mural-experience .photo-wrap{position:relative;min-width:0}
+.mural-experience .photo-card{display:flex;flex-direction:column;width:100%;position:relative;text-align:left;background:var(--paper);border:1px solid #e5d6da;border-radius:15px;padding:0;overflow:hidden;box-shadow:0 3px 7px #4a2e3507;transition:border-color .15s,box-shadow .15s}
+.mural-experience .photo-card:hover{border-color:#c78da8;box-shadow:0 5px 18px #87304f16}
+.mural-experience .photo-card[aria-pressed=true]{border-color:#a64b74;box-shadow:0 0 0 1px #a64b74}
+.mural-experience .photo-card img{display:block;width:100%;aspect-ratio:1.42;object-fit:cover;background:#f1e0e5}
+.mural-experience .photo-card .photo-title{display:block;color:var(--ink);font-size:14px;font-weight:600;line-height:1.36;padding:11px 10px;min-height:43px;text-wrap:balance}
+.mural-experience .select-mark{position:absolute;top:9px;right:9px;display:grid;place-items:center;width:25px;height:25px;border:1.5px solid #fff;background:#ffffffb8;border-radius:50%;font-size:15px;color:transparent;box-shadow:0 1px 5px #32132730}
+.mural-experience .photo-card[aria-pressed=true] .select-mark{background:#a44c74;color:#fff}
+.mural-experience .custom-remove{position:absolute;left:7px;top:7px;font-size:13px;min-height:28px;background:#fff8f3ee;border:1px solid #d1adc1;border-radius:10px;color:#7a3b55;max-width:70%;padding:4px 7px;z-index:1}
+.mural-experience .small-print{font-size:13px;color:var(--muted);margin:18px 2px}
+.mural-experience .board-panel{border:1px solid #e5c8d4;padding:20px;border-radius:22px;min-width:0;background:#fffaf8;box-shadow:0 8px 22px #7142530b}
+@media(min-width:1001px){.mural-experience .board-panel{position:sticky;top:85px;max-height:calc(100dvh - 105px);overflow:auto;scrollbar-width:thin;scrollbar-color:#d9b5c4 transparent}}
+.mural-experience .board-head{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:0 0 15px}
+.mural-experience .board-head h2{font-size:31px;margin-top:5px}
+.mural-experience .count{font-size:13px;white-space:nowrap;color:#94476c;background:#f9e3eb;border-radius:999px;padding:7px 10px}
+.mural-experience .board{min-height:225px;padding:12px;border:1px solid #e3cbd4;border-radius:17px;background-color:#f6e4e8;background-image:linear-gradient(#ba88aa17 1px,transparent 1px),linear-gradient(90deg,#ba88aa17 1px,transparent 1px);background-size:18px 18px}
+.mural-experience .empty{min-height:201px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:18px 15px}
+.mural-experience .empty-icon{font:46px/1 Georgia,serif;color:#b36b8a;margin-bottom:9px}
+.mural-experience .empty h3{font-size:23px}
+.mural-experience .empty p{color:var(--muted);font-size:14px;margin:9px 0 0;max-width:26ch}
+.mural-experience .board-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.mural-experience .board-tile{position:relative;padding:4px;background:#fffdfa;min-width:0;border-radius:9px;box-shadow:0 2px 7px #59374921;overflow:hidden}
+.mural-experience .board-tile img{display:block;width:100%;aspect-ratio:1.25;object-fit:cover;border-radius:6px;background:#f4e1e7}
+.mural-experience .board-tile span{font-size:13px;color:#633c50;display:block;padding:8px 3px 6px;line-height:1.22;text-align:center;overflow-wrap:anywhere}
+.mural-experience .tile-remove{position:absolute;top:8px;right:8px;border-radius:50%;color:#6e344e;background:#fff9f7eb;border:1px solid #fff;height:25px;width:25px;display:grid;place-items:center;font:20px/1 var(--sans);padding:0;box-shadow:0 1px 5px #40152925}
+.mural-experience .tile-remove:hover{color:#fff;background:#a44568}
+.mural-experience .board-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.mural-experience .board-actions button{font-size:13px;white-space:normal;text-align:center;padding-inline:9px}
+.mural-experience .local-note{font-size:13px;color:var(--muted);margin:12px 0 0}
+.mural-experience .words{border-top:1px solid var(--border);padding-top:19px;margin-top:22px}
+.mural-experience .words h3{font-size:25px;margin-bottom:12px}
+.mural-experience #dream-form{display:grid;gap:8px}
+.mural-experience #dream-form label{font-size:13px;font-weight:600;color:var(--muted)}
+.mural-experience #dream-form select,.mural-experience #dream-form textarea{width:100%;background:#fffdfb;border:1px solid #dec2cd;border-radius:11px;color:var(--ink);font:16px/1.45 var(--sans);padding:10px;resize:vertical}
+.mural-experience #dream-form button{justify-self:start}
+.mural-experience #dream-list{display:grid;gap:9px;margin-top:15px}
+.mural-experience .written-dream{background:#f9ecf0;border:1px solid #ead2dd;border-radius:12px;padding:12px;overflow-wrap:anywhere}
+.mural-experience .written-head{display:flex;justify-content:space-between;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#8a4b67}
+.mural-experience .written-head button{border:none;background:none;color:#995477;min-height:30px;padding:4px;font-size:13px}
+.mural-experience .written-dream p{font:16px/1.4 Georgia,serif;margin:7px 0 0;white-space:pre-wrap}
+.mural-experience .toast{position:fixed;z-index:10;left:50%;bottom:22px;transform:translateX(-50%);background:#65384e;color:#fff8f7;font-size:14px;text-align:center;padding:13px 18px;max-width:91vw;border-radius:15px;box-shadow:0 4px 14px #33162635;width:max-content}
+.mural-experience .mobile-jump{display:none}
+.mural-experience #showcase{position:fixed;inset:0;border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#f8e9ed;color:var(--ink);overflow:auto;margin:0}
+.mural-experience #showcase::backdrop{background:#4b2c3d99}
+.mural-experience .showcase-body{max-width:1700px;margin:0 auto;padding:clamp(20px,4vw,58px)}
+.mural-experience .showcase-head{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:24px}
+.mural-experience .showcase-head h2{font-size:clamp(39px,6vw,79px);margin-top:5px}
+.mural-experience .showcase-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.mural-experience .showcase-grid .board-tile{padding:7px;border-radius:14px}
+.mural-experience .showcase-grid .board-tile span{font:400 clamp(16px,2vw,24px)/1.2 Georgia,serif;padding:12px}
+.mural-experience .showcase-grid .board-tile img{aspect-ratio:1.35}
+body:has(#showcase[open]){overflow:hidden}
+.mural-experience #showcase-words{margin-top:24px;border-top:1px solid #d4aebe;padding-top:15px}
+.mural-experience #showcase-words h3{font-size:28px;margin-bottom:12px}
+.mural-experience #showcase-note-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.mural-experience #showcase-note-list p{font:400 20px/1.4 Georgia,serif;margin:10px 0}
+@media(max-width:1150px){.mural-experience .content{gap:20px;grid-template-columns:minmax(0,1.35fr) minmax(310px,1fr)}.mural-experience .catalog-grid{gap:10px}.mural-experience .board-panel{padding:16px}.mural-experience .section-row h2{font-size:28px}}
+@media(max-width:1000px){.mural-experience .content{grid-template-columns:1fr;gap:25px}.mural-experience .catalog-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.mural-experience .board-panel{max-width:none}.mural-experience .board-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.mural-experience .board{min-height:200px}.mural-experience .intro-photo{width:32%}.mural-experience .shell{padding-bottom:100px}.mural-experience .mobile-jump{display:flex;justify-content:space-between;align-items:center;position:fixed;inset:auto 0 0;background:#fffaf8f5;box-shadow:0 -3px 20px #67445419;border-top:1px solid #e3c9d4;padding:8px 5%;z-index:3;gap:10px}.mural-experience .mobile-jump span{font-size:14px;color:var(--rose-deep);font-weight:600}.mural-experience .mobile-jump a{border-radius:999px;background:#9f416b;color:#fff;text-decoration:none;padding:9px 20px;font-size:14px;font-weight:600}.mural-experience .toast{bottom:72px}}
+@media(max-width:650px){.mural-experience .nav-wrap{height:58px}.mural-experience .shell{width:93%}.mural-experience .intro{margin:18px 0 22px;padding:25px 20px;min-height:172px;border-radius:19px}.mural-experience .intro-photo{width:26%;opacity:.4}.mural-experience .intro p{font-size:15px;max-width:36ch}.mural-experience .intro h1{font-size:38px;max-width:11ch}.mural-experience .section-row{align-items:start;gap:8px}.mural-experience .section-row h2{font-size:26px}.mural-experience .section-row p{max-width:24ch}.mural-experience .soft-btn{padding-inline:12px}.mural-experience .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mural-experience .photo-card .photo-title{font-size:14px;padding:10px;min-height:42px}.mural-experience .photo-card img{aspect-ratio:1.35}.mural-experience #filters{gap:6px}.mural-experience .filter{font-size:13px;padding-inline:11px}.mural-experience .board-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mural-experience .board-panel{padding:15px}.mural-experience .showcase-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mural-experience #showcase-note-list{grid-template-columns:1fr}.mural-experience .showcase-head h2{font-size:36px}}
+@media(prefers-reduced-motion:reduce){html:has(.mural-page){scroll-behavior:auto}.mural-experience *{transition:none!important}}
+
+.mural-inline{--page:transparent;background:transparent}
+.mural-inline .mural-toolbar{display:flex;justify-content:flex-end;margin:0 0 15px}
+.mural-experience a.soft-btn{text-decoration:none}
+.mural-experience .toast{display:block;pointer-events:none}
+.mural-experience .photo-card{font-family:var(--sans)}
+.mural-experience .catalog-grid .empty-gallery{grid-column:1/-1}
+.mural-experience .words h3,.mural-experience .empty h3{font-weight:400}
+.mural-experience .board-head h2,.mural-experience .section-row h2{margin:0;font-size:clamp(25px,3vw,31px)}
+.mural-experience #showcase .showcase-head h2{font-size:clamp(36px,6vw,79px);margin:5px 0 0}
+.mural-experience #showcase .showcase-head{align-items:center}
+.mural-experience #showcase-words h3{font-family:Georgia,serif}
+.mural-experience .photo-card img{min-height:0}
+@media(max-width:1000px){.mural-inline .mobile-jump{position:static;margin-bottom:16px;border:1px solid #e3c9d4;border-radius:14px;box-shadow:none;padding:8px 12px}.mural-inline .toast{bottom:22px}.mural-inline .mural-toolbar{margin-bottom:8px}}
+@media(max-width:850px){#mural>.section-head{display:block}.mural-inline .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mural-inline .mural-toolbar{justify-content:flex-start}}

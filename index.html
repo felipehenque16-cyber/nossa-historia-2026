@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#100f0e">
-<title>Nossa história · 2026</title>
+<meta name="theme-color" content="#f9e3eb">
+<title>Nossa Virada · Filipe &amp; Thati</title>
+<meta name="description" content="Uma noite de memórias, reflexões e sonhos para Filipe e Thati.">
 <style>
 :root{
   --bg:#100f0e;--panel:#1a1917;--paper:#fff3df;--muted:#c2b7a7;
@@ -493,6 +494,10 @@ body:has(dialog[open]){overflow:hidden}
   .film-lines p:nth-child(-n+2){padding:0;max-width:48%;justify-self:start;text-align:left}
 }
 </style>
+<link rel="stylesheet" href="./virada.css?v=5">
+<link rel="stylesheet" href="./romance.css?v=5">
+<link rel="stylesheet" href="./cartas.css?v=6">
+<link rel="stylesheet" href="./mural.css?v=5">
 </head>
 <body>
 <header class="masthead" id="masthead">
@@ -503,8 +508,12 @@ body:has(dialog[open]){overflow:hidden}
       <a href="#roleta">Roleta</a>
       <a href="#entre-nos">Entre nós</a>
       <a href="#palpites">Palpites</a>
+      <a href="#memorias">Memórias</a>
+      <a href="#mural">Mural</a>
+      <a href="#virada">Virada</a>
       <a href="#final">Encerramento</a>
     </nav>
+    <button type="button" id="tv-mode" aria-pressed="false" title="Ativar tela cheia"><span aria-hidden="true">⛶</span> <span id="tv-label">Tela cheia</span></button>
     <button type="button" id="menu-trigger" aria-controls="site-nav" aria-expanded="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg>Menu
     </button>
@@ -517,18 +526,19 @@ body:has(dialog[open]){overflow:hidden}
   </div>
   <div class="stardust" aria-hidden="true"></div>
   <div class="opening-inner">
-    <div class="opening-kicker"><i aria-hidden="true"></i>Nossa história <span>·</span> 2026</div>
+    <div class="opening-kicker"><i aria-hidden="true"></i>Nossa virada <span>·</span> 2026 / 2027</div>
     <h1 id="couple-title"><span>Filipe</span> <em>&amp;</em> <span>Thati</span></h1>
-    <p>Um giro pelo nosso ano, 24 perguntas a dois e um desafio pra ver quem conhece melhor o outro.</p>
+    <p>Uma noite para celebrar o que vivemos, guardar nossas memórias e sonhar com tudo que ainda vem.</p>
     <div class="opening-actions">
       <a href="#roleta" class="opening-main">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/><circle cx="12" cy="12" r="3" fill="#e5c287"/></svg>
-        Roleta
+        Começar pela roleta
       </a>
       <a href="#entre-nos" class="opening-game">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5l-6 5Z"/><path d="M12 14s-4-2.5-4-5a2.1 2.1 0 0 1 4-1 2.1 2.1 0 0 1 4 1c0 2.5-4 5-4 5Z"/></svg>
         Entre nós
       </a>
+      <a href="#mural" class="opening-game">♡ Mural de sonhos</a>
       <a href="#palpites" class="opening-game">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="5" width="12" height="17" rx="2" transform="rotate(10 15 13)"/><path d="m6 18-3-1a2 2 0 0 1-1-2L5 4a2 2 0 0 1 2-1l6 1m2 6v6m-3-3h6"/></svg>
         Palpites
@@ -542,7 +552,7 @@ body:has(dialog[open]){overflow:hidden}
 <section id="roleta" class="section wrap" aria-labelledby="wheel-title">
   <div class="section-head">
     <div>
-      <div class="eyebrow game-label">01 <i></i> Retrospectiva 2026</div>
+      <div class="eyebrow">Retrospectiva 2026 · 56 perguntas</div>
       <h2 id="wheel-title">Roleta de <em>fim de ano</em></h2>
     </div>
     <button type="button" id="btn-sound" class="wheel-secondary" aria-label="Som da roleta" aria-pressed="true">
@@ -583,17 +593,18 @@ body:has(dialog[open]){overflow:hidden}
         <use href="#twinkle" transform="translate(513 390) scale(1.24)"/>
         <use href="#twinkle" transform="translate(529 406) scale(.65)"/>
       </svg>
-      <div class="wheel-disc">
-        <svg class="wheel-pointer" aria-hidden="true" viewBox="0 0 42 52">
-          <defs><linearGradient id="metal" x2=".85" y2=".7"><stop stop-color="#b78042"/><stop offset=".45" stop-color="#ffebaf"/><stop offset="1" stop-color="#c78d44"/></linearGradient></defs>
-          <path d="M21 50 3 16 8 4Q21 0 34 4L39 16Z" fill="url(#metal)" stroke="#533614" stroke-width="1.3"/>
-          <path d="M21 47 6 17 21 25 36 17Z" fill="#805224" opacity=".65"/>
-          <path d="M21 47V25L36 17Z" fill="#ffe09a"/>
-          <circle cx="21" cy="14" r="6.4" fill="#173d39" stroke="#845121"/>
-          <circle cx="20" cy="13" r="4.3" fill="#24685f"/>
-        </svg>
-        <canvas id="wheel-canvas" aria-hidden="true"></canvas>
-        <button type="button" id="btn-spin-center">Girar</button>
+      <div class="wheel-stationery">
+        <div class="wheel-dedication">Filipe <span>&amp;</span> Thati</div>
+        <div class="wheel-disc">
+          <svg class="wheel-pointer" aria-hidden="true" viewBox="0 0 36 45">
+            <defs><linearGradient id="needle-paint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9ba72"/><stop offset=".5" stop-color="#be964b"/><stop offset="1" stop-color="#927039"/></linearGradient></defs>
+            <path d="M12 3H24V19H34L18 42 2 19H12Z" fill="url(#needle-paint)" stroke="#fff6df" stroke-width="1.7" stroke-linejoin="round"/>
+          </svg>
+          <canvas id="wheel-canvas" aria-hidden="true"></canvas>
+          <span class="wheel-pin" aria-hidden="true"></span>
+        </div>
+        <p class="wheel-sr-only" id="wheel-options-readout"></p>
+        <button type="button" id="btn-spin-center" aria-describedby="wheel-options-readout">Girar</button>
       </div>
     </div>
     <div class="wheel-controls">
@@ -673,41 +684,51 @@ body:has(dialog[open]){overflow:hidden}
 <section id="entre-nos" class="section wrap" aria-labelledby="duet-title">
   <div class="section-head">
     <div>
-      <div class="eyebrow game-label">02 <i></i> Perguntas a dois</div>
+      <div class="eyebrow">Perguntas a dois</div>
       <h2 id="duet-title">Entre <em>nós</em></h2>
     </div>
-    <p class="duet-guide">Leiam em voz alta e troquem de papel a cada pergunta. Entre as cartas, tem surpresa!</p>
+    <p class="duet-guide">Leiam a pergunta em voz alta. A cada carta, vocês trocam de vez.</p>
   </div>
-  <div class="duet-board">
-    <div class="duet-photo">
-      <img src="./media/entre-nos.webp?v=086314c4" width="1000" height="462" loading="lazy" decoding="async" alt="O casal se beija atrás de uma mesa com bolo e flores azuis e brancas, sob um cordão de luzes.">
-    </div>
-    <div class="duet-content">
-      <div class="duet-top">
-        <svg aria-hidden="true" viewBox="0 0 28 28"><path d="m8 20-4-1a2 2 0 0 1-1.4-2.4l3.3-12a2 2 0 0 1 2.4-1.4L17 5.5"/><rect x="10" y="6" width="14" height="19" rx="2.5" transform="rotate(10 17 15.5)"/><path d="M16.5 19s-3-3.3-2.5-5.1a1.8 1.8 0 0 1 3.4-.2 1.8 1.8 0 0 1 3.2 1.5c-.3 1.6-4.1 3.8-4.1 3.8Z"/></svg>
-        <span class="eyebrow" id="card-index"></span>
-        <div class="duet-progress" aria-hidden="true"><i id="card-progress"></i></div>
-      </div>
-      <div class="duet-turn" aria-live="polite" aria-atomic="true">
-        <div class="turn-line">
-          <span><strong id="card-asker"></strong> pergunta <span class="turn-separator" aria-hidden="true">·</span> <strong id="card-listener"></strong> responde</span>
-          <button type="button" id="card-swap" class="icon-action" aria-label="Trocar quem pergunta" title="Trocar quem pergunta">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h17l-4-4m5 14H4l4 4"/></svg>
+  <div class="duet-board" id="duet-board">
+    <div id="duet-slot">
+      <div class="duet-content" id="duet-content">
+        <div class="duet-top">
+          <span id="card-index"></span>
+          <div class="duet-progress" aria-hidden="true"><i id="card-progress"></i></div>
+          <button class="wheel-secondary" id="card-expand" type="button" aria-haspopup="dialog" aria-controls="duet-stage">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg>
+            Ampliar
+          </button>
+          <button class="wheel-secondary" id="card-close" type="button" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg>
+            Fechar
           </button>
         </div>
-        <h3 id="card-question"></h3>
+        <div class="duet-turn" aria-live="polite" aria-atomic="true">
+          <div class="turn-line">
+            <span><strong id="card-asker"></strong> pergunta <span class="turn-separator" aria-hidden="true">·</span> <strong id="card-listener"></strong> responde</span>
+            <button type="button" id="card-swap" class="icon-action" aria-label="Trocar quem pergunta" title="Trocar quem pergunta">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h17l-4-4m5 14H4l4 4"/></svg>
+            </button>
+          </div>
+          <div class="question-paper">
+            <h3 id="card-question"></h3>
+          </div>
+        </div>
+        <div class="duet-actions">
+          <button type="button" id="card-prev" class="wheel-secondary" aria-label="Carta anterior">Anterior</button>
+          <button type="button" id="card-next" class="btn"><span id="card-action">Próxima carta</span></button>
+        </div>
       </div>
-      <div class="duet-actions">
-        <button type="button" id="card-prev" class="circle-btn" aria-label="Carta anterior" title="Carta anterior">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
-        </button>
-        <button type="button" id="card-next" class="btn">
-          <span id="card-action">Próxima carta</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </button>
+    </div>
+    <div class="duet-photo">
+      <div class="duet-print">
+        <img src="./media/entre-nos.webp?v=086314c4" width="1000" height="462" loading="lazy" decoding="async" alt="O casal se beija atrás de uma mesa com bolo e flores azuis e brancas, sob um cordão de luzes.">
+        <div class="photo-seal" aria-hidden="true">♥</div>
       </div>
     </div>
   </div>
+  <dialog id="duet-stage" aria-label="Entre nós em destaque"></dialog>
   <dialog id="surprise" aria-labelledby="surprise-label" aria-describedby="surprise-text">
     <div class="surprise-body">
       <svg class="envelope" aria-hidden="true" viewBox="0 0 160 108">
@@ -734,7 +755,7 @@ body:has(dialog[open]){overflow:hidden}
 <section id="palpites" class="section wrap" aria-labelledby="guess-title">
   <div class="section-head">
     <div>
-      <div class="eyebrow game-label">03 <i></i> Jogo de palpites</div>
+      <div class="eyebrow">Jogo de palpites</div>
       <h2 id="guess-title">Será que <em>me conhece?</em></h2>
     </div>
     <p class="duet-guide">Um escolhe em segredo. O outro tenta adivinhar. Depois, vocês revelam juntos.</p>
@@ -801,6 +822,162 @@ body:has(dialog[open]){overflow:hidden}
     </div>
   </div>
 </section>
+
+<section class="section wrap memory-section" id="memorias" aria-labelledby="memory-title">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Tudo que levamos conosco</div>
+      <h2 id="memory-title">Memórias &amp; <em>sonhos</em></h2>
+    </div>
+    <p class="duet-guide">O que merece ficar de 2026? O que queremos construir em 2027?</p>
+  </div>
+  <div class="memory-board">
+    <div class="memory-picture">
+      <img src="./media/entre-nos.webp" alt="Uma lembrança de Filipe e Thati" loading="lazy">
+      <div><span class="eyebrow">Para nós dois</span><h3>Que a gente nunca esqueça das pequenas coisas.</h3></div>
+    </div>
+    <div class="memory-content">
+      <div class="memory-tabs" role="group" aria-label="Escolher atividade">
+        <button type="button" class="memory-tab" data-memory="past" aria-pressed="true">Caixa de memórias</button>
+        <button type="button" class="memory-tab" data-memory="future" aria-pressed="false">Mural de sonhos</button>
+      </div>
+      <div id="vision-board-callout">
+        <div><strong>Nosso 2027 em imagens</strong><p>Escolham fotos de sonhos e experiências para montar o mural de vocês.</p></div>
+        <a class="btn" href="#mural">Escolher as fotos</a>
+      </div>
+      <h3 id="note-heading">O que queremos guardar?</h3>
+      <p id="note-prompt">Uma lembrança que vale ouro, mesmo que seja simples.</p>
+      <button type="button" id="note-idea" class="wheel-link">Outra inspiração</button>
+      <form id="note-form">
+        <label for="note-author">De quem é esse bilhete?</label>
+        <select id="note-author"><option value="Filipe">Filipe</option><option value="Thati">Thati</option><option value="Nós dois">Nós dois</option></select>
+        <label for="note-text" id="note-label">Escreva uma memória</label>
+        <textarea id="note-text" rows="3" maxlength="700" placeholder="Neste ano, quero lembrar de…" required></textarea>
+        <button type="submit" class="btn" id="note-submit">Guardar bilhete</button>
+      </form>
+      <div class="notes-heading"><span id="notes-count" aria-live="polite">Nenhum bilhete ainda</span><button type="button" id="notes-export" class="wheel-secondary" disabled>Baixar lembranças</button></div>
+      <div id="notes-list"></div>
+      <p class="note-private">Bilhetes ficam apenas neste navegador. Baixe uma cópia para guardar com vocês.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" id="mural" aria-labelledby="mural-title">
+  <div class="section-head mural-section-head">
+    <div><div class="eyebrow">Nosso 2027</div><h2 id="mural-title">Mural de <em>sonhos</em></h2></div>
+    <p class="duet-guide">Escolham as imagens dos sonhos que querem realizar juntos.</p>
+  </div>
+  <div class="mural-experience mural-inline">
+  <div class="mural-toolbar"><a href="./mural.html?v=5" class="soft-btn">Abrir só o mural</a></div>
+<div class="mobile-jump" id="mobile-jump"><span id="mobile-count">0 escolhidas</span><a href="#mural-board">Ver mural</a></div>
+<div class="content">
+    <section class="catalog" aria-labelledby="catalog-title">
+      <div class="section-row">
+        <div><h2 id="catalog-title">Escolham as imagens</h2><p>Toquem nas fotos para adicionar ou remover.</p></div>
+        <button class="soft-btn" type="button" id="upload-btn">+ Minha foto</button>
+        <input id="upload-files" type="file" accept="image/*" multiple hidden>
+      </div>
+      <nav id="filters" aria-label="Categorias de sonhos"></nav>
+      <div class="catalog-grid" id="gallery">
+<div class="photo-wrap"><button class="photo-card" data-photo="casa" type="button" aria-pressed="false"><img src="./media/mural/casa.webp?v=5" alt="" loading="eager" decoding="async"><span class="select-mark" aria-hidden="true">✓</span><span class="photo-title">Nossa casa</span></button></div>
+<div class="photo-wrap"><button class="photo-card" data-photo="aconchego" type="button" aria-pressed="false"><img src="./media/mural/aconchego.webp?v=5" alt="" loading="eager" decoding="async"><span class="select-mark" aria-hidden="true">✓</span><span class="photo-title">Lar aconchegante</span></button></div>
+<div class="photo-wrap"><button class="photo-card" data-photo="escritorio" type="button" aria-pressed="false"><img src="./media/mural/escritorio.webp?v=5" alt="" loading="eager" decoding="async"><span class="select-mark" aria-hidden="true">✓</span><span class="photo-title">Cantinho de trabalho</span></button></div>
+<div class="photo-wrap"><button class="photo-card" data-photo="plantas" type="button" aria-pressed="false"><img src="./media/mural/plantas.webp?v=5" alt="" loading="eager" decoding="async"><span class="select-mark" aria-hidden="true">✓</span><span class="photo-title">Um cantinho verde</span></button></div>
+<div class="photo-wrap"><button class="photo-card" data-photo="praia" type="button" aria-pressed="false"><img src="./media/mural/praia.webp?v=5" alt="" loading="eager" decoding="async"><span class="select-mark" aria-hidden="true">✓</span><span class="photo-title">Viagem à praia</span></button></div>
+<div class="photo-wrap"><button class="photo-card" data-photo="montanhas" type="button" aria-pressed="false"><img src="./media/mural/montanhas.webp?v=5" alt="" loading="eager" decoding="async"><span class="select-mark" aria-hidden="true">✓</span><span class="photo-title">Refúgio nas montanhas</span></button></div>
+<div class="photo-wrap"><button class="photo-card" data-photo="estrada" type="button" aria-pressed="false"><img src="./media/mural/estrada.webp?v=5" alt="" loading="lazy" decoding="async"><span class="select-mark" aria-hidden="true">✓</span><span class="photo-title">Uma viagem de carro</span></button></div>
+<div class="photo-wrap"><button class="photo-card" data-photo="cidade" type="button" aria-pressed="false"><img src="./media/mural/cidade.webp?v=5" alt="" loading="lazy" decoding="async"><span class="select-mark" aria-hidden="true">✓</span><span class="photo-title">Conhecer novas cidades</span></button></div>
+<div class="photo-wrap"><button class="photo-card" data-photo="estudos" type="button" aria-pressed="false"><img src="./media/mural/estudos.webp?v=5" alt="" loading="lazy" decoding="async"><span class="select-mark" aria-hidden="true">✓</span><span class="photo-title">Estudos e formação</span></button></div>
+<div class="photo-wrap"><button class="photo-card" data-photo="tecnologia" type="button" aria-pressed="false"><img src="./media/mural/tecnologia.webp?v=5" alt="" loading="lazy" decoding="async"><span class="select-mark" aria-hidden="true">✓</span><span class="photo-title">Carreira em tecnologia</span></button></div>
+<div class="photo-wrap"><button class="photo-card" data-photo="financas" type="button" aria-pressed="false"><img src="./media/mural/financas.webp?v=5" alt="" loading="lazy" decoding="async"><span class="select-mark" aria-hidden="true">✓</span><span class="photo-title">Estabilidade financeira</span></button></div>
+<div class="photo-wrap"><button class="photo-card" data-photo="negocio" type="button" aria-pressed="false"><img src="./media/mural/negocio.webp?v=5" alt="" loading="lazy" decoding="async"><span class="select-mark" aria-hidden="true">✓</span><span class="photo-title">Empreender</span></button></div>
+<div class="photo-wrap"><button class="photo-card" data-photo="jantar" type="button" aria-pressed="false"><img src="./media/mural/jantar.webp?v=5" alt="" loading="lazy" decoding="async"><span class="select-mark" aria-hidden="true">✓</span><span class="photo-title">Jantar a dois</span></button></div>
+<div class="photo-wrap"><button class="photo-card" data-photo="piquenique" type="button" aria-pressed="false"><img src="./media/mural/piquenique.webp?v=5" alt="" loading="lazy" decoding="async"><span class="select-mark" aria-hidden="true">✓</span><span class="photo-title">Piquenique a dois</span></button></div>
+<div class="photo-wrap"><button class="photo-card" data-photo="cinema" type="button" aria-pressed="false"><img src="./media/mural/cinema.webp?v=5" alt="" loading="lazy" decoding="async"><span class="select-mark" aria-hidden="true">✓</span><span class="photo-title">Noites de cinema</span></button></div>
+<div class="photo-wrap"><button class="photo-card" data-photo="memorias" type="button" aria-pressed="false"><img src="./media/mural/memorias.webp?v=5" alt="" loading="lazy" decoding="async"><span class="select-mark" aria-hidden="true">✓</span><span class="photo-title">Novas memórias</span></button></div>
+<div class="photo-wrap"><button class="photo-card" data-photo="movimento" type="button" aria-pressed="false"><img src="./media/mural/movimento.webp?v=5" alt="" loading="lazy" decoding="async"><span class="select-mark" aria-hidden="true">✓</span><span class="photo-title">Cuidar da saúde</span></button></div>
+<div class="photo-wrap"><button class="photo-card" data-photo="leitura" type="button" aria-pressed="false"><img src="./media/mural/leitura.webp?v=5" alt="" loading="lazy" decoding="async"><span class="select-mark" aria-hidden="true">✓</span><span class="photo-title">Mais momentos de leitura</span></button></div>
+<div class="photo-wrap"><button class="photo-card" data-photo="descanso" type="button" aria-pressed="false"><img src="./media/mural/descanso.webp?v=5" alt="" loading="lazy" decoding="async"><span class="select-mark" aria-hidden="true">✓</span><span class="photo-title">Descanso e tranquilidade</span></button></div>
+<div class="photo-wrap"><button class="photo-card" data-photo="paz" type="button" aria-pressed="false"><img src="./media/mural/paz.webp?v=5" alt="" loading="lazy" decoding="async"><span class="select-mark" aria-hidden="true">✓</span><span class="photo-title">Paz e espiritualidade</span></button></div>
+<div class="photo-wrap"><button class="photo-card" data-photo="gatos" type="button" aria-pressed="false"><img src="./media/mural/gatos.webp?v=5" alt="" loading="lazy" decoding="async"><span class="select-mark" aria-hidden="true">✓</span><span class="photo-title">Nossos companheirinhos</span></button></div>
+<div class="photo-wrap"><button class="photo-card" data-photo="familia" type="button" aria-pressed="false"><img src="./media/mural/familia.webp?v=5" alt="" loading="lazy" decoding="async"><span class="select-mark" aria-hidden="true">✓</span><span class="photo-title">Tempo com a família</span></button></div>
+<div class="photo-wrap"><button class="photo-card" data-photo="musica" type="button" aria-pressed="false"><img src="./media/mural/musica.webp?v=5" alt="" loading="lazy" decoding="async"><span class="select-mark" aria-hidden="true">✓</span><span class="photo-title">Música e criatividade</span></button></div>
+<div class="photo-wrap"><button class="photo-card" data-photo="carro" type="button" aria-pressed="false"><img src="./media/mural/carro.webp?v=5" alt="" loading="lazy" decoding="async"><span class="select-mark" aria-hidden="true">✓</span><span class="photo-title">Um carro para nós</span></button></div>
+</div>
+      <p class="small-print">Fotos de inspiração ilustrativas. Vocês também podem importar as próprias fotos.</p>
+    </section>
+    <aside id="mural-board" class="board-panel" aria-labelledby="board-title">
+      <div class="board-head">
+        <div><div class="kicker">Visão de 2027</div><h2 id="board-title">O nosso mural</h2></div>
+        <span id="selected-count" class="count" aria-live="polite">0 escolhidas</span>
+      </div>
+      <div class="board" id="board">
+        <div class="empty"><div class="empty-icon" aria-hidden="true">♡</div><h3>Vamos sonhar juntos?</h3><p>Escolham suas primeiras imagens e comecem a criar o mural de vocês.</p></div>
+      </div>
+      <div class="board-actions">
+        <button class="primary-btn" type="button" id="present-btn" disabled>Apresentar mural</button>
+        <button class="soft-btn" type="button" id="export-btn" disabled>Baixar em imagem</button>
+      </div>
+      <p class="local-note" id="local-note">O mural fica salvo neste navegador. Baixem uma cópia para guardar.</p>
+      <section class="words" aria-labelledby="words-title">
+        <h3 id="words-title">Sonhos em palavras</h3>
+        <form id="dream-form">
+          <label for="dream-author">De quem é o sonho?</label>
+          <select id="dream-author"><option>Nós dois</option><option>Filipe</option><option>Thati</option></select>
+          <label for="dream-text">Um sonho para 2027</label>
+          <textarea id="dream-text" maxlength="700" rows="3" required placeholder="Em 2027, queremos…"></textarea>
+          <button type="submit" class="soft-btn">Guardar sonho</button>
+        </form>
+        <div id="dream-list"></div>
+      </section>
+    </aside>
+  </div>
+<div class="toast" id="mural-toast" hidden role="status"></div>
+<dialog id="showcase" aria-labelledby="showcase-title">
+  <div class="showcase-body">
+    <header class="showcase-head">
+      <div><div class="kicker">Filipe &amp; Thati</div><h2 id="showcase-title">Nosso 2027</h2></div>
+      <button type="button" id="close-showcase" class="soft-btn">Fechar</button>
+    </header>
+    <div id="showcase-grid" class="showcase-grid"></div>
+    <section id="showcase-words" hidden><h3>Sonhos em palavras</h3><div id="showcase-note-list"></div></section>
+  </div>
+</dialog>
+  </div>
+</section>
+
+<section class="section wrap midnight-section" id="virada" aria-labelledby="midnight-title">
+  <div class="midnight-board">
+    <div class="midnight-grain" aria-hidden="true"></div>
+    <div class="eyebrow">31 de dezembro · Brasil</div>
+    <h2 id="midnight-title">O nosso primeiro <em>abraço de 2027.</em></h2>
+    <p id="midnight-copy">A cada segundo, mais perto de um novo capítulo juntos.</p>
+    <div id="midnight-demo-label" hidden>Prévia da celebração</div>
+    <div class="countdown-display" role="timer" aria-label="Contagem regressiva para 2027">
+      <div><strong id="count-days">00</strong><span>dias</span></div>
+      <div><strong id="count-hours">00</strong><span>horas</span></div>
+      <div><strong id="count-mins">00</strong><span>minutos</span></div>
+      <div><strong id="count-secs">00</strong><span>segundos</span></div>
+    </div>
+    <div class="midnight-actions">
+      <button type="button" class="btn" id="midnight-fullscreen">Tela cheia da virada</button>
+      <button type="button" class="wheel-secondary" id="midnight-test">Testar últimos 10 segundos</button>
+    </div>
+    <p class="midnight-hint">Horário de João Pessoa (UTC−3). Deixem esta página aberta quando a meia-noite chegar.</p>
+<dialog id="celebration" aria-labelledby="celebration-title">
+  <div class="celebration-body">
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <div class="eyebrow" id="celebration-label">Feliz Ano Novo</div>
+    <div class="celebration-year">2027</div>
+    <h2 id="celebration-title">Filipe <em>&amp;</em> Thati</h2>
+    <p>Que o próximo capítulo seja cheio de amor, paz, cumplicidade e motivos para agradecer.</p>
+    <p class="first-hug">Agora, o nosso primeiro abraço do ano. ♡</p>
+    <button type="button" id="celebration-close" class="btn">Continuar nossa noite</button>
+  </div>
+</dialog>
+  </div>
+</section>
+
 
 <section class="section wrap finale" id="final" aria-labelledby="final-title">
   <svg viewBox="0 0 240 78" aria-hidden="true" class="rings">
@@ -885,6 +1062,7 @@ function notify(msg) {
   let angle = 0;
   let spinning = false;
   let selected = null;
+  let wheelOptions = [];
   let category = 'all';
   let audioCtx;
 
@@ -926,52 +1104,84 @@ function notify(msg) {
       'Por qual pessoa você é mais grato(a) em 2026 e por quê?',
       'Qual foi a pequena vitória do dia a dia que merece ser celebrada?',
       'Qual lugar ou rotina te trouxe paz neste ano?',
-      'O que em você mesmo merece um "obrigado" por ter aguentado firme em 2026?'
+      'O que em você mesmo merece um "obrigado" por ter aguentado firme em 2026?',
+      'Qual gesto meu fez você se sentir cuidado(a) em um dia comum?',
+      'Por qual oportunidade de recomeço você quer agradecer?',
+      'O que temos hoje que, há algum tempo, era uma oração ou um sonho?'
     ],
     autoconhecimento: [
       'O que você aprendeu sobre si mesmo neste ano?',
       'Em qual momento de 2026 você se sentiu mais fiel a quem você é?',
       'Qual hábito novo te fez muito bem e você quer levar para 2027?',
       'O que te drenou energia este ano e como você pode cuidar melhor disso?',
-      'Se você pudesse dar um abraço no seu "eu" de janeiro, o que diria?'
+      'Se você pudesse dar um abraço no seu "eu" de janeiro, o que diria?',
+      'Qual parte de você floresceu em 2026?',
+      'Quando você teve coragem de ser vulnerável este ano?',
+      'Qual qualidade sua você quer reconhecer com mais carinho?'
     ],
     relacionamentos: [
       'Qual conversa deste ano você vai guardar no coração por muito tempo?',
       'Como você se sentiu mais amado(a) ou acolhido(a) em 2026?',
       'Existe alguém para quem você quer estar mais presente em 2027?',
       'Qual memória boa com amigos, família ou quem você ama se destacou?',
-      'O que você aprendeu sobre amar e se deixar ser cuidado(a) este ano?'
+      'O que você aprendeu sobre amar e se deixar ser cuidado(a) este ano?',
+      'Que momento nosso você gostaria de reviver por cinco minutos?',
+      'O que fizemos como casal que te deixou orgulhoso(a)?',
+      'Que pequeno ritual podemos criar para cuidar da nossa relação em 2027?'
     ],
     sonhos: [
       'Complete a frase: "Em 2027, eu quero me permitir..."',
       'Que conselho você daria para alguém que está começando 2027?',
       'Qual sonho pequeno você quer tirar do papel no próximo ano?',
       'Se 2027 fosse uma palavra só, qual você escolheria?',
-      'O que você quer sentir com mais frequência no novo ano?'
+      'O que você quer sentir com mais frequência no novo ano?',
+      'Que lugar você sonha em conhecer comigo?',
+      'Imagine um domingo feliz nosso em 2027: como ele seria?',
+      'Qual compromisso realista queremos assumir juntos para o próximo ano?'
     ],
     desapego: [
       'Se pudesse apagar uma preocupação deste ano, qual seria?',
       'Qual ciclo, medo ou cobrança você está pronto(a) para deixar em 2026?',
       'Qual erro deste ano virou um ótimo aprendizado?',
       'O que você achou que precisava controlar, mas percebeu que podia soltar?',
-      'Qual mudança inesperada acabou te trazendo algo bom?'
+      'Qual mudança inesperada acabou te trazendo algo bom?',
+      'O que você quer se perdoar por não ter conseguido fazer em 2026?',
+      'Qual hábito ou pensamento você deseja deixar para trás com carinho?',
+      'O que podemos simplificar para ter mais tempo de qualidade juntos?'
     ],
     espiritualidade: [
       'Em qual momento deste ano você sentiu uma paz que não sabia explicar?',
       'Que coincidência ou sinal fez você acreditar que estava no caminho certo?',
       'Como você cuidou da sua conexão interior ou da sua fé em 2026?',
       'Qual valor ou propósito guiou suas decisões mais importantes?',
-      'O que você deseja atrair para a sua energia em 2027?'
+      'O que você deseja atrair para a sua energia em 2027?',
+      'Que bênção do cotidiano você percebeu melhor este ano?',
+      'O que você gostaria de colocar em oração antes de começar 2027?',
+      'Qual prática nos ajuda a cultivar mais paz, esperança e presença?'
     ],
     conquistas: [
       'Se nossa história de 2026 fosse um filme, qual seria o título?',
       'Qual foi sua maior conquista neste ano, mesmo que pareça pequena?',
       'Qual desafio você enfrentou e hoje percebe que foi mais forte do que imaginava?',
       'Qual foi a situação mais engraçada que você viveu em 2026?',
-      'Qual música representa o seu ano e por quê?'
+      'Qual música representa o seu ano e por quê?',
+      'Qual momento em que agimos como uma equipe merece um brinde?',
+      'Qual habilidade nova ou desafio superado você quer celebrar?',
+      'Se pudéssemos premiar a cena mais engraçada do nosso ano, qual venceria?'
     ]
   };
 
+  // Cada pergunta tem uma frase curtinha na roleta impressa; o cartão mantém o texto completo.
+  const WHEEL_LABELS = {
+    gratidao: ['Um instante|feliz','Uma pessoa|especial','Uma pequena|vitória','Um lugar|de paz','Obrigado|a mim','Um gesto|de cuidado','Um novo|começo','Um sonho|realizado'],
+    autoconhecimento: ['O que eu|aprendi','Ser quem|eu sou','Um novo|hábito','Cuidar|de mim','Meu eu|de janeiro','O que|floresceu','Coragem de|ser vulnerável','Uma|qualidade'],
+    relacionamentos: ['Uma conversa|marcante','Sentir-me|amado','Estar mais|presente','Uma memória|com família','Amar e|cuidar','Reviver um|momento','Orgulho|de nós','Um ritual|a dois'],
+    sonhos: ['Quero me|permitir','Um conselho|para 2027','Um sonho|pequeno','Minha|palavra','Sentir|mais','Um lugar|a dois','Um domingo|feliz','Nosso|compromisso'],
+    desapego: ['Soltar uma|preocupação','Deixar|para trás','Um erro e|aprendizado','Soltar o|controle','Uma mudança|boa','Perdoar|a mim','Um hábito|a deixar','Uma vida|mais leve'],
+    espiritualidade: ['Um momento|de paz','Um sinal|do caminho','Cuidar|da fé','Meu|propósito','Uma energia|para 2027','Uma|bênção','Uma|oração','Paz e|esperança'],
+    conquistas: ['Nosso filme|de 2026','Uma grande|conquista','Um desafio|superado','Uma boa|risada','A música|do ano','Um brinde|a nós','Algo novo|que aprendi','A cena|mais engraçada']
+  };
+  const SPECIAL_LABELS = {sp_abraco:'Vale um|abraço',sp_brinde:'Brinde à|vida',sp_declaracao:'Uma surpresa|de amor'};
   const SPECIAL_MOMENTS = [
     {
       id: 'sp_abraco',
@@ -1004,6 +1214,7 @@ function notify(msg) {
         list.push({
           id: cat.id + '_' + idx,
           category: cat.id,
+          label: WHEEL_LABELS[cat.id][idx],
           text: text,
           isSpecial: false,
           answered: false
@@ -1015,6 +1226,7 @@ function notify(msg) {
       list.push({
         id: sp.id,
         category: 'especiais',
+        label: SPECIAL_LABELS[sp.id],
         text: sp.text,
         isSpecial: true,
         answered: false
@@ -1323,12 +1535,15 @@ function notify(msg) {
     el('progress-bar').style.width = (100 * done / total) + '%';
     el('progress-text').textContent = done + '/' + total;
     el('status-text').textContent = pool.length === 0 ? 'Rodada concluída!' :
-      pool.length + (pool.length === 1 ? ' disponível na roleta' : ' disponíveis na roleta');
+      Math.min(8, pool.length) + ' na roda · ' + pool.length + (pool.length === 1 ? ' disponível' : ' disponíveis');
     el('btn-reset').textContent = category === 'all' ? 'Reiniciar progresso' : 'Reiniciar este tema';
     el('btn-reset').disabled = !done;
     spin.disabled = !pool.length;
     spin.textContent = pool.length ? 'Girar' : 'Fim';
-    drawWheel(pool);
+    wheelOptions = dealWheel(pool);
+    angle = wheelOptions.length ? -circle / wheelOptions.length / 2 : 0;
+    drawWheel(wheelOptions);
+    el('wheel-options-readout').textContent = wheelOptions.length ? 'Opções neste giro: ' + wheelOptions.map(q => q.label.replaceAll('|',' ')).join('; ') + '.' : 'Todas as perguntas foram respondidas.';
   }
   specials.onchange = () => {
     appState.includeSpecials = specials.checked;
@@ -1344,7 +1559,17 @@ function notify(msg) {
     notify('Progresso reiniciado!');
   };
 
-  // Desenha uma vez por mudança de tema ou de progresso. Durante o giro, só a rotação muda.
+  // A cada rodada, até oito perguntas disponíveis recebem uma fatia ampla.
+  // A amostra é uniforme, sem duplicar perguntas; as 59 continuam no banco.
+  function dealWheel(pool) {
+    const choices = pool.slice();
+    for (let i = choices.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [choices[i], choices[j]] = [choices[j], choices[i]];
+    }
+    return choices.slice(0, 8);
+  }
+
   function drawWheel(pool) {
     const ctx = canvas.getContext('2d');
     canvas.width = canvas.height = 1080;
@@ -1354,63 +1579,55 @@ function notify(msg) {
     ctx.textBaseline = 'middle';
     if (!pool.length) {
       canvas.style.transform = 'none';
-      ctx.fillStyle = '#103c38';
+      ctx.fillStyle = '#f3cad9';
       ctx.fillRect(-180, -180, 360, 360);
-      ctx.fillStyle = '#f8deb0';
-      ctx.font = '19px Georgia, serif';
-      ctx.fillText('Rodada concluída', 0, -95);
+      ctx.fillStyle = '#774056';
+      ctx.font = '18px Georgia, serif';
+      ctx.fillText('Todas respondidas!', 0, -92);
       return;
     }
     const sector = circle / pool.length;
-    const enamel = [
-      ['#0d3432','#246257','#194f49'], ['#092425','#103f3b','#0b302e'],
-      ['#5c2032','#ad5364','#80304a']
-    ].map(colors => {
-      const gradient = ctx.createRadialGradient(0, 0, 44, 0, 0, 180);
-      gradient.addColorStop(0, colors[0]);
-      gradient.addColorStop(.66, colors[1]);
-      gradient.addColorStop(1, colors[2]);
-      return gradient;
-    });
-    const small = pool.length > 24;
+    const palettes = [['#f0bccd','#e3a6bf'], ['#d1c1e7','#b9a6d9']];
     pool.forEach((q, i) => {
+      const middle = (i + .5) * sector;
       ctx.save();
-      ctx.rotate((i + .5) * sector);
+      ctx.rotate(middle);
       ctx.beginPath();
       ctx.moveTo(0, 0);
       ctx.arc(0, 0, 180, -sector/2, sector/2);
       ctx.closePath();
-      ctx.fillStyle = enamel[q.isSpecial ? 2 : i % 2];
+      const tones = palettes[i % 2];
+      const fill = ctx.createLinearGradient(0,0,180,0);
+      fill.addColorStop(0, tones[0]);
+      fill.addColorStop(1, tones[1]);
+      ctx.fillStyle = fill;
       ctx.fill();
-      ctx.lineWidth = small ? .62 : 1;
-      ctx.strokeStyle = '#f2cf8899';
+      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = '#fff8f2bd';
       if (pool.length > 1) ctx.stroke();
 
-      ctx.fillStyle = '#e9c27e';
-      ctx.beginPath();
-      ctx.moveTo(88, 0);
-      ctx.lineTo(80, 2.1);
-      ctx.lineTo(72, 0);
-      ctx.lineTo(80, -2.1);
-      ctx.closePath();
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(116, 0, 1.35, 0, circle);
-      ctx.fill();
-      ctx.translate(147, 0);
-      ctx.rotate(Math.PI/2);
-      ctx.fillStyle = '#fff1c9';
-      ctx.font = (q.isSpecial ? 18 : small ? 14 : 20) + 'px Georgia, serif';
-      ctx.fillText(q.isSpecial ? '♥' : String(i + 1).padStart(2, '0'), 0, .4);
+      // O texto acompanha as fatias, como numa roleta de papel.
+      let orient = (middle + angle + circle * 2) % circle;
+      const flip = orient < Math.PI ? -Math.PI/2 : Math.PI/2;
+      ctx.save();
+      ctx.translate(155, 0);
+      ctx.rotate(flip);
+      ctx.fillStyle = '#a87d3b';
+      ctx.font = '15px Georgia, serif';
+      ctx.fillText('♥', 0, 0);
+      ctx.restore();
+
+      ctx.translate(104, 0);
+      ctx.rotate(flip);
+      ctx.fillStyle = '#56354c';
+      ctx.font = 'bold ' + (pool.length > 5 ? 14 : 15.5) + 'px Georgia, serif';
+      const lines = q.label.split('|');
+      const lineHeight = pool.length > 5 ? 16.5 : 18;
+      lines.forEach((line, j) => {
+        ctx.fillText(line, 0, (j - (lines.length - 1)/2) * lineHeight, pool.length > 5 ? 83 : 100);
+      });
       ctx.restore();
     });
-    for (const radius of [61, 65, 125, 168, 171, 179]) {
-      ctx.beginPath();
-      ctx.arc(0, 0, radius, 0, circle);
-      ctx.lineWidth = radius === 168 ? 1.15 : .6;
-      ctx.strokeStyle = radius === 125 ? '#f2cf8855' : '#eec981c7';
-      ctx.stroke();
-    }
     canvas.style.transform = 'rotate(' + angle + 'rad)';
   }
 
@@ -1426,7 +1643,7 @@ function notify(msg) {
   function spinWheel() {
     if (spinning || dialog.open) return;
     if (!setup.hidden && !startGame()) return;
-    const pool = available();
+    const pool = wheelOptions.slice();
     if (!pool.length) return;
     if (appState.soundEnabled) ensureAudio();
     lockSpin(true);
@@ -1502,10 +1719,12 @@ function notify(msg) {
   el('btn-pass-turn').onclick = () => {
     nextTurn();
     closeQuestion();
+    updateWheel();
     notify(!appState.coupleMode && appState.players.length > 1 ? 'Vez de ' + currentPlayer() : 'Pergunta mantida na roleta.');
   };
   el('btn-spin-again').onclick = () => {
     closeQuestion();
+    updateWheel();
     spinWheel();
   };
   el('close-question').onclick = closeQuestion;
@@ -1524,30 +1743,30 @@ function notify(msg) {
   // Entre nós. Só a ordem das cartas e a vez de cada um ficam no navegador.
   const refreshCardNames = (() => {
     const cards = [
-      'Qual música te faz lembrar de mim?',
-      'Qual mania minha você já pegou sem perceber?',
-      'Se eu abrisse uma lanchonete, qual seria o prato da casa?',
-      'Que momento nosso daria uma ótima capa de disco?',
-      'Se eu fosse um personagem de desenho, quem eu seria?',
-      'Que frase minha você consegue imitar direitinho?',
-      'Qual foi a última vez que eu te fiz rir sem querer?',
-      'Se a gente saísse agora sem destino, pra onde você acha que eu iria?',
-      'Que coisinha eu faço que deixa seu dia mais gostoso?',
-      'Se eu fosse cantar no karaokê, que música você escolheria pra mim?',
-      'Qual é o meu pedido mais previsível quando a gente sai pra comer?',
-      'Que foto nossa você escolheria pra colocar na sala?',
-      'Se a gente tivesse um programa de TV, qual seria o nome?',
-      'Que presente de até dez reais teria a minha cara?',
-      'Qual foi o primeiro detalhe que você reparou em mim?',
-      'Se eu te mandasse só um emoji agora, qual seria?',
-      'Que lugar você quer me mostrar só pra ver a minha reação?',
-      'Qual apelido engraçado combina comigo e por quê?',
-      'Se eu preparasse um café da manhã pra nós dois, o que não ia faltar?',
-      'Que piada só a gente entende?',
-      'O que eu faço quando estou tentando segurar o riso?',
-      'Qual passeio simples comigo você toparia repetir amanhã?',
-      'Que talento escondido meu merecia uma plateia?',
-      'Se você pudesse guardar um som nosso, qual seria?'
+      "Se os gatos falassem, qual seria a primeira fofoca sobre nós?",
+      "Qual foi o nosso maior perrengue que hoje rende uma boa risada?",
+      "Se a nossa vida virasse uma série, como se chamaria o episódio de hoje?",
+      "Qual mania minha você jurou que nunca ia pegar e já pegou?",
+      "Se a gente fugisse por 24 horas, pra onde você me levaria?",
+      "Que cena nossa de 2026 merecia um prêmio de melhor comédia?",
+      "Qual foi a cantada mais brega que teria funcionado com você?",
+      "Se a gente trocasse de corpo por um dia, o que você faria primeiro?",
+      "Se eu ganhasse um troféu por uma coisa inútil, qual seria?",
+      "Que música faria você me puxar pra dançar aqui na sala?",
+      "Qual foi a maior prova de amor que eu te dei sem perceber?",
+      "Se a gente abrisse um restaurante, qual prato levaria o nosso nome?",
+      "Se eu virasse figurinha de WhatsApp, qual seria a legenda?",
+      "Quem de nós estragaria uma surpresa sem querer? Como?",
+      "Se desse pra voltar no tempo e repetir um beijo nosso, qual seria?",
+      "Que plano maluco você toparia fazer comigo em 2027?",
+      "Qual foi a coisa mais engraçada que a gente já discutiu a sério?",
+      "Que frase minha você já sabe de cor antes de eu terminar?",
+      "Se a gente entrasse num reality de casais, qual prova a gente ganharia?",
+      "Que dia comum nosso você aceitaria viver em um loop de tempo?",
+      "Se você fosse me conquistar de novo com dez reais, qual seria o plano?",
+      "Em que momento você olhou pra mim e pensou “é com essa pessoa mesmo”?",
+      "Se a gente recebesse um áudio nosso de 2037, o que você ia querer ouvir?",
+      "Qual foi a última vez que você tentou ficar de cara fechada e eu te fiz rir?"
     ];
     const key = 'entre_nos_2026_v1';
     const byId = id => document.getElementById(id);
@@ -1555,6 +1774,46 @@ function notify(msg) {
     const prev = byId('card-prev');
     const question = byId('card-question');
     const total = cards.length;
+    const content = byId('duet-content');
+    const stage = byId('duet-stage');
+    const expand = byId('card-expand');
+    const close = byId('card-close');
+    let motion, pendingDirection = 0;
+    function revealCard(direction = 1) {
+      motion?.cancel();
+      if (reducedMotion.matches || !question.animate) return;
+      const distance = direction * 32;
+      motion = question.animate([
+        {opacity: 0, transform: 'perspective(950px) translateX(' + distance + 'px) rotateY(' + (direction * -19) + 'deg) scale(.95)'},
+        {opacity: 1, offset: .68, transform: 'perspective(950px) translateX(' + (-direction * 3) + 'px) rotateY(0deg) scale(1.012)'},
+        {opacity: 1, transform: 'none'}
+      ], {duration: 460, easing:'cubic-bezier(.22,.7,.25,1)'});
+    }
+    expand.onclick = () => {
+      if (stage.open) return;
+      stage.append(content);
+      expand.hidden = true;
+      close.hidden = false;
+      stage.showModal();
+      next.focus({preventScroll:true});
+      revealCard();
+    };
+    close.onclick = () => stage.close();
+    stage.addEventListener('close', () => {
+      byId('duet-slot').append(content);
+      expand.hidden = false;
+      close.hidden = true;
+      expand.focus({preventScroll:true});
+    });
+    document.addEventListener('keydown', e => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.repeat || e.defaultPrevented ||
+          document.querySelector('dialog[open]:not(#duet-stage)')) return;
+      if (!stage.open && !content.contains(document.activeElement)) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        (e.key === 'ArrowRight' ? next : prev).click();
+      }
+    });
     const shuffle = (first = false) => {
       const order = cards.map((_, i) => i);
       const start = first ? 1 : 0;
@@ -1567,15 +1826,15 @@ function notify(msg) {
     // Uma surpresa entre blocos de perguntas, sem mudar a vez de quem joga.
     const surprises = [
       'Deem um abraço de 20 segundos. Quem soltar primeiro faz um elogio.',
-      'Recriem a pose da primeira foto que vocês tiraram juntos.',
+      'Cada um inventa um apelido carinhoso pro outro. Só vale usar esse apelido na próxima rodada.',
       'Escolham uma música e dancem juntos até o fim do refrão.',
-      'Cada um tem a vez de dizer três coisas que adora no outro.',
-      'Façam uma selfie tentando imitar o sorriso um do outro.',
-      'De mãos dadas, contem até três e digam uma comida que os dois amam.',
+      'Façam um brinde como se tivessem acabado de ganhar o prêmio de casal do ano.',
+      'Façam uma selfie de capa de álbum. Agora inventem o nome da primeira faixa.',
+      'No três, digam juntos qual seria o lanche perfeito agora. Deu a mesma resposta?',
       'Inventem um cumprimento secreto. Vale usar as mãos, o nariz e até o cotovelo.',
       'Cada um escolhe um passeio de graça pra fazer a dois. Combinem um dia pra ir.',
       'Olhem um para o outro por dez segundos sem rir. Quem rir primeiro escolhe a próxima música.',
-      'Façam um brinde a uma coisa pequenininha que deixou o ano de vocês melhor.'
+      'Cada um completa a frase “Ainda bem que em 2026 a gente…” com uma lembrança boa.'
     ];
     const surpriseDialog = byId('surprise');
     function mixSurprises() {
@@ -1620,16 +1879,23 @@ function notify(msg) {
       byId('card-asker').textContent = appState.coupleNames[index];
       byId('card-listener').textContent = appState.coupleNames[1 - index];
     }
-    function renderCard(animate = false) {
+    surpriseDialog.addEventListener('close', () => {
+      if (pendingDirection) revealCard(pendingDirection);
+      pendingDirection = 0;
+    });
+    function renderCard(direction = 0) {
       turns();
       byId('card-index').textContent = 'Carta ' + String(pos + 1).padStart(2, '0') + ' de ' + total;
       byId('card-progress').style.width = (pos + 1) * 100 / total + '%';
       question.textContent = cards[order[pos]];
       prev.disabled = pos === 0;
       byId('card-action').textContent = pos === total - 1 ? 'Jogar de novo' : 'Próxima carta';
-      if (animate && !reducedMotion.matches && question.animate) {
-        question.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
-          { duration: 350, easing: 'ease-out' });
+      content.dataset.tint = ['rose', 'lilac', 'peach'][pos % 3];
+      question.classList.toggle('long-card', question.textContent.length > 68);
+      if (direction) {
+        if (surpriseDialog.open) pendingDirection = direction;
+        else revealCard(direction);
+        if (stage.open) stage.scrollTop = 0;
       }
       try { localStorage.setItem(key, JSON.stringify({ order, pos, first, extras })); } catch {}
     }
@@ -1642,17 +1908,21 @@ function notify(msg) {
         extras = mixSurprises();
       } else pos++;
       showSurprise();
-      renderCard(true);
+      renderCard(1);
     };
     prev.onclick = () => {
       if (!pos) return;
       pos--;
-      renderCard(true);
+      renderCard(-1);
       if (prev.disabled) next.focus({ preventScroll: true });
     };
     byId('card-swap').onclick = () => {
       first = 1 - first;
       renderCard();
+      const line = content.querySelector('.turn-line');
+      if (!reducedMotion.matches && line.animate) {
+        line.animate([{opacity:.48,transform:'translateY(-5px)'},{opacity:1,transform:'none'}],{duration:240,easing:'ease-out'});
+      }
     };
     renderCard();
     return turns;
@@ -1823,7 +2093,7 @@ function notify(msg) {
   const header = document.getElementById('masthead');
   const menu = document.getElementById('menu-trigger');
   const nav = document.getElementById('site-nav');
-  const links = Array.from(nav.querySelectorAll('a'));
+  const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
   const sections = links.map(link => document.querySelector(link.hash));
   const opening = document.getElementById('inicio');
   const dust = opening.querySelector('.stardust');
@@ -2009,4 +2279,6 @@ function notify(msg) {
   };
 })();
 </script>
+<script src="./virada.js?v=5"></script>
+<script src="./mural.js?v=5"></script>
 </body></html>
