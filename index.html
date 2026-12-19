@@ -437,7 +437,6 @@ body:has(dialog[open]){overflow:hidden}
       <a href="#roleta">Roleta</a>
       <a href="#entre-nos">Entre nós</a>
       <a href="#palpites">Palpites</a>
-      <a href="#memorias">Memórias</a>
       <a href="#mural">Fotos</a>
       <a href="#virada">Virada</a>
     </nav>
@@ -749,37 +748,6 @@ body:has(dialog[open]){overflow:hidden}
       <div class="guess-actions">
         <button type="button" id="guess-next" class="btn" hidden></button>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="section wrap memory-section" id="memorias" aria-labelledby="memory-title">
-  <div class="section-head">
-    <div>
-      <div class="eyebrow">Tudo que levamos conosco</div>
-      <h2 id="memory-title">Caixa de <em>memórias</em></h2>
-    </div>
-    <p class="duet-guide">O que merece ficar de 2026?</p>
-  </div>
-  <div class="memory-board">
-    <div class="memory-picture">
-      <img src="./media/entre-nos.webp" alt="Uma lembrança de Filipe e Thati" loading="lazy">
-      <div><span class="eyebrow">Para nós dois</span><h3>Que a gente nunca esqueça das pequenas coisas.</h3></div>
-    </div>
-    <div class="memory-content">
-      <h3 id="note-heading">O que queremos guardar?</h3>
-      <p id="note-prompt">Uma lembrança que vale ouro, mesmo que seja simples.</p>
-      <button type="button" id="note-idea" class="wheel-link">Outra inspiração</button>
-      <form id="note-form">
-        <label for="note-author">De quem é esse bilhete?</label>
-        <select id="note-author"><option value="Filipe">Filipe</option><option value="Thati">Thati</option><option value="Nós dois">Nós dois</option></select>
-        <label for="note-text" id="note-label">Escreva uma memória</label>
-        <textarea id="note-text" rows="3" maxlength="700" placeholder="Neste ano, quero lembrar de…" required></textarea>
-        <button type="submit" class="btn" id="note-submit">Guardar bilhete</button>
-      </form>
-      <div class="notes-heading"><span id="notes-count" aria-live="polite">Nenhum bilhete ainda</span><button type="button" id="notes-export" class="wheel-secondary" disabled>Baixar lembranças</button></div>
-      <div id="notes-list"></div>
-      <p class="note-private">Bilhetes ficam apenas neste navegador. Baixe uma cópia para guardar com vocês.</p>
     </div>
   </div>
 </section>
@@ -1995,6 +1963,6 @@ function notify(msg) {
   if (!location.hash || location.hash === '#inicio') playOpening();
 })();
 </script>
-<script src="./virada.js?v=5"></script>
+<script src="./virada.js?v=6"></script>
 <script src="./fotos.js?v=10"></script>
 </body></html>
