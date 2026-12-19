@@ -109,18 +109,6 @@ body{background:radial-gradient(ellipse at 50% 10%,#fffafb 0,#fdf5f4 50%,#fbf0f3
 .celebration-year{color:#a04670;text-shadow:0 0 28px #d49abc5c}
 .celebration-body p{color:#785467}
 .celebration-body .first-hug{color:#924368}
-.finale{background:radial-gradient(ellipse at center,#efcbdc60,transparent 72%)}
-.finale p,.finale .eyebrow{color:#785467}
-#final .rings{color:#b0748f}
-#film,#film::backdrop{background:#fff5f6;color:#63384d}
-.film-scene,.film-scene:is([data-frame="0"],[data-frame="1"]){background:radial-gradient(ellipse at 50% 45%,#fff7f6,#eed5e5)}
-.film-portraits::after{background:linear-gradient(90deg,#fff7f6,#fff7f6a6 18%,transparent 48%),linear-gradient(0deg,#f5e0e7f5,transparent 34%,transparent 90%,#f5e0e742)}
-.film-lines p{text-shadow:0 1px 14px #fff5f6cc;color:#673950}
-.film-lines em{color:#a34c75}
-.film-lines small{color:#84566d}
-#film-close,.film-controls button{background:#fffaf8e6;color:#944568;border-color:#dcb5c9}
-#film-time{color:#845b6e}
-.film-progress{background:#e7cadb}
 @media(max-width:1100px) and (min-width:851px){
   .opening-actions a{padding:12px 14px}
   .opening h1{font-size:clamp(50px,6.3vw,85px)}
@@ -146,5 +134,3 @@ body{background:radial-gradient(ellipse at 50% 10%,#fffafb 0,#fdf5f4 50%,#fbf0f3
   .duet-photo::after{background:linear-gradient(0deg,#fff9f6,transparent 18%)}
   .duet-content{width:auto}
 }
-@media(max-aspect-ratio:6/5){.film-portraits::after{background:linear-gradient(0deg,#fff7f6,transparent 22%,transparent 85%,#fff7f646)}}
-@media(max-height:510px) and (orientation:landscape){.film-portraits::after{background:linear-gradient(90deg,#fff7f6,#fff7f6db 18%,transparent 44%,transparent 86%,#fff7f646)}}

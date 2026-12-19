@@ -391,7 +391,6 @@ body:has(dialog[open]){overflow:hidden}
 .guess-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px}
 .guess-actions:has(.btn:not([hidden])){margin-top:28px}
 #guess-next{overflow-wrap:anywhere;max-width:100%}
-#guess-end{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 @media(min-width:851px) and (max-width:1020px){
   .guess-board{grid-template-columns:44% minmax(0,1fr)}
   .guess-play{padding-inline:23px}
@@ -423,79 +422,9 @@ body:has(dialog[open]){overflow:hidden}
   #guess-options button span{display:none}
   #guess-options button{justify-content:center;text-align:center}
 }
-/* Encerramento */
-.finale{text-align:center;padding:clamp(64px,10vh,120px) 0 68px;background:radial-gradient(ellipse at center,#b27a2812,transparent 68%)}
-#final .rings{width:208px;height:auto;color:var(--gold);stroke-width:1.2}
-.finale h2{margin-top:25px}
-.finale p{max-width:39ch;text-wrap:balance;margin:24px auto 0;color:#d8c7b0;font:clamp(18px,2vw,24px)/1.55 Georgia,serif}
-.final-buttons{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:35px 0 56px}
-.final-buttons .wheel-secondary{padding:12px 22px;min-height:48px}
-.finale .eyebrow{font-size:11px;color:#c2a579}
-#film{width:100%;max-width:none;height:100%;max-height:none;inset:0;margin:0;padding:0;border:0;background:#090909;color:var(--paper);overscroll-behavior:contain}
-#film::backdrop{background:#090909}
-.film-scene{display:grid;isolation:isolate;grid-template-rows:auto 1fr auto;position:relative;min-height:100%;padding:max(24px,env(safe-area-inset-top)) var(--edge) max(30px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 40%,#2f2114,#0e0b09 76%)}
-.film-portraits{position:absolute;inset:0 0 0 40%;z-index:-1;isolation:isolate;opacity:1;transition:opacity 1.45s}
-.film-portraits img,.film-portraits::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.film-portraits .kiss{object-position:33% top}
-.film-portraits .hug{object-position:68% top;opacity:0;transition:opacity 1.6s}
-.film-portraits::after{content:"";background:linear-gradient(90deg,#0e0b09,#0e0b098c 18%,transparent 45%),linear-gradient(0deg,#090807f5,transparent 36%,transparent 90%,#09080742)}
-.film-scene:not([data-frame="0"]) .hug{opacity:1}
-.film-scene:is([data-frame="2"],[data-frame="3"]) .film-portraits{opacity:.16}
-.film-scene:is([data-frame="0"],[data-frame="1"]){background:#0e0b09}
-.film-top,.film-controls{display:flex;align-items:center;gap:12px}
-.film-top{justify-content:space-between}
-#film-label{font:11px/1.5 var(--sans);color:var(--gold);letter-spacing:.25em;text-transform:uppercase}
-#film-label i{margin-inline:5px}
-#film-close{background:#09080677}
-#film-close svg{width:20px;stroke:currentColor;stroke-linecap:round;stroke-width:1.6}
-.film-lines{align-self:center;display:grid;align-items:center;padding:25px 0}
-.film-lines p{grid-area:1/1;max-width:47%;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s;font:400 clamp(36px,4.4vw,78px)/1.16 Georgia,serif;letter-spacing:-.035em;margin:0;text-wrap:balance;text-shadow:0 2px 22px #0009}
-.film-lines p[aria-hidden=false]{opacity:1;visibility:visible;transition:opacity 1.35s .65s,visibility 0s .65s}
-.film-lines em{color:#ebc586}
-.film-lines p:nth-child(n+3){text-align:center;max-width:min(100%,23ch);justify-self:center}
-.film-lines p:nth-child(3){font-size:clamp(32px,4.1vw,68px)}
-.film-lines p:last-child{font-size:clamp(44px,7.5vw,112px)}
-.film-lines small{display:block;margin-top:26px;font:italic clamp(20px,2.2vw,34px)/1.35 Georgia,serif;color:#e1cdb3;letter-spacing:0}
-.film-controls{flex-wrap:wrap;gap:10px;font:14px var(--sans)}
-.film-controls button{background:#0b080649}
-#film-home{color:var(--gold);text-underline-offset:5px;padding:10px}
-#film-time{margin-left:auto;font:13px var(--sans);color:#dacfbf;font-variant-numeric:tabular-nums}
-.film-progress{height:2px;background:#f1d7b02e;overflow:hidden;margin-top:18px}
-#film-bar{display:block;height:100%;transform-origin:left;background:var(--gold)}
-#film-notice:not(:empty){margin-top:12px;color:var(--paper);font:14px/1.5 var(--sans)}
-@media(max-aspect-ratio:6/5){
-  .film-scene{padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(22px,env(safe-area-inset-bottom))}
-  .film-portraits{inset:0 0 auto;height:min(57svh,80vw)}
-  .film-portraits .kiss{object-position:27% top}
-  .film-portraits .hug{object-position:74% top}
-  .film-portraits::after{background:linear-gradient(0deg,#0e0b09 0%,transparent 28%,transparent 79%,#0a0704b0)}
-  .film-lines p{max-width:100%;font-size:clamp(26px,6.4vw,44px);text-align:center;justify-self:center}
-  .film-lines p:nth-child(-n+2){padding-top:min(42svh,63vw)}
-  .film-lines p:nth-child(3){font-size:clamp(25px,5.8vw,44px)}
-  .film-lines p:last-child{font-size:clamp(38px,11vw,83px)}
-  .film-scene:is([data-frame="2"],[data-frame="3"]) .film-portraits{opacity:.1}
-  .film-controls button{font-size:13px;padding:9px 13px}
-}
-@media(max-width:500px){
-  .final-buttons{display:grid;max-width:260px;margin-inline:auto}
-  #film-label{letter-spacing:.17em;font-size:10px}
-  #film-time{font-size:11px}
-  .film-controls{gap:7px}
-}
-@media(max-height:510px) and (orientation:landscape){
-  .film-scene{padding-block:10px 14px}
-  .film-lines{padding:10px 0}
-  .film-lines p,.film-lines p:nth-child(3){font-size:clamp(21px,4.3vw,31px)}
-  .film-progress{margin-top:8px}
-  .film-portraits{inset:0 0 0 38%;height:auto}
-  .film-portraits .hug{object-position:68% top}
-  .film-portraits .kiss{object-position:34% top}
-  .film-portraits::after{background:linear-gradient(90deg,#0e0b09,#0e0b0999 18%,transparent 45%),linear-gradient(0deg,#090807db,transparent 32%)}
-  .film-lines p:nth-child(-n+2){padding:0;max-width:48%;justify-self:start;text-align:left}
-}
 </style>
 <link rel="stylesheet" href="./virada.css?v=5">
-<link rel="stylesheet" href="./romance.css?v=5">
+<link rel="stylesheet" href="./romance.css?v=7">
 <link rel="stylesheet" href="./cartas.css?v=6">
 <link rel="stylesheet" href="./mural.css?v=5">
 </head>
@@ -511,7 +440,6 @@ body:has(dialog[open]){overflow:hidden}
       <a href="#memorias">Memórias</a>
       <a href="#mural">Mural</a>
       <a href="#virada">Virada</a>
-      <a href="#final">Encerramento</a>
     </nav>
     <button type="button" id="tv-mode" aria-pressed="false" title="Ativar tela cheia"><span aria-hidden="true">⛶</span> <span id="tv-label">Tela cheia</span></button>
     <button type="button" id="menu-trigger" aria-controls="site-nav" aria-expanded="false">
@@ -817,7 +745,6 @@ body:has(dialog[open]){overflow:hidden}
       <div id="guess-options"></div>
       <div class="guess-actions">
         <button type="button" id="guess-next" class="btn" hidden></button>
-        <a href="#final" id="guess-end" class="wheel-link" hidden>Ver encerramento →</a>
       </div>
     </div>
   </div>
@@ -977,59 +904,6 @@ body:has(dialog[open]){overflow:hidden}
 </dialog>
   </div>
 </section>
-
-
-<section class="section wrap finale" id="final" aria-labelledby="final-title">
-  <svg viewBox="0 0 240 78" aria-hidden="true" class="rings">
-    <path d="M10 43h48m124 0h48" opacity=".5"/>
-    <circle cx="104" cy="43" r="26"/><circle cx="136" cy="43" r="26"/>
-    <circle cx="104" cy="43" r="22" opacity=".6"/><circle cx="136" cy="43" r="22" opacity=".6"/>
-    <use href="#twinkle" transform="translate(120 12) scale(1.15)"/>
-    <use href="#twinkle" transform="translate(70 23) scale(.45)"/>
-    <use href="#twinkle" transform="translate(169 56) scale(.6)"/>
-  </svg>
-  <h2 id="final-title">E a história <em>continua…</em></h2>
-  <p>Não precisamos de um ano perfeito. Só queremos continuar escolhendo viver a vida lado a lado.</p>
-  <div class="final-buttons">
-    <button type="button" id="film-start" class="btn">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg>
-      Assistir com música
-    </button>
-    <button type="button" class="wheel-secondary" id="film-silent">Ver sem música</button>
-  </div>
-  <div class="eyebrow">Filipe &amp; Thati · 2026</div>
-</section>
-<dialog id="film" aria-labelledby="film-label">
-  <div class="film-scene" id="film-scene" data-frame="0">
-    <div class="film-portraits" aria-hidden="true">
-      <img class="kiss" src="./media/entre-nos.webp?v=086314c4" alt="" decoding="async">
-      <img class="hug" src="./media/capa.webp" alt="" decoding="async">
-    </div>
-    <div class="film-top">
-      <span id="film-label">Nossa história <i>·</i> 2026</span>
-      <button type="button" id="film-close" aria-label="Fechar encerramento" class="circle-btn">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>
-      </button>
-    </div>
-    <div class="film-lines" aria-live="polite" aria-atomic="true">
-      <p>Se eu pudesse voltar a um instante <em>nosso…</em></p>
-      <p>Seria só pra ficar mais um pouquinho <em>nesse abraço.</em></p>
-      <p>De todas as coisas que aconteceram em 2026, minha favorita continua sendo <em>dividir a vida com você.</em></p>
-      <p>Filipe <em>&amp;</em> Thati<small>Com carinho, para nós dois.</small></p>
-    </div>
-    <div class="film-bottom">
-      <div class="film-controls">
-        <button type="button" id="film-play" class="wheel-secondary">Pausar</button>
-        <button type="button" id="film-mute" class="wheel-secondary">Silenciar</button>
-        <a href="#inicio" id="film-home" hidden>Voltar ao início</a>
-        <span id="film-time" aria-hidden="true"></span>
-      </div>
-      <div class="film-progress"><i id="film-bar"></i></div>
-      <div role="status" id="film-notice"></div>
-    </div>
-  </div>
-  <audio id="film-audio" preload="none" src="./media/para-nos.mp3"></audio>
-</dialog>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -2006,7 +1880,6 @@ function notify(msg) {
       }
       options.replaceChildren();
       next.hidden = picking;
-      get('guess-end').hidden = !finish;
       let label = '', title = '', note = '', action = '';
       if (picking) {
         label = stage === 'pick' ? who + ', escolha em segredo' : other + ', qual é seu palpite?';
@@ -2170,113 +2043,6 @@ function notify(msg) {
     playOpening();
   };
   if (!location.hash || location.hash === '#inicio') playOpening();
-})();
-</script>
-<script>
-// O filme continua mesmo quando o navegador não consegue reproduzir o áudio.
-(() => {
-  const get = id => document.getElementById(id);
-  const dialog = get('film');
-  const scene = get('film-scene');
-  const lines = scene.querySelectorAll('.film-lines p');
-  const audio = get('film-audio');
-  const play = get('film-play');
-  const mute = get('film-mute');
-  const notice = get('film-notice');
-  const home = get('film-home');
-  const duration = 28;
-  let elapsed = 0;
-  let clock = 0;
-  let frame = -1;
-  let tick = 0;
-  let running = false;
-  let sound = false;
-  let audioRequest = 0;
-
-  function paint() {
-    const slide = elapsed < 6 ? 0 : elapsed < 12 ? 1 : elapsed < 22 ? 2 : 3;
-    if (slide !== frame) {
-      frame = slide;
-      scene.dataset.frame = String(frame);
-      lines.forEach((line, index) => line.setAttribute('aria-hidden', String(index !== frame)));
-    }
-    get('film-bar').style.transform = 'scaleX(' + (elapsed / duration) + ')';
-    const count = String(Math.floor(elapsed)).padStart(2,'0');
-    get('film-time').textContent = '0:' + count + ' / 0:28';
-  }
-  function controls() {
-    const finished = elapsed >= duration;
-    play.textContent = finished ? 'Ver de novo' : running ? 'Pausar' : 'Continuar';
-    mute.hidden = finished;
-    mute.textContent = sound ? 'Silenciar' : 'Ligar música';
-    home.hidden = !finished;
-  }
-  function syncSound() {
-    const request = ++audioRequest;
-    if (!running || !sound) {
-      audio.pause();
-      return;
-    }
-    function silent() {
-      if (request !== audioRequest) return;
-      sound = false;
-      notice.textContent = 'A música não carregou. O filme continua sem som.';
-      controls();
-    }
-    try {
-      audio.currentTime = elapsed;
-      audio.play().catch(silent);
-    } catch { silent(); }
-  }
-  function pause() {
-    running = false;
-    cancelAnimationFrame(tick);
-    syncSound();
-    controls();
-  }
-  function advance(now) {
-    if (!running) return;
-    elapsed = Math.min(duration, Math.max(0,(now-clock)/1000));
-    paint();
-    if (elapsed >= duration) pause();
-    else tick = requestAnimationFrame(advance);
-  }
-  function resume() {
-    if (elapsed >= duration) elapsed = 0;
-    clock = performance.now() - elapsed * 1000;
-    running = true;
-    paint();
-    controls();
-    syncSound();
-    tick = requestAnimationFrame(advance);
-  }
-  function start(withSound) {
-    if (dialog.open) return;
-    sound = withSound;
-    notice.textContent = '';
-    elapsed = 0;
-    frame = -1;
-    dialog.showModal();
-    resume();
-  }
-  get('film-start').onclick = () => start(true);
-  get('film-silent').onclick = () => start(false);
-  get('film-close').onclick = home.onclick = () => {
-    pause();
-    dialog.close();
-  };
-  dialog.onclose = () => { if (!dialog.open) pause(); };
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && running) pause();
-  });
-  window.addEventListener('pagehide',pause);
-  play.onclick = () => running ? pause() : resume();
-  mute.onclick = () => {
-    sound = !sound;
-    notice.textContent = '';
-    syncSound();
-    controls();
-  };
 })();
 </script>
 <script src="./virada.js?v=5"></script>

@@ -8,7 +8,6 @@
 - [Memórias](https://felipehenque16-cyber.github.io/nossa-historia-2026/#memorias) — escrevam bilhetes sobre o ano e baixem as lembranças em texto.
 - [Mural de sonhos](https://felipehenque16-cyber.github.io/nossa-historia-2026/#mural) — escolham entre 24 imagens de inspiração ou importem até seis fotos pessoais. O mural pode ser apresentado na TV e salvo em PNG.
 - [Virada](https://felipehenque16-cyber.github.io/nossa-historia-2026/#virada) — contagem regressiva para 2027 no horário de João Pessoa, com uma prévia de dez segundos.
-- [Encerramento](https://felipehenque16-cyber.github.io/nossa-historia-2026/#final) — um filme de 28 segundos com as fotos do casal e uma peça de piano original. Vocês podem assistir com ou sem música, pausar ou rever.
 
 Os jogos usam os nomes do modo casal. O navegador guarda preferências, ordem das cartas, progresso e placar. Fotos importadas e bilhetes ficam no navegador que os recebeu. Eles não são enviados ao GitHub nem sincronizados entre endereços ou aparelhos. O progresso da roleta no modo casal é separado do modo solo ou grupo. As respostas ficam fora do armazenamento. Ao recarregar a página durante um palpite, a rodada ainda sem resultado recomeça.
 
