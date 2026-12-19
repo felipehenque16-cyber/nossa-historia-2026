@@ -353,6 +353,21 @@ body:has(dialog[open]){overflow:hidden}
 <link rel="stylesheet" href="./romance.css?v=7">
 <link rel="stylesheet" href="./cartas.css?v=6">
 <link rel="stylesheet" href="./fotos.css?v=10">
+<style>
+#mural .foto-acoes{flex-wrap:wrap}
+#mural #foto-historia{background:#9e4168;color:#fffaf9;border-color:#9e4168}
+#mural #foto-historia:hover{background:#803650}
+#foto-cinema.modo-historia[open]{grid-template: auto minmax(0,1fr) auto / minmax(0,1fr)}
+#foto-cinema.modo-historia .foto-tela{grid-area:2 / 1}
+#foto-cinema.modo-historia .foto-controles,#foto-cinema.modo-historia .foto-trilha{display:none}
+#foto-cinema.modo-historia .foto-barra{grid-area:1 / 1;flex-direction:row;gap:10px;padding:8px clamp(12px,3vw,48px)}
+#foto-cinema.modo-historia .foto-data{writing-mode:horizontal-tb;transform:none;margin-right:auto}
+#historia-rodape{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding:10px clamp(12px,3vw,48px) max(10px,env(safe-area-inset-bottom));background:#251721;color:#fff6f5}
+#historia-rodape strong{font:1.05rem/1.2 Georgia,serif;color:#f9d9e6}
+#historia-pergunta{margin:3px 0 0;font-size:clamp(.89rem,1.5vw,1.15rem)}
+#foto-cinema #historia-outra{width:auto;height:auto;min-height:44px;padding:8px 15px;border-radius:24px;background:#f9d9e6;color:#52223b;font-weight:700}
+#foto-cinema #historia-outra:hover{background:#fff1f2}
+</style>
 </head>
 <body>
 <header class="masthead" id="masthead">
@@ -535,6 +550,7 @@ body:has(dialog[open]){overflow:hidden}
       <h2 id="foto-titulo">Mural de <em>fotos</em></h2>
     </div>
     <div class="foto-acoes">
+      <button type="button" class="foto-todas" id="foto-historia">Uma foto, uma história</button>
       <a class="foto-todas" href="./fotos.html">Ver as 49 fotos</a>
       <button type="button" class="foto-play" id="foto-play">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1.5-.9l13 8a1 1 0 0 1 0 1.8l-13 8A1 1 0 0 1 6 20Z"/></svg>
@@ -1391,5 +1407,5 @@ function notify(msg) {
 })();
 </script>
 <script src="./virada.js?v=6"></script>
-<script src="./fotos.js?v=10"></script>
+<script src="./fotos.js?v=11"></script>
 </body></html>

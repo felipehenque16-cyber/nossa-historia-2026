@@ -64,6 +64,18 @@
   const grade = $('album-grade');
   const filtros = $('album-filtros');
   const play = $('foto-play');
+  const historia = $('foto-historia');
+  let modoHistoria = false;
+  let baralho = [];
+  let ultimaFoto = -1;
+  const perguntas = [
+    'Que detalhe daquele dia só vocês dois lembram?',
+    'O que aconteceu logo antes ou depois dessa foto?',
+    'Se essa foto fosse capa de um filme, qual seria o título?',
+    'Qual foi a parte mais gostosa desse dia?',
+    'Que som ou cheiro faz vocês voltarem pra esse momento?',
+    'Que detalhe vocês só perceberam olhando a foto agora?'
+  ];
   let lista = fotos;
   let posicao = 0;
   let tocando = false;
@@ -145,6 +157,7 @@
     '<button type="button" id="foto-tocar"></button>'+
     '<button type="button" id="foto-proxima" aria-label="Próxima foto" title="Próxima foto">'+icones.proxima+'</button></div>'+
     '<span class="foto-assinatura" aria-hidden="true">Filipe &amp; Thati</span></div>'+
+    '<div id="historia-rodape" hidden><div><strong>Uma foto, uma história</strong><p id="historia-pergunta" aria-live="polite"></p></div><button type="button" id="historia-outra">Sortear outra</button></div>'+
     '<div class="foto-trilha"><div id="foto-andamento"></div></div>';
   document.body.append(cinema);
   const quadro = $('foto-quadro');
@@ -162,13 +175,14 @@
     }
   }
   function ampliar(ativa) {
-    cinema.classList.toggle('ampliado',ativa);
+    cinema.classList.toggle('ampliado',ativa && !modoHistoria);
+    cinema.classList.toggle('historia-expandida',ativa && modoHistoria);
     const titulo = !document.fullscreenElement && podeExpandir ? 'Tela cheia' : 'Ampliar foto';
     configurar($('foto-tela'), ativa ? 'Restaurar visualização' : titulo, ativa ? icones.reduzir : icones.ampliar);
     mostrarPainel();
   }
   $('foto-tela').onclick = async () => {
-    if (cinema.classList.contains('ampliado')) {
+    if (cinema.classList.contains('ampliado') || cinema.classList.contains('historia-expandida')) {
       if (telaPropria && document.fullscreenElement) await document.exitFullscreen().catch(() => {});
       ampliar(false);
       return;
@@ -220,7 +234,7 @@
       if (!quadro.contains(imagem)) return;
       disponivel = true;
       imagem.classList.add('pronta');
-      if (posicao + 1 < lista.length) {
+      if (!modoHistoria && posicao + 1 < lista.length) {
         proximaImagem = new Image();
         proximaImagem.src = lista[posicao + 1].src;
       }
@@ -236,8 +250,12 @@
     quadro.replaceChildren(imagem);
     imagem.src = foto.src;
   }
-  function abrir(indice, iniciar, origem) {
+  function abrir(indice, iniciar, origem, contar = false) {
     volta = origem;
+    modoHistoria = contar;
+    cinema.classList.toggle('modo-historia', contar);
+    cinema.setAttribute('aria-label', contar ? 'Uma foto, uma história' : 'Retrospectiva de 2026');
+    $('historia-rodape').hidden = !contar;
     cinema.querySelector('.foto-transporte').hidden = lista.length === 1;
     cinema.showModal();
     ampliar(false);
@@ -252,6 +270,28 @@
     if (lista.length < 2) return;
     exibir(posicao + salto);
   }
+  function sortear() {
+    if (!baralho.length) {
+      baralho = fotos.map((_, i) => i);
+      for (let i = baralho.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [baralho[i], baralho[j]] = [baralho[j], baralho[i]];
+      }
+      const fim = baralho.length - 1;
+      if (fim > 0 && baralho[fim] === ultimaFoto) {
+        [baralho[0], baralho[fim]] = [baralho[fim], baralho[0]];
+      }
+    }
+    ultimaFoto = baralho.pop();
+    const pergunta = perguntas[(fotos.length - baralho.length - 1) % perguntas.length];
+    $('historia-pergunta').textContent = fotos[ultimaFoto].data + ' · ' + pergunta;
+    return ultimaFoto;
+  }
+  if (historia) historia.onclick = () => {
+    abrir(sortear(), false, historia, true);
+    if (!document.fullscreenElement && podeExpandir) $('foto-tela').click();
+  };
+  $('historia-outra').onclick = () => exibir(sortear());
   play.onclick = () => abrir(0, true, play);
   (grade || document.querySelector('.foto-colagem')).addEventListener('click', e => {
     const link = e.target.closest('a[data-foto]');
@@ -266,6 +306,13 @@
   $('foto-anterior').onclick = () => avancar(-1);
   $('foto-proxima').onclick = () => avancar(1);
   cinema.addEventListener('keydown', e => {
+    if (modoHistoria) {
+      if (e.key === 'ArrowRight' && !e.repeat) {
+        e.preventDefault();
+        exibir(sortear());
+      }
+      return;
+    }
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
       e.preventDefault();
       avancar(e.key === 'ArrowRight' ? 1 : -1);
@@ -283,7 +330,7 @@
     const dx = e.changedTouches[0].clientX - toque.clientX;
     const dy = e.changedTouches[0].clientY - toque.clientY;
     toque = null;
-    if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.5) avancar(dx < 0 ? 1 : -1);
+    if (!modoHistoria && Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.5) avancar(dx < 0 ? 1 : -1);
   },{passive:true});
   quadro.addEventListener('touchcancel', () => { toque = null; });
   document.addEventListener('visibilitychange', agendar);
