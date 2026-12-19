@@ -426,7 +426,6 @@ body:has(dialog[open]){overflow:hidden}
 <link rel="stylesheet" href="./virada.css?v=5">
 <link rel="stylesheet" href="./romance.css?v=7">
 <link rel="stylesheet" href="./cartas.css?v=6">
-<link rel="stylesheet" href="./mural.css?v=10">
 <link rel="stylesheet" href="./fotos.css?v=10">
 </head>
 <body>
@@ -440,7 +439,6 @@ body:has(dialog[open]){overflow:hidden}
       <a href="#palpites">Palpites</a>
       <a href="#memorias">Memórias</a>
       <a href="#mural">Fotos</a>
-      <a href="#sonhos">Sonhos</a>
       <a href="#virada">Virada</a>
     </nav>
     <button type="button" id="tv-mode" aria-pressed="false" title="Ativar tela cheia"><span aria-hidden="true">⛶</span> <span id="tv-label">Tela cheia</span></button>
@@ -476,7 +474,6 @@ body:has(dialog[open]){overflow:hidden}
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="5" width="12" height="17" rx="2" transform="rotate(10 15 13)"/><path d="m6 18-3-1a2 2 0 0 1-1-2L5 4a2 2 0 0 1 2-1l6 1m2 6v6m-3-3h6"/></svg>
         Palpites
       </a>
-      <a href="#sonhos" class="opening-game"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21S2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-10 13-10 13Z"/></svg>Mural de sonhos</a>
     </div>
   </div>
   <button class="replay" id="replay" type="button">
@@ -760,9 +757,9 @@ body:has(dialog[open]){overflow:hidden}
   <div class="section-head">
     <div>
       <div class="eyebrow">Tudo que levamos conosco</div>
-      <h2 id="memory-title">Memórias &amp; <em>sonhos</em></h2>
+      <h2 id="memory-title">Caixa de <em>memórias</em></h2>
     </div>
-    <p class="duet-guide">O que merece ficar de 2026? O que queremos construir em 2027?</p>
+    <p class="duet-guide">O que merece ficar de 2026?</p>
   </div>
   <div class="memory-board">
     <div class="memory-picture">
@@ -770,14 +767,6 @@ body:has(dialog[open]){overflow:hidden}
       <div><span class="eyebrow">Para nós dois</span><h3>Que a gente nunca esqueça das pequenas coisas.</h3></div>
     </div>
     <div class="memory-content">
-      <div class="memory-tabs" role="group" aria-label="Escolher atividade">
-        <button type="button" class="memory-tab" data-memory="past" aria-pressed="true">Caixa de memórias</button>
-        <button type="button" class="memory-tab" data-memory="future" aria-pressed="false">Mural de sonhos</button>
-      </div>
-      <div id="vision-board-callout">
-        <div><strong>Nosso 2027 em imagens</strong><p>Guardem fotos e planos para o ano que vem.</p></div>
-        <a class="btn" href="#sonhos">Abrir o mural</a>
-      </div>
       <h3 id="note-heading">O que queremos guardar?</h3>
       <p id="note-prompt">Uma lembrança que vale ouro, mesmo que seja simples.</p>
       <button type="button" id="note-idea" class="wheel-link">Outra inspiração</button>
@@ -831,67 +820,6 @@ body:has(dialog[open]){overflow:hidden}
       <img src="./media/ano-2026/48.webp" alt="Os dois fazendo graça no sofá" fetchpriority="low" decoding="async">
       <span>Do nosso jeitinho</span>
     </a>
-  </div>
-</section>
-
-<section class="section wrap" id="sonhos" aria-labelledby="mural-title">
-  <div class="section-head mural-section-head">
-    <div><div class="eyebrow">Nosso 2027</div><h2 id="mural-title">Mural de <em>sonhos</em></h2></div>
-    <p class="duet-guide">Que sonhos queremos realizar juntos em 2027?</p>
-  </div>
-  <div class="mural-experience mural-inline">
-  <div class="mural-toolbar"><a href="#mural" class="soft-btn">Mural de fotos</a><a href="./mural.html?v=10" class="soft-btn">Só os sonhos</a></div>
-<div class="mobile-jump" id="mobile-jump" hidden><span id="mobile-count">0 escolhidas</span><a href="#mural-board">Ver mural</a></div>
-<div class="content no-photos">
-    <section class="catalog" aria-labelledby="catalog-title">
-      <div class="section-row">
-        <div>
-          <h2 id="catalog-title">Nossas fotos</h2>
-          <p id="gallery-guide" hidden>Toquem em uma foto para incluir ou retirar do mural.</p>
-        </div>
-        <button class="primary-btn" type="button" id="upload-btn">Adicionar fotos</button>
-        <input id="upload-files" type="file" accept="image/*" multiple hidden>
-      </div>
-      <div class="catalog-grid" id="gallery"></div>
-      <p class="small-print">Até seis fotos pessoais, salvas apenas neste navegador.</p>
-    </section>
-    <aside id="mural-board" class="board-panel" aria-labelledby="board-title">
-      <div class="board-head">
-        <div><div class="kicker">Visão de 2027</div><h2 id="board-title">O nosso mural</h2></div>
-        <span id="selected-count" class="count" aria-live="polite">0 escolhidas</span>
-      </div>
-      <div class="board" id="board">
-        <div class="empty"><div class="empty-icon" aria-hidden="true">♡</div><h3>Vamos sonhar juntos?</h3><p>Toquem nas fotos que querem incluir no mural.</p></div>
-      </div>
-      <div class="board-actions">
-        <button class="primary-btn" type="button" id="present-btn" disabled>Apresentar mural</button>
-        <button class="soft-btn" type="button" id="export-btn" disabled>Baixar em imagem</button>
-      </div>
-      <p class="local-note" id="local-note">O mural fica salvo neste navegador. Baixem uma cópia para guardar.</p>
-      <section class="words" aria-labelledby="words-title">
-        <h3 id="words-title">Sonhos em palavras</h3>
-        <form id="dream-form">
-          <label for="dream-author">De quem é o sonho?</label>
-          <select id="dream-author"><option>Nós dois</option><option>Filipe</option><option>Thati</option></select>
-          <label for="dream-text">Um sonho para 2027</label>
-          <textarea id="dream-text" maxlength="700" rows="3" required placeholder="Em 2027, queremos…"></textarea>
-          <button type="submit" class="soft-btn">Guardar sonho</button>
-        </form>
-        <div id="dream-list"></div>
-      </section>
-    </aside>
-  </div>
-<div class="toast" id="mural-toast" hidden role="status"></div>
-<dialog id="showcase" aria-labelledby="showcase-title">
-  <div class="showcase-body">
-    <header class="showcase-head">
-      <div><div class="kicker">Filipe &amp; Thati</div><h2 id="showcase-title">Nosso 2027</h2></div>
-      <button type="button" id="close-showcase" class="soft-btn">Fechar</button>
-    </header>
-    <div id="showcase-grid" class="showcase-grid"></div>
-    <section id="showcase-words" hidden><h3>Sonhos em palavras</h3><div id="showcase-note-list"></div></section>
-  </div>
-</dialog>
   </div>
 </section>
 
@@ -2068,6 +1996,5 @@ function notify(msg) {
 })();
 </script>
 <script src="./virada.js?v=5"></script>
-<script src="./mural.js?v=8"></script>
 <script src="./fotos.js?v=10"></script>
 </body></html>
