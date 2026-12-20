@@ -1,0 +1,29 @@
+.opening{background:#171014}
+.capa-mural{position:absolute;inset:var(--nav-height) 0 0 0;z-index:-2;overflow:hidden;pointer-events:none}
+.capa-mosaico{position:absolute;inset:0 0 0 26%;display:grid;grid-template-columns:1fr 1.06fr 1fr;gap:6px}
+.capa-quadro{position:relative;overflow:hidden;background:#29151e}
+.capa-quadro:nth-child(2){transform:translateY(-18px);height:calc(100% + 18px)}
+.capa-quadro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 39%;opacity:0;transition:opacity 1.05s ease;filter:saturate(.88)}
+.capa-quadro img:first-child,.capa-quadro img.visivel{opacity:1}
+.capa-quadro img:nth-child(2){z-index:1}
+.capa-mural::after{content:"";position:absolute;z-index:2;inset:0;background:linear-gradient(90deg,#171014 0%,#171014 21%,#171014e8 33%,#17101477 51%,#17101414 72%),linear-gradient(0deg,var(--bg) 1%,#17101498 15%,transparent 43%,#17101436 84%,#17101480)}
+.capa-controles{position:absolute;z-index:1;bottom:32px;right:var(--edge);display:flex;gap:8px}
+.capa-controles button{color:#fff4e6;background:#22131bd9;border:1px solid #ead1a57d;border-radius:22px;padding:0 14px;min-height:44px;cursor:pointer;font:600 13px Arial,sans-serif}
+.capa-controles button:hover{background:#46303c}
+@media(max-width:850px){
+ .opening{--scene:clamp(280px,84vw,530px);padding-top:calc(var(--nav-height) + var(--scene) - 9px);padding-bottom:89px}
+ .capa-mural{bottom:auto;height:calc(var(--scene) + 35px)}
+ .capa-mosaico{inset:0;grid-template-columns:1fr}
+ .capa-quadro:not(:first-child){display:none}
+ .capa-mural::after{background:linear-gradient(0deg,var(--bg) 4%,#17101410 38%,transparent 75%,#17101466)}
+ .capa-controles{left:0;right:0;justify-content:center;bottom:39px}
+ .replay{bottom:4px}
+}
+@media(prefers-reduced-motion:reduce){.capa-quadro img{transition:none}}
+.trilha{position:relative;width:min(400px,100%);margin:22px 0 0;scroll-margin-top:calc(var(--nav-height) + 10px);padding:12px;background:#21151ceb;border:1px solid #d2ae755c;border-radius:14px;color:#f3e4cb}
+.trilha h2{margin:0 0 8px;font:600 16px/1.4 Arial,sans-serif}
+.trilha h2 span{font-weight:400;color:#dbbea7;margin-left:5px}
+.trilha iframe{display:block;width:100%;height:auto;min-height:200px;aspect-ratio:16/9;border:0;background:#140e12}
+.trilha p{font:13px/1.45 Arial,sans-serif;margin:8px 0 0}
+.trilha a{color:#f0cd91}
+@media(max-width:850px){.trilha{margin-left:auto;margin-right:auto;text-align:left}}
