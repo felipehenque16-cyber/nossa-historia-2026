@@ -34,20 +34,33 @@
 })();
 
 (() => {
-  const player = document.getElementById('trilha-player');
-  function carregar(autoplay) {
-    const url = new URL(player.dataset.src);
-    url.searchParams.set('autoplay', autoplay ? '1' : '0');
-    player.src = url;
+  const audio = document.getElementById('trilha-audio');
+  const button = document.getElementById('trilha-tocar');
+  const status = document.getElementById('trilha-estado');
+  function update() {
+    button.textContent = audio.paused ? '♪ Tocar música' : '♪ Pausar música';
   }
-  if (!('IntersectionObserver' in window)) {
-    carregar(false);
-    return;
+  async function play() {
+    status.textContent = '';
+    try { await audio.play(); }
+    catch (error) {
+      update();
+      if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') {
+        status.textContent = 'Não foi possível tocar a música.';
+      }
+    }
   }
-  const observer = new IntersectionObserver(([entry]) => {
-    if (entry.intersectionRatio < 0.6) return;
-    observer.disconnect();
-    carregar(!document.hidden);
-  }, {threshold: 0.6});
-  observer.observe(player);
+  button.onclick = () => { if (audio.paused) play(); else audio.pause(); };
+  audio.addEventListener('play', update);
+  audio.addEventListener('pause', update);
+  audio.addEventListener('error', () => {
+    update();
+    status.textContent = 'Não foi possível carregar a música.';
+  });
+  if (!document.hidden) play();
+  else document.addEventListener('visibilitychange', function start() {
+    if (document.hidden) return;
+    document.removeEventListener('visibilitychange', start);
+    play();
+  });
 })();
