@@ -1,28 +1,35 @@
-.opening{background:#171014}
+.opening{--rose-paper:#fbe8ee;--rose-ink:#692c49;--champagne:#943f65;--light:var(--rose-ink);background:var(--rose-paper);color:var(--rose-ink)}
+.opening-inner p{color:#71344f}
+.opening-kicker i{background:linear-gradient(to right,#ba7393,var(--champagne))}
+.opening-actions .opening-main{color:#fff9fb}
+.opening-actions .opening-main:hover{background:#793052;border-color:#793052}
+.opening-actions .opening-game{background:#fff6f9e6;border-color:#ca8aa8;color:var(--rose-ink)}
+.opening-actions .opening-game:hover{background:#f3cddc;border-color:#a65f81}
+.opening .replay,.opening .replay:hover{color:var(--rose-ink)}
 .capa-mural{position:absolute;inset:var(--nav-height) 0 0 0;z-index:-2;overflow:hidden;pointer-events:none}
 .capa-mosaico{position:absolute;inset:0 0 0 26%;display:grid;grid-template-columns:1fr 1.06fr 1fr;gap:6px}
-.capa-quadro{position:relative;overflow:hidden;background:#29151e}
+.capa-quadro{position:relative;overflow:hidden;background:#edbcd0}
 .capa-quadro:nth-child(2){transform:translateY(-18px);height:calc(100% + 18px)}
-.capa-quadro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 39%;opacity:0;transition:opacity 1.05s ease;filter:saturate(.88)}
+.capa-quadro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 39%;opacity:0;transition:opacity 1.05s ease;filter:saturate(.96)}
 .capa-quadro img:first-child,.capa-quadro img.visivel{opacity:1}
 .capa-quadro img:nth-child(2){z-index:1}
-.capa-mural::after{content:"";position:absolute;z-index:2;inset:0;background:linear-gradient(90deg,#171014 0%,#171014 21%,#171014e8 33%,#17101477 51%,#17101414 72%),linear-gradient(0deg,var(--bg) 1%,#17101498 15%,transparent 43%,#17101436 84%,#17101480)}
+.capa-mural::after{content:"";position:absolute;z-index:2;inset:0;background:linear-gradient(90deg,var(--rose-paper) 0%,var(--rose-paper) 24%,#fbe8eef5 34%,#fbe8eeaa 49%,#fbe8ee1a 68%,transparent 82%),linear-gradient(0deg,var(--rose-paper) 0%,#fbe8eea8 10%,transparent 35%,transparent 86%,#fbe8ee68 100%)}
 .capa-controles{position:absolute;z-index:1;bottom:32px;right:var(--edge);display:flex;gap:8px}
-.capa-controles button{color:#fff4e6;background:#22131bd9;border:1px solid #ead1a57d;border-radius:22px;padding:0 14px;min-height:44px;cursor:pointer;font:600 13px Arial,sans-serif}
-.capa-controles button:hover{background:#46303c}
+.capa-controles button{color:var(--rose-ink);background:#fff6f9ed;border:1px solid #ca8aa8;border-radius:22px;padding:0 14px;min-height:44px;cursor:pointer;font:600 13px Arial,sans-serif}
+.capa-controles button:hover{background:#f3cddc}
 @media(max-width:850px){
  .opening{--scene:clamp(280px,84vw,530px);padding-top:calc(var(--nav-height) + var(--scene) - 9px);padding-bottom:89px}
  .capa-mural{bottom:auto;height:calc(var(--scene) + 35px)}
  .capa-mosaico{inset:0;grid-template-columns:1fr}
  .capa-quadro:not(:first-child){display:none}
- .capa-mural::after{background:linear-gradient(0deg,var(--bg) 4%,#17101410 38%,transparent 75%,#17101466)}
+ .capa-mural::after{background:linear-gradient(0deg,var(--rose-paper) 4%,#fbe8ee20 38%,transparent 77%,#fbe8ee44)}
  .capa-controles{left:0;right:0;justify-content:center;bottom:39px}
  .replay{bottom:4px}
 }
 @media(prefers-reduced-motion:reduce){.capa-quadro img{transition:none}}
-.trilha{position:relative;justify-self:start;display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:18px;max-width:100%;color:#f3e4cb}
-.trilha button{min-height:44px;padding:0 13px;border:1px solid #ead1a57d;border-radius:24px;background:#22131bd9;color:#fff4e6;font:600 13px Arial,sans-serif;cursor:pointer}
-.trilha button:hover:not(:disabled){background:#46303c}
+.trilha{position:relative;justify-self:start;display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:18px;max-width:100%;color:var(--rose-ink)}
+.trilha button{min-height:44px;padding:0 13px;border:1px solid #ca8aa8;border-radius:24px;background:#fff6f9ed;color:var(--rose-ink);font:600 13px Arial,sans-serif;cursor:pointer}
+.trilha button:hover:not(:disabled){background:#f3cddc}
 .trilha small:empty{display:none}
 .trilha small{flex-basis:100%;font:13px/1.45 Arial,sans-serif}
 @media(max-width:850px){.trilha{justify-self:center;justify-content:center;text-align:center}}

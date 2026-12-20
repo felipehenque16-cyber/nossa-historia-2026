@@ -352,7 +352,7 @@ body:has(dialog[open]){overflow:hidden}
 <link rel="stylesheet" href="./virada.css?v=5">
 <link rel="stylesheet" href="./romance.css?v=7">
 <link rel="stylesheet" href="./cartas.css?v=6">
-<link rel="stylesheet" href="./fotos.css?v=10">
+<link rel="stylesheet" href="./fotos.css?v=11">
 <style>
 #mural .foto-acoes{flex-wrap:wrap}
 #mural #foto-historia{background:#9e4168;color:#fffaf9;border-color:#9e4168}
@@ -362,19 +362,19 @@ body:has(dialog[open]){overflow:hidden}
 #foto-cinema.modo-historia .foto-controles,#foto-cinema.modo-historia .foto-trilha{display:none}
 #foto-cinema.modo-historia .foto-barra{grid-area:1 / 1;flex-direction:row;gap:10px;padding:8px clamp(12px,3vw,48px)}
 #foto-cinema.modo-historia .foto-data{writing-mode:horizontal-tb;transform:none;margin-right:auto}
-#historia-rodape{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding:10px clamp(12px,3vw,48px) max(10px,env(safe-area-inset-bottom));background:#251721;color:#fff6f5}
-#historia-rodape strong{font:1.05rem/1.2 Georgia,serif;color:#f9d9e6}
+#historia-rodape{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding:10px clamp(12px,3vw,48px) max(10px,env(safe-area-inset-bottom));background:#fae7ef;color:#612c47;border-top:1px solid #e9b9ce}
+#historia-rodape strong{font:1.05rem/1.2 Georgia,serif;color:#783451}
 #historia-pergunta{margin:3px 0 0;font-size:clamp(.89rem,1.5vw,1.15rem)}
 #foto-cinema #historia-outra{width:auto;height:auto;min-height:44px;padding:8px 15px;border-radius:24px;background:#f9d9e6;color:#52223b;font-weight:700}
 #foto-cinema #historia-outra:hover{background:#fff1f2}
 #foto-cinema #historia-outra[aria-disabled=true]{opacity:.7;cursor:wait}
 #foto-cinema .historia-quadro-previa{opacity:.86;animation:historia-giro .22s ease-out both}
 @keyframes historia-giro{from{transform:translateX(9%) rotateY(-18deg) scale(.93);opacity:.35}to{transform:translateX(0) rotateY(0) scale(1);opacity:.86}}
-#historia-vez{display:inline-block;padding:4px 11px;border:1px solid #e3a7bf80;border-radius:24px;background:#512c40}
+#historia-vez{display:inline-block;padding:4px 11px;border:1px solid #dca6bf;border-radius:24px;background:#fff0f6}
 .historia-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(prefers-reduced-motion:reduce){#foto-cinema .historia-quadro-previa{animation:none}}
 </style>
-<link rel="stylesheet" href="./abertura-virada.css?v=2">
+<link rel="stylesheet" href="./abertura-virada.css?v=3">
 </head>
 <body>
 <header class="masthead" id="masthead">
@@ -412,7 +412,7 @@ body:has(dialog[open]){overflow:hidden}
     </div>
   </div>
   <aside id="trilha" class="trilha" aria-label="Trilha da virada">
-    <audio id="trilha-audio" src="./media/trilha/home-acoustic.mp3" loop preload="auto"></audio>
+    <audio id="trilha-audio" src="./media/trilha/home-acoustic.mp3" autoplay loop preload="auto"></audio>
     <button id="trilha-tocar" type="button">♪ Tocar música</button>
     <small id="trilha-estado" role="status"></small>
   </aside>
@@ -1420,5 +1420,5 @@ function notify(msg) {
 <script src="./virada.js?v=6"></script>
 <script src="./fotos.js?v=12"></script>
 <script id="capa-fotos" type="application/json">["./media/abertura-virada/001.webp","./media/abertura-virada/002.webp","./media/abertura-virada/003.webp","./media/abertura-virada/004.webp","./media/abertura-virada/005.webp","./media/abertura-virada/006.webp","./media/abertura-virada/007.webp","./media/abertura-virada/008.webp","./media/abertura-virada/009.webp","./media/abertura-virada/010.webp","./media/abertura-virada/011.webp","./media/abertura-virada/012.webp","./media/abertura-virada/013.webp","./media/abertura-virada/014.webp","./media/abertura-virada/015.webp","./media/abertura-virada/016.webp","./media/abertura-virada/017.webp","./media/abertura-virada/018.webp","./media/abertura-virada/019.webp","./media/abertura-virada/020.webp","./media/abertura-virada/021.webp","./media/abertura-virada/022.webp","./media/abertura-virada/023.webp","./media/abertura-virada/024.webp","./media/abertura-virada/025.webp","./media/abertura-virada/026.webp","./media/abertura-virada/027.webp","./media/abertura-virada/028.webp","./media/abertura-virada/029.webp","./media/abertura-virada/030.webp","./media/abertura-virada/031.webp","./media/abertura-virada/032.webp","./media/abertura-virada/033.webp","./media/abertura-virada/034.webp","./media/abertura-virada/035.webp","./media/abertura-virada/036.webp","./media/abertura-virada/037.webp","./media/abertura-virada/038.webp","./media/abertura-virada/039.webp","./media/abertura-virada/040.webp","./media/abertura-virada/041.webp","./media/abertura-virada/042.webp","./media/abertura-virada/043.webp","./media/abertura-virada/044.webp","./media/abertura-virada/045.webp","./media/abertura-virada/046.webp","./media/abertura-virada/047.webp","./media/abertura-virada/048.webp","./media/abertura-virada/049.webp","./media/abertura-virada/050.webp","./media/abertura-virada/051.webp","./media/abertura-virada/052.webp","./media/abertura-virada/053.webp","./media/abertura-virada/054.webp","./media/abertura-virada/055.webp","./media/abertura-virada/056.webp","./media/abertura-virada/057.webp","./media/abertura-virada/058.webp","./media/abertura-virada/059.webp","./media/abertura-virada/060.webp","./media/abertura-virada/061.webp","./media/abertura-virada/062.webp","./media/abertura-virada/063.webp","./media/abertura-virada/064.webp","./media/abertura-virada/065.webp","./media/abertura-virada/066.webp","./media/abertura-virada/067.webp","./media/abertura-virada/068.webp","./media/abertura-virada/069.webp","./media/abertura-virada/070.webp","./media/abertura-virada/071.webp","./media/abertura-virada/072.webp","./media/abertura-virada/073.webp","./media/abertura-virada/074.webp","./media/abertura-virada/075.webp","./media/abertura-virada/076.webp","./media/abertura-virada/077.webp","./media/abertura-virada/078.webp","./media/abertura-virada/079.webp","./media/abertura-virada/080.webp","./media/abertura-virada/081.webp","./media/abertura-virada/082.webp","./media/abertura-virada/083.webp","./media/abertura-virada/084.webp","./media/abertura-virada/085.webp","./media/abertura-virada/086.webp","./media/abertura-virada/087.webp","./media/abertura-virada/088.webp","./media/abertura-virada/089.webp","./media/abertura-virada/090.webp","./media/abertura-virada/091.webp","./media/abertura-virada/092.webp","./media/abertura-virada/093.webp","./media/abertura-virada/094.webp","./media/abertura-virada/095.webp","./media/abertura-virada/096.webp","./media/abertura-virada/097.webp","./media/abertura-virada/098.webp","./media/abertura-virada/099.webp","./media/abertura-virada/100.webp","./media/abertura-virada/101.webp","./media/abertura-virada/102.webp","./media/abertura-virada/103.webp","./media/abertura-virada/104.webp","./media/abertura-virada/105.webp","./media/abertura-virada/106.webp","./media/abertura-virada/107.webp","./media/abertura-virada/108.webp","./media/abertura-virada/109.webp","./media/abertura-virada/110.webp","./media/abertura-virada/111.webp","./media/abertura-virada/112.webp","./media/abertura-virada/113.webp","./media/abertura-virada/114.webp","./media/abertura-virada/115.webp","./media/abertura-virada/116.webp","./media/abertura-virada/117.webp","./media/abertura-virada/118.webp","./media/abertura-virada/119.webp","./media/abertura-virada/120.webp","./media/abertura-virada/121.webp","./media/abertura-virada/122.webp"]</script>
-<script src="./abertura-virada.js?v=2"></script>
+<script src="./abertura-virada.js?v=3"></script>
 </body></html>

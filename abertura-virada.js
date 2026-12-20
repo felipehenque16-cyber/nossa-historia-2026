@@ -37,8 +37,15 @@
   const audio = document.getElementById('trilha-audio');
   const button = document.getElementById('trilha-tocar');
   const status = document.getElementById('trilha-estado');
+  let autoplayPending = true;
   function update() {
     button.textContent = audio.paused ? '♪ Tocar música' : '♪ Pausar música';
+  }
+  function stopRetry() {
+    autoplayPending = false;
+    document.removeEventListener('click', retryOnGesture, true);
+    document.removeEventListener('keydown', retryOnGesture, true);
+    document.removeEventListener('visibilitychange', tryWhenVisible);
   }
   async function play() {
     status.textContent = '';
@@ -50,17 +57,28 @@
       }
     }
   }
-  button.onclick = () => { if (audio.paused) play(); else audio.pause(); };
-  audio.addEventListener('play', update);
+  function retryOnGesture(event) {
+    if (!autoplayPending || !event.isTrusted || button.contains(event.target)) return;
+    if (event.type === 'keydown' && event.key !== 'Enter' && event.key !== ' ') return;
+    if (audio.paused) play();
+    else stopRetry();
+  }
+  function tryWhenVisible() {
+    if (!document.hidden && autoplayPending && audio.paused) play();
+  }
+  button.onclick = () => {
+    stopRetry();
+    if (audio.paused) play();
+    else audio.pause();
+  };
+  audio.addEventListener('playing', () => { update(); stopRetry(); });
   audio.addEventListener('pause', update);
   audio.addEventListener('error', () => {
-    update();
+    update(); stopRetry();
     status.textContent = 'Não foi possível carregar a música.';
   });
-  if (!document.hidden) play();
-  else document.addEventListener('visibilitychange', function start() {
-    if (document.hidden) return;
-    document.removeEventListener('visibilitychange', start);
-    play();
-  });
+  document.addEventListener('click', retryOnGesture, true);
+  document.addEventListener('keydown', retryOnGesture, true);
+  document.addEventListener('visibilitychange', tryWhenVisible);
+  tryWhenVisible();
 })();
