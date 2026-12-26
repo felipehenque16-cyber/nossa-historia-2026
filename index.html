@@ -374,7 +374,7 @@ body:has(dialog[open]){overflow:hidden}
 .historia-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(prefers-reduced-motion:reduce){#foto-cinema .historia-quadro-previa{animation:none}}
 </style>
-<link rel="stylesheet" href="./abertura-virada.css?v=3">
+<link rel="stylesheet" href="./abertura-virada.css?v=4">
 </head>
 <body>
 <header class="masthead" id="masthead">
@@ -394,32 +394,76 @@ body:has(dialog[open]){overflow:hidden}
 </header>
 <main>
 <section class="opening" id="inicio" aria-labelledby="couple-title">
-  <div class="capa-mural" aria-hidden="true"><div class="capa-mosaico"><div class="capa-quadro"><img alt="" src="./media/abertura-virada/001.webp" fetchpriority="high"><img alt=""></div><div class="capa-quadro"><img alt="" src="./media/abertura-virada/002.webp" loading="lazy"><img alt=""></div><div class="capa-quadro"><img alt="" src="./media/abertura-virada/003.webp" loading="lazy"><img alt=""></div></div></div>
   <div class="stardust" aria-hidden="true"></div>
   <div class="opening-inner">
-    <div class="opening-kicker"><i aria-hidden="true"></i>Nossa virada <span>·</span> 2026 / 2027</div>
-    <h1 id="couple-title"><span>Filipe</span> <em>&amp;</em> <span>Thati</span></h1>
-    <p>Uma noite para celebrar o que vivemos, guardar nossas memórias e sonhar com tudo que ainda vem.</p>
-    <div class="opening-actions">
-      <a href="#roleta" class="opening-main">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/><circle cx="12" cy="12" r="3" fill="#e5c287"/></svg>
-        Começar pela roleta
-      </a>
-      <a href="#mural" class="opening-game">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m4 17 4-4 3 3 5-6 5 6"/></svg>
-        Mural de fotos
-      </a>
+    <div class="opening-nomes">
+      <div class="opening-kicker"><i aria-hidden="true"></i>Nossa virada <span aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20.5S2 14 2 8.7C2 3.3 9 .9 12 6c3-5.1 10-2.7 10 2.7 0 5.3-10 11.8-10 11.8z" fill="currentColor" stroke="none"/></svg></span> 2026 / 2027</div>
+      <h1 id="couple-title"><span>Filipe</span> <em>&amp;</em> <span>Thati</span></h1>
+    </div>
+    <div class="opening-convite">
+      <p>Uma noite para celebrar o que vivemos, guardar nossas memórias e sonhar com tudo que ainda vem.</p>
+      <div class="opening-actions">
+        <a href="#roleta" class="opening-main">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/><circle cx="12" cy="12" r="3" fill="#e5c287"/></svg>
+          Começar pela roleta
+        </a>
+        <a href="#mural" class="opening-game">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m4 17 4-4 3 3 5-6 5 6"/></svg>
+          Mural de fotos
+        </a>
+      </div>
+      <div class="opening-extras">
+        <aside id="trilha" class="trilha" aria-label="Trilha da virada">
+          <audio id="trilha-audio" src="./media/trilha/home-acoustic.mp3" autoplay loop preload="auto"></audio>
+          <button id="trilha-tocar" type="button">♪ Tocar música</button>
+          <small id="trilha-estado" role="status"></small>
+        </aside>
+        <button class="replay" id="replay" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M4 10a8.5 8.5 0 1 1 .8 7"/></svg>Rever abertura
+        </button>
+      </div>
     </div>
   </div>
-  <aside id="trilha" class="trilha" aria-label="Trilha da virada">
-    <audio id="trilha-audio" src="./media/trilha/home-acoustic.mp3" autoplay loop preload="auto"></audio>
-    <button id="trilha-tocar" type="button">♪ Tocar música</button>
-    <small id="trilha-estado" role="status"></small>
-  </aside>
-  <div class="capa-controles" aria-label="Mural animado"><button type="button" id="capa-pausa">Pausar fotos</button><button type="button" id="capa-proxima">Próximas fotos</button></div>
-  <button class="replay" id="replay" type="button">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M4 10a8.5 8.5 0 1 1 .8 7"/></svg>Rever abertura
-  </button>
+  <div id="capa" class="capa-mural" role="region" aria-label="Lembranças da abertura" aria-roledescription="apresentação">
+    <button id="capa-quadro" class="capa-quadro" type="button" title="Ampliar apresentação" aria-label="Ampliar apresentação" aria-describedby="capa-descricao">
+      <img src="./media/abertura-virada/123.webp" alt="Filipe e Thati sorrindo para a câmera" fetchpriority="high" draggable="false" class="atual">
+    </button>
+    <span id="capa-descricao" class="historia-sr"></span>
+    <div class="capa-controles">
+      <input id="capa-busca" type="range" aria-label="Ir para uma lembrança" min="1" max="142" value="1" step="1">
+      <div class="capa-barra">
+        <span id="capa-contador" aria-hidden="true">01 <span>/ 142</span></span>
+        <div class="capa-navegar">
+          <button type="button" id="capa-anterior" title="Lembrança anterior (←)" aria-label="Lembrança anterior"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+          <button type="button" id="capa-pausa" aria-label="Pausar apresentação" title="Pausar apresentação">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8.4 5.5v13m7.2-13v13" stroke-width="3.7"/></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z" fill="currentColor"/></svg>
+          </button>
+          <button type="button" id="capa-proxima" title="Próxima lembrança (→)" aria-label="Próxima lembrança"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+        <div class="capa-opcoes">
+          <label id="capa-ritmo" title="Tempo de cada foto">
+            <select id="capa-tempo" aria-label="Tempo de cada foto">
+              <option value="6">6 s</option>
+              <option value="10" selected>10 s</option>
+              <option value="15">15 s</option>
+              <option value="20">20 s</option>
+            </select>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          </label>
+          <button hidden id="capa-som" type="button" title="Ouvir vídeo" aria-label="Ouvir vídeo" aria-pressed="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></svg>
+          </button>
+          <button type="button" id="capa-ampliar" title="Ampliar apresentação" aria-label="Ampliar apresentação" aria-pressed="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <span id="capa-aviso" role="status"></span>
+  </div>
 </section>
 <section id="roleta" class="section wrap" aria-labelledby="wheel-title">
   <div class="section-head">
@@ -1419,6 +1463,149 @@ function notify(msg) {
 </script>
 <script src="./virada.js?v=6"></script>
 <script src="./fotos.js?v=12"></script>
-<script id="capa-fotos" type="application/json">["./media/abertura-virada/001.webp","./media/abertura-virada/002.webp","./media/abertura-virada/003.webp","./media/abertura-virada/004.webp","./media/abertura-virada/005.webp","./media/abertura-virada/006.webp","./media/abertura-virada/007.webp","./media/abertura-virada/008.webp","./media/abertura-virada/009.webp","./media/abertura-virada/010.webp","./media/abertura-virada/011.webp","./media/abertura-virada/012.webp","./media/abertura-virada/013.webp","./media/abertura-virada/014.webp","./media/abertura-virada/015.webp","./media/abertura-virada/016.webp","./media/abertura-virada/017.webp","./media/abertura-virada/018.webp","./media/abertura-virada/019.webp","./media/abertura-virada/020.webp","./media/abertura-virada/021.webp","./media/abertura-virada/022.webp","./media/abertura-virada/023.webp","./media/abertura-virada/024.webp","./media/abertura-virada/025.webp","./media/abertura-virada/026.webp","./media/abertura-virada/027.webp","./media/abertura-virada/028.webp","./media/abertura-virada/029.webp","./media/abertura-virada/030.webp","./media/abertura-virada/031.webp","./media/abertura-virada/032.webp","./media/abertura-virada/033.webp","./media/abertura-virada/034.webp","./media/abertura-virada/035.webp","./media/abertura-virada/036.webp","./media/abertura-virada/037.webp","./media/abertura-virada/038.webp","./media/abertura-virada/039.webp","./media/abertura-virada/040.webp","./media/abertura-virada/041.webp","./media/abertura-virada/042.webp","./media/abertura-virada/043.webp","./media/abertura-virada/044.webp","./media/abertura-virada/045.webp","./media/abertura-virada/046.webp","./media/abertura-virada/047.webp","./media/abertura-virada/048.webp","./media/abertura-virada/049.webp","./media/abertura-virada/050.webp","./media/abertura-virada/051.webp","./media/abertura-virada/052.webp","./media/abertura-virada/053.webp","./media/abertura-virada/054.webp","./media/abertura-virada/055.webp","./media/abertura-virada/056.webp","./media/abertura-virada/057.webp","./media/abertura-virada/058.webp","./media/abertura-virada/059.webp","./media/abertura-virada/060.webp","./media/abertura-virada/061.webp","./media/abertura-virada/062.webp","./media/abertura-virada/063.webp","./media/abertura-virada/064.webp","./media/abertura-virada/065.webp","./media/abertura-virada/066.webp","./media/abertura-virada/067.webp","./media/abertura-virada/068.webp","./media/abertura-virada/069.webp","./media/abertura-virada/070.webp","./media/abertura-virada/071.webp","./media/abertura-virada/072.webp","./media/abertura-virada/073.webp","./media/abertura-virada/074.webp","./media/abertura-virada/075.webp","./media/abertura-virada/076.webp","./media/abertura-virada/077.webp","./media/abertura-virada/078.webp","./media/abertura-virada/079.webp","./media/abertura-virada/080.webp","./media/abertura-virada/081.webp","./media/abertura-virada/082.webp","./media/abertura-virada/083.webp","./media/abertura-virada/084.webp","./media/abertura-virada/085.webp","./media/abertura-virada/086.webp","./media/abertura-virada/087.webp","./media/abertura-virada/088.webp","./media/abertura-virada/089.webp","./media/abertura-virada/090.webp","./media/abertura-virada/091.webp","./media/abertura-virada/092.webp","./media/abertura-virada/093.webp","./media/abertura-virada/094.webp","./media/abertura-virada/095.webp","./media/abertura-virada/096.webp","./media/abertura-virada/097.webp","./media/abertura-virada/098.webp","./media/abertura-virada/099.webp","./media/abertura-virada/100.webp","./media/abertura-virada/101.webp","./media/abertura-virada/102.webp","./media/abertura-virada/103.webp","./media/abertura-virada/104.webp","./media/abertura-virada/105.webp","./media/abertura-virada/106.webp","./media/abertura-virada/107.webp","./media/abertura-virada/108.webp","./media/abertura-virada/109.webp","./media/abertura-virada/110.webp","./media/abertura-virada/111.webp","./media/abertura-virada/112.webp","./media/abertura-virada/113.webp","./media/abertura-virada/114.webp","./media/abertura-virada/115.webp","./media/abertura-virada/116.webp","./media/abertura-virada/117.webp","./media/abertura-virada/118.webp","./media/abertura-virada/119.webp","./media/abertura-virada/120.webp","./media/abertura-virada/121.webp","./media/abertura-virada/122.webp"]</script>
-<script src="./abertura-virada.js?v=3"></script>
+<script id="capa-fotos" type="application/json">
+[{"src":"./media/abertura-virada/123.webp","alt":"Filipe e Thati sorrindo para a câmera"},
+{"src":"./media/abertura-virada/124.webp","alt":"Um beijo no espelho"},
+{"src":"./media/abertura-virada/125.webp","alt":"Os dois gatos assistindo à TV no Natal"},
+{"src":"./media/abertura-virada/natal.mp4","alt":"Thati e os dois gatos em frente à TV no Natal"},
+{"src":"./media/abertura-virada/126.webp","alt":"Filipe e Thati ao sol"},
+{"src":"./media/abertura-virada/127.webp","alt":"Café da manhã com frutas junto à janela"},
+{"src":"./media/abertura-virada/128.webp","alt":"Os três no sofá amarelo"},
+{"src":"./media/abertura-virada/129.webp","alt":"Soprando juntas as velas do bolo"},
+{"src":"./media/abertura-virada/parabens.mp4","alt":"Comemoração com bolo e uma vela acesa"},
+{"src":"./media/abertura-virada/130.webp","alt":"Uma careta durante a selfie"},
+{"src":"./media/abertura-virada/131.webp","alt":"Petiscos e vinho à mesa"},
+{"src":"./media/abertura-virada/132.webp","alt":"Filipe e Thati posando no espelho"},
+{"src":"./media/abertura-virada/133.webp","alt":"Treino na sala de casa"},
+{"src":"./media/abertura-virada/134.webp","alt":"Filipe e Thati deitados lado a lado"},
+{"src":"./media/abertura-virada/135.webp","alt":"Sushi em casa"},
+{"src":"./media/abertura-virada/136.webp","alt":"Thati mostrando uma nota de cem reais"},
+{"src":"./media/abertura-virada/137.webp","alt":"Um retrato a dois em frente à rede azul"},
+{"src":"./media/abertura-virada/138.webp","alt":"Detalhe do jantar a dois"},
+{"src":"./media/abertura-virada/139.webp","alt":"Os dois descansando juntos"},
+{"src":"./media/abertura-virada/140.webp","alt":"Um cochilo no abraço de Thati"},
+{"src":"./media/abertura-virada/001.webp"},
+{"src":"./media/abertura-virada/002.webp"},
+{"src":"./media/abertura-virada/003.webp"},
+{"src":"./media/abertura-virada/004.webp"},
+{"src":"./media/abertura-virada/005.webp"},
+{"src":"./media/abertura-virada/006.webp"},
+{"src":"./media/abertura-virada/007.webp"},
+{"src":"./media/abertura-virada/008.webp"},
+{"src":"./media/abertura-virada/009.webp"},
+{"src":"./media/abertura-virada/010.webp"},
+{"src":"./media/abertura-virada/011.webp"},
+{"src":"./media/abertura-virada/012.webp"},
+{"src":"./media/abertura-virada/013.webp"},
+{"src":"./media/abertura-virada/014.webp"},
+{"src":"./media/abertura-virada/015.webp"},
+{"src":"./media/abertura-virada/016.webp"},
+{"src":"./media/abertura-virada/017.webp"},
+{"src":"./media/abertura-virada/018.webp"},
+{"src":"./media/abertura-virada/019.webp"},
+{"src":"./media/abertura-virada/020.webp"},
+{"src":"./media/abertura-virada/021.webp"},
+{"src":"./media/abertura-virada/022.webp"},
+{"src":"./media/abertura-virada/023.webp"},
+{"src":"./media/abertura-virada/024.webp"},
+{"src":"./media/abertura-virada/025.webp"},
+{"src":"./media/abertura-virada/026.webp"},
+{"src":"./media/abertura-virada/027.webp"},
+{"src":"./media/abertura-virada/028.webp"},
+{"src":"./media/abertura-virada/029.webp"},
+{"src":"./media/abertura-virada/030.webp"},
+{"src":"./media/abertura-virada/031.webp"},
+{"src":"./media/abertura-virada/032.webp"},
+{"src":"./media/abertura-virada/033.webp"},
+{"src":"./media/abertura-virada/034.webp"},
+{"src":"./media/abertura-virada/035.webp"},
+{"src":"./media/abertura-virada/036.webp"},
+{"src":"./media/abertura-virada/037.webp"},
+{"src":"./media/abertura-virada/038.webp"},
+{"src":"./media/abertura-virada/039.webp"},
+{"src":"./media/abertura-virada/040.webp"},
+{"src":"./media/abertura-virada/041.webp"},
+{"src":"./media/abertura-virada/042.webp"},
+{"src":"./media/abertura-virada/043.webp"},
+{"src":"./media/abertura-virada/044.webp"},
+{"src":"./media/abertura-virada/045.webp"},
+{"src":"./media/abertura-virada/046.webp"},
+{"src":"./media/abertura-virada/047.webp"},
+{"src":"./media/abertura-virada/048.webp"},
+{"src":"./media/abertura-virada/049.webp"},
+{"src":"./media/abertura-virada/050.webp"},
+{"src":"./media/abertura-virada/051.webp"},
+{"src":"./media/abertura-virada/052.webp"},
+{"src":"./media/abertura-virada/053.webp"},
+{"src":"./media/abertura-virada/054.webp"},
+{"src":"./media/abertura-virada/055.webp"},
+{"src":"./media/abertura-virada/056.webp"},
+{"src":"./media/abertura-virada/057.webp"},
+{"src":"./media/abertura-virada/058.webp"},
+{"src":"./media/abertura-virada/059.webp"},
+{"src":"./media/abertura-virada/060.webp"},
+{"src":"./media/abertura-virada/061.webp"},
+{"src":"./media/abertura-virada/062.webp"},
+{"src":"./media/abertura-virada/063.webp"},
+{"src":"./media/abertura-virada/064.webp"},
+{"src":"./media/abertura-virada/065.webp"},
+{"src":"./media/abertura-virada/066.webp"},
+{"src":"./media/abertura-virada/067.webp"},
+{"src":"./media/abertura-virada/068.webp"},
+{"src":"./media/abertura-virada/069.webp"},
+{"src":"./media/abertura-virada/070.webp"},
+{"src":"./media/abertura-virada/071.webp"},
+{"src":"./media/abertura-virada/072.webp"},
+{"src":"./media/abertura-virada/073.webp"},
+{"src":"./media/abertura-virada/074.webp"},
+{"src":"./media/abertura-virada/075.webp"},
+{"src":"./media/abertura-virada/076.webp"},
+{"src":"./media/abertura-virada/077.webp"},
+{"src":"./media/abertura-virada/078.webp"},
+{"src":"./media/abertura-virada/079.webp"},
+{"src":"./media/abertura-virada/080.webp"},
+{"src":"./media/abertura-virada/081.webp"},
+{"src":"./media/abertura-virada/082.webp"},
+{"src":"./media/abertura-virada/083.webp"},
+{"src":"./media/abertura-virada/084.webp"},
+{"src":"./media/abertura-virada/085.webp"},
+{"src":"./media/abertura-virada/086.webp"},
+{"src":"./media/abertura-virada/087.webp"},
+{"src":"./media/abertura-virada/088.webp"},
+{"src":"./media/abertura-virada/089.webp"},
+{"src":"./media/abertura-virada/090.webp"},
+{"src":"./media/abertura-virada/091.webp"},
+{"src":"./media/abertura-virada/092.webp"},
+{"src":"./media/abertura-virada/093.webp"},
+{"src":"./media/abertura-virada/094.webp"},
+{"src":"./media/abertura-virada/095.webp"},
+{"src":"./media/abertura-virada/096.webp"},
+{"src":"./media/abertura-virada/097.webp"},
+{"src":"./media/abertura-virada/098.webp"},
+{"src":"./media/abertura-virada/099.webp"},
+{"src":"./media/abertura-virada/100.webp"},
+{"src":"./media/abertura-virada/101.webp"},
+{"src":"./media/abertura-virada/102.webp"},
+{"src":"./media/abertura-virada/103.webp"},
+{"src":"./media/abertura-virada/104.webp"},
+{"src":"./media/abertura-virada/105.webp"},
+{"src":"./media/abertura-virada/106.webp"},
+{"src":"./media/abertura-virada/107.webp"},
+{"src":"./media/abertura-virada/108.webp"},
+{"src":"./media/abertura-virada/109.webp"},
+{"src":"./media/abertura-virada/110.webp"},
+{"src":"./media/abertura-virada/111.webp"},
+{"src":"./media/abertura-virada/112.webp"},
+{"src":"./media/abertura-virada/113.webp"},
+{"src":"./media/abertura-virada/114.webp"},
+{"src":"./media/abertura-virada/115.webp"},
+{"src":"./media/abertura-virada/116.webp"},
+{"src":"./media/abertura-virada/117.webp"},
+{"src":"./media/abertura-virada/118.webp"},
+{"src":"./media/abertura-virada/119.webp"},
+{"src":"./media/abertura-virada/120.webp"},
+{"src":"./media/abertura-virada/121.webp"},
+{"src":"./media/abertura-virada/122.webp"}]
+</script>
+<script src="./abertura-virada.js?v=4"></script>
 </body></html>

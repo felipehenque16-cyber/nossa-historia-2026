@@ -1,36 +1,326 @@
-(()=>{
-  const catalogo=JSON.parse(document.getElementById('capa-fotos').textContent);
-  const capa=document.querySelector('.capa-mural');
-  const tiles=Array.from(capa.querySelectorAll('.capa-quadro'));
-  const pausa=document.getElementById('capa-pausa'),proxima=document.getElementById('capa-proxima');
-  const mobile=matchMedia('(max-width:850px)'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
-  let cursor=0, pausado=reduce.matches, timer=0, onScreen=true, trocando=false;
-  function agendar(){clearTimeout(timer);if(!pausado&&onScreen&&!document.hidden)timer=setTimeout(avancar,5600);}
-  async function avancar(){
-    if(trocando)return;
-    trocando=true;clearTimeout(timer);
-    const count=mobile.matches?1:3;
-    cursor=(cursor+count)%catalogo.length;
-    await Promise.all(tiles.slice(0,count).map(async(tile,i)=>{
-      const [base,top]=tile.querySelectorAll('img'),src=catalogo[(cursor+i)%catalogo.length];
-      if(top.classList.contains('visivel')){
-        base.src=top.src;
-        try{await base.decode()}catch{}
-        top.classList.remove('visivel');
-        await Promise.all(top.getAnimations().map(a=>a.finished.catch(()=>{})));
-      }
-      top.src=src;
-      try{await top.decode();top.classList.add('visivel')}catch{}
-    }));
-    trocando=false;agendar();
+(() => {
+  'use strict';
+  const el = id => document.getElementById(id);
+  const itens = JSON.parse(el('capa-fotos').textContent);
+  const capa = el('capa');
+  const quadro = el('capa-quadro');
+  const busca = el('capa-busca');
+  const contador = el('capa-contador');
+  const pausa = el('capa-pausa');
+  const tempo = el('capa-tempo');
+  const ampliar = el('capa-ampliar');
+  const som = el('capa-som');
+  const trilha = el('trilha-audio');
+  const aviso = el('capa-aviso');
+  const reduzir = matchMedia('(prefers-reduced-motion: reduce)');
+  const video = midia => midia instanceof HTMLVideoElement;
+  const caminhoVideo = src => /\.mp4$/i.test(src);
+  const rotulo = (botao, texto) => {
+    botao.title = texto;
+    botao.setAttribute('aria-label', texto);
+  };
+  let atual = quadro.querySelector('img');
+  let indice = 0;
+  let destino = 0;
+  let pendente = null;
+  let pausada = reduzir.matches;
+  let visivel = false;
+  let ampliada = false;
+  let retomarMusica = false;
+  let timer, arraste, focoAnterior, toque;
+  let falhas = 0;
+  busca.max = itens.length;
+
+  function atualizarPausa() {
+    pausa.setAttribute('aria-pressed', String(pausada));
+    rotulo(pausa, pausada ? 'Continuar apresentação' : 'Pausar apresentação');
   }
-  function estado(){pausa.textContent=pausado?'Reproduzir fotos':'Pausar fotos';pausa.setAttribute('aria-pressed',String(pausado));agendar();}
-  pausa.onclick=()=>{pausado=!pausado;estado()};
-  proxima.onclick=avancar;
-  reduce.addEventListener('change',()=>{pausado=reduce.matches;estado();});
-  document.addEventListener('visibilitychange',agendar);
-  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{onScreen=entry.isIntersecting;agendar();}).observe(capa);
-  estado();
+
+  function posicionar(i) {
+    busca.value = i + 1;
+    busca.style.setProperty('--p', i * 100 / Math.max(itens.length - 1, 1) + '%');
+    const titulo = (i + 1) + ' de ' + itens.length;
+    busca.setAttribute('aria-valuetext', titulo);
+    contador.firstChild.nodeValue = String(i + 1).padStart(2, '0') + ' ';
+    contador.lastElementChild.textContent = '/ ' + itens.length;
+  }
+
+  // A música é suspensa só quando alguém escolhe ouvir o áudio do vídeo.
+  function definirSom(ouvir) {
+    if (video(atual)) atual.muted = !ouvir;
+    if (ouvir) {
+      retomarMusica = !trilha.paused;
+      trilha.pause();
+    } else if (retomarMusica) {
+      retomarMusica = false;
+      trilha.play().catch(() => {});
+    }
+    som.setAttribute('aria-pressed', String(ouvir));
+    rotulo(som, ouvir ? 'Silenciar vídeo' : 'Ouvir vídeo');
+  }
+
+  function tocando() {
+    return !pausada && !document.hidden && (visivel || ampliada);
+  }
+
+  function sincronizar() {
+    clearTimeout(timer);
+    atualizarPausa();
+    if (pendente || !tocando()) {
+      if (video(atual)) atual.pause();
+      return;
+    }
+    if (video(atual)) {
+      if (atual.ended) { mover(1); return; }
+      const alvo = atual;
+      alvo.play().catch(erro => {
+        if (alvo !== atual || pendente || erro.name === 'AbortError') return;
+        if (erro.name === 'NotAllowedError') {
+          pausada = true;
+          atualizarPausa();
+          aviso.textContent = 'Toque em continuar para reproduzir o vídeo.';
+        } else falha(alvo);
+      });
+    } else {
+      timer = setTimeout(() => mover(1), Number(tempo.value) * 1000);
+    }
+  }
+
+  function descartar(midia) {
+    midia.onload = midia.onloadeddata = midia.onended = midia.onerror = null;
+    midia.remove();
+    if (video(midia)) {
+      midia.pause();
+      midia.removeAttribute('src');
+      midia.load();
+    }
+  }
+
+  function cancelar() {
+    clearTimeout(timer);
+    clearTimeout(arraste);
+    if (pendente) {
+      clearTimeout(pendente.limite);
+      if (pendente.midia !== atual) descartar(pendente.midia);
+      pendente = null;
+    }
+    quadro.removeAttribute('aria-busy');
+  }
+
+  function falha(midia) {
+    if (midia !== pendente?.midia && (midia !== atual || pendente)) return;
+    midia.onerror = null;
+    cancelar();
+    falhas++;
+    if (video(atual)) definirSom(false);
+    aviso.textContent = 'Não foi possível abrir esta lembrança.';
+    if (falhas >= 3) {
+      pausada = true;
+      atualizarPausa();
+    }
+    if (tocando()) timer = setTimeout(() => mover(1), 1100);
+    else posicionar(indice);
+  }
+
+  function exibir(midia, i) {
+    if (pendente?.midia !== midia) return;
+    clearTimeout(pendente.limite);
+    pendente = null;
+    falhas = 0;
+    aviso.textContent = '';
+    quadro.removeAttribute('aria-busy');
+    const anterior = atual;
+    if (anterior !== midia) {
+      if (video(anterior)) {
+        anterior.pause();
+        definirSom(false);
+      }
+      anterior.onended = anterior.onerror = null;
+      anterior.setAttribute('aria-hidden', 'true');
+      if (midia.parentNode !== quadro) quadro.append(midia);
+      // O arquivo novo já foi decodificado. Não se apaga a foto durante a espera.
+      void midia.offsetWidth;
+      anterior.classList.remove('atual');
+      midia.classList.add('atual');
+      if (reduzir.matches) descartar(anterior);
+      else setTimeout(() => descartar(anterior), 560);
+    }
+    atual = midia;
+    indice = destino = i;
+    posicionar(i);
+    el('capa-descricao').textContent = (video(atual) ? 'Vídeo ' : 'Foto ') +
+      (i + 1) + ' de ' + itens.length + (itens[i].alt ? '. ' + itens[i].alt : '');
+    if (document.activeElement === som && !video(atual)) pausa.focus({preventScroll:true});
+    if (document.activeElement === tempo && video(atual)) pausa.focus({preventScroll:true});
+    som.hidden = !video(atual);
+    el('capa-ritmo').hidden = video(atual);
+    if (video(atual)) {
+      midia.onended = () => {
+        if (atual !== midia || pendente) return;
+        definirSom(false);
+        if (tocando()) mover(1);
+      };
+    }
+    sincronizar();
+    const seguinte = itens[(i + 1) % itens.length];
+    if (!caminhoVideo(seguinte.src) && !navigator.connection?.saveData) {
+      const previa = new Image();
+      previa.fetchPriority = 'low';
+      previa.src = seguinte.src;
+    }
+  }
+
+  function irPara(numero, inicio = false) {
+    cancelar();
+    const i = (numero + itens.length) % itens.length;
+    destino = i;
+    if (!inicio && i === indice && !atual.error && (video(atual) || atual.naturalWidth)) {
+      posicionar(i);
+      sincronizar();
+      return;
+    }
+    const item = itens[i];
+    const filme = caminhoVideo(item.src);
+    const midia = inicio ? atual : document.createElement(filme ? 'video' : 'img');
+    quadro.setAttribute('aria-busy', 'true');
+    pendente = {midia, limite:setTimeout(() => falha(midia), 22000)};
+    if (video(atual)) atual.pause();
+    midia.onerror = () => falha(midia);
+    if (filme) {
+      midia.playsInline = true;
+      midia.muted = midia.defaultMuted = true;
+      midia.preload = 'auto';
+      midia.setAttribute('aria-label', item.alt);
+      midia.onloadeddata = () => {
+        midia.onloadeddata = null;
+        exibir(midia, i);
+      };
+      quadro.append(midia);
+      midia.src = item.src;
+    } else {
+      midia.draggable = false;
+      midia.alt = item.alt || 'Lembrança de Filipe e Thati';
+      midia.decoding = 'async';
+      const pronta = async () => {
+        midia.onload = null;
+        try { await midia.decode(); } catch {}
+        if (pendente?.midia !== midia) return;
+        if (midia.naturalWidth) exibir(midia, i);
+        else falha(midia);
+      };
+      midia.onload = pronta;
+      if (!inicio) midia.src = item.src;
+      if (midia.complete) pronta();
+    }
+  }
+  function mover(passo) { irPara(destino + passo); }
+  function alternar() {
+    pausada = !pausada;
+    aviso.textContent = '';
+    if (!pausada && falhas) { falhas = 0; irPara(destino); }
+    else sincronizar();
+  }
+  pausa.onclick = alternar;
+  el('capa-proxima').onclick = () => mover(1);
+  el('capa-anterior').onclick = () => mover(-1);
+  tempo.onchange = sincronizar;
+  busca.oninput = () => {
+    cancelar();
+    posicionar(Number(busca.value) - 1);
+    if (video(atual)) atual.pause();
+    arraste = setTimeout(() => irPara(Number(busca.value) - 1), 100);
+  };
+  busca.onchange = () => {
+    clearTimeout(arraste);
+    if (!pendente || destino !== Number(busca.value) - 1) irPara(Number(busca.value) - 1);
+  };
+  som.onclick = () => {
+    if (video(atual)) definirSom(atual.muted);
+  };
+  trilha.addEventListener('play', () => {
+    if (!trilha.paused && video(atual) && !atual.muted) { retomarMusica = false; definirSom(false); }
+  });
+  el('replay').addEventListener('click', () => {
+    pausada = reduzir.matches;
+    irPara(0);
+  });
+  reduzir.addEventListener('change', () => {
+    if (reduzir.matches) { pausada = true; sincronizar(); }
+  });
+  document.addEventListener('visibilitychange', sincronizar);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entrada]) => {
+      const vendo = entrada.intersectionRatio >= .25;
+      if (vendo === visivel) return;
+      visivel = vendo;
+      sincronizar();
+    }, {threshold:[0,.25]}).observe(capa);
+  } else visivel = true;
+
+  // Também funciona quando o navegador da TV não oferece tela cheia nativa.
+  function ampliarTela(ativa) {
+    ampliada = ativa;
+    capa.classList.toggle('ampla', ativa);
+    document.body.classList.toggle('capa-aberta', ativa);
+    ampliar.setAttribute('aria-pressed', String(ativa));
+    const texto = ativa ? 'Sair da apresentação ampliada' : 'Ampliar apresentação';
+    rotulo(quadro, texto);
+    rotulo(ampliar, texto);
+    if (ativa) {
+      focoAnterior = document.activeElement;
+      ampliar.focus({preventScroll:true});
+    } else if (focoAnterior) focoAnterior.focus({preventScroll:true});
+    sincronizar();
+  }
+  function alternarTela() {
+    if (ampliada) {
+      if (document.fullscreenElement === capa) document.exitFullscreen().catch(() => {});
+      ampliarTela(false);
+    } else {
+      ampliarTela(true);
+      if (!document.fullscreenElement && document.fullscreenEnabled && capa.requestFullscreen) {
+        capa.requestFullscreen().catch(() => {});
+      }
+    }
+  }
+  ampliar.onclick = quadro.onclick = alternarTela;
+  document.addEventListener('fullscreenchange', () => {
+    if (ampliada && document.fullscreenElement !== capa) ampliarTela(false);
+  });
+  quadro.addEventListener('touchstart', e => {
+    toque = e.touches.length === 1 ? e.touches[0] : null;
+  }, {passive:true});
+  quadro.addEventListener('touchend', e => {
+    if (!toque || e.touches.length) return;
+    const dx = e.changedTouches[0].clientX - toque.clientX;
+    const dy = e.changedTouches[0].clientY - toque.clientY;
+    toque = null;
+    if (Math.abs(dx) < 44 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+    if (e.cancelable) e.preventDefault();
+    mover(dx < 0 ? 1 : -1);
+  }, {passive:false});
+  quadro.addEventListener('touchcancel', () => { toque = null; });
+  document.addEventListener('keydown', e => {
+    if (e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey) return;
+    if (ampliada && e.key === 'Escape') { e.preventDefault(); alternarTela(); return; }
+    if (ampliada && e.key === 'Tab') {
+      if (e.shiftKey && e.target === quadro) { e.preventDefault(); ampliar.focus(); }
+      if (!e.shiftKey && e.target === ampliar) { e.preventDefault(); quadro.focus(); }
+      return;
+    }
+    if (!(ampliada || visivel) || document.querySelector('dialog[open],.menu-open')) return;
+    if (e.target !== document.body && !capa.contains(e.target)) return;
+    if (e.target === busca || e.target === tempo) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      mover(e.key === 'ArrowRight' ? 1 : -1);
+    } else if (e.code === 'Space' && (e.target === document.body || e.target === quadro)) {
+      e.preventDefault();
+      if (!e.repeat) alternar();
+    }
+  });
+  atualizarPausa();
+  irPara(0, true);
 })();
 
 (() => {
@@ -59,6 +349,8 @@
   }
   function retryOnGesture(event) {
     if (!autoplayPending || !event.isTrusted || button.contains(event.target)) return;
+    const somVideo = document.getElementById('capa-som');
+    if (somVideo.contains(event.target) || somVideo.getAttribute('aria-pressed') === 'true') return;
     if (event.type === 'keydown' && event.key !== 'Enter' && event.key !== ' ') return;
     if (audio.paused) play();
     else stopRetry();
