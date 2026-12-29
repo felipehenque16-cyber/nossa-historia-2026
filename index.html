@@ -374,7 +374,7 @@ body:has(dialog[open]){overflow:hidden}
 .historia-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(prefers-reduced-motion:reduce){#foto-cinema .historia-quadro-previa{animation:none}}
 </style>
-<link rel="stylesheet" href="./abertura-virada.css?v=4">
+<link rel="stylesheet" href="./abertura-virada.css?v=5">
 </head>
 <body>
 <header class="masthead" id="masthead">
@@ -414,8 +414,11 @@ body:has(dialog[open]){overflow:hidden}
       </div>
       <div class="opening-extras">
         <aside id="trilha" class="trilha" aria-label="Trilha da virada">
-          <audio id="trilha-audio" src="./media/trilha/home-acoustic.mp3" autoplay loop preload="auto"></audio>
+          <audio id="trilha-audio" src="./media/trilha/home-acoustic.mp3" autoplay preload="auto"></audio>
           <button id="trilha-tocar" type="button">♪ Tocar música</button>
+          <button id="trilha-proxima" type="button" aria-label="Próxima música">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l10-7Z" fill="currentColor"/><path d="M19 5v14" stroke-width="2.5"/></svg>
+          </button>
           <small id="trilha-estado" role="status"></small>
         </aside>
         <button class="replay" id="replay" type="button">
@@ -1608,5 +1611,5 @@ function notify(msg) {
 {"src":"./media/abertura-virada/139.webp","alt":"Os dois descansando juntos"},
 {"src":"./media/abertura-virada/140.webp","alt":"Um cochilo no abraço de Thati"}]
 </script>
-<script src="./abertura-virada.js?v=4"></script>
+<script src="./abertura-virada.js?v=5"></script>
 </body></html>

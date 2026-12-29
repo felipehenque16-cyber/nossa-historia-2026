@@ -59,7 +59,7 @@
 .opening-actions .opening-main:hover { background: #803251; }
 .opening-actions .opening-game { color: #873a5b; background: #fffcfbba; border-color: #dcaec0; }
 .opening-actions .opening-game:hover { background: #fff; }
-.opening-extras { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
+.opening-extras { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 18px; }
 .opening-extras button {
   position: static;
   transform: none;
@@ -71,7 +71,10 @@
   white-space: nowrap;
 }
 .opening-extras button:hover { color: #62253d; text-decoration: underline; text-underline-offset: 4px; }
-.trilha { position: relative; }
+.trilha { position: relative; display: flex; align-items: center; }
+#trilha-proxima { display: grid; place-items: center; width: 44px; border-radius: 50%; }
+#trilha-proxima:hover { background: #9c3f6612; }
+#trilha-proxima svg { width: 17px; height: 17px; }
 .trilha small:empty { display: none; }
 .trilha small { position: absolute; top: 100%; left: 0; width: 235px; font: 13px/1.4 var(--sans); }
 .opening-extras .replay::before { content: ""; height: 16px; border-left: 1px solid #c594aa; margin-right: 6px; }
@@ -209,7 +212,7 @@
   .opening-inner p { max-width: 40ch; font-size: clamp(16px, 3.8vw, 19px); margin: auto; text-wrap: balance; }
   .opening-actions { display: flex; justify-content: center; margin: 18px auto 0; max-width: 460px; }
   .opening-actions a, .opening-actions .opening-game { font-size: 14px; gap: 7px; padding: 12px 14px; }
-  .opening-extras { margin-top: 8px; justify-content: center; gap: 10px; }
+  .opening-extras { margin-top: 8px; justify-content: center; gap: 0; }
   .opening-extras button { font-size: 13px; }
   .trilha small { text-align: left; }
   .capa-mural {

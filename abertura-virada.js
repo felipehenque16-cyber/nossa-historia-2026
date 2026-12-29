@@ -326,10 +326,19 @@
 (() => {
   const audio = document.getElementById('trilha-audio');
   const button = document.getElementById('trilha-tocar');
+  const next = document.getElementById('trilha-proxima');
   const status = document.getElementById('trilha-estado');
+  const tracks = [
+    { src: audio.getAttribute('src'), name: 'Home (Acoustic)' },
+    { src: './media/trilha/skott-overcome.mp3', name: 'Skott — Overcome (Slowed N Reverb, 432 Hz)' }
+  ];
+  let index = 0;
   let autoplayPending = true;
   function update() {
     button.textContent = audio.paused ? '♪ Tocar música' : '♪ Pausar música';
+    button.title = tracks[index].name;
+    next.title = 'Próxima música · ' + tracks[(index + 1) % tracks.length].name;
+    next.setAttribute('aria-label', next.title);
   }
   function stopRetry() {
     autoplayPending = false;
@@ -347,8 +356,16 @@
       }
     }
   }
+  function advance() {
+    stopRetry();
+    index = (index + 1) % tracks.length;
+    audio.autoplay = false;
+    audio.src = tracks[index].src;
+    update();
+    play();
+  }
   function retryOnGesture(event) {
-    if (!autoplayPending || !event.isTrusted || button.contains(event.target)) return;
+    if (!autoplayPending || !event.isTrusted || button.contains(event.target) || next.contains(event.target)) return;
     const somVideo = document.getElementById('capa-som');
     if (somVideo.contains(event.target) || somVideo.getAttribute('aria-pressed') === 'true') return;
     if (event.type === 'keydown' && event.key !== 'Enter' && event.key !== ' ') return;
@@ -360,9 +377,12 @@
   }
   button.onclick = () => {
     stopRetry();
+    if (audio.error) audio.load();
     if (audio.paused) play();
     else audio.pause();
   };
+  next.onclick = advance;
+  audio.addEventListener('ended', advance);
   audio.addEventListener('playing', () => { update(); stopRetry(); });
   audio.addEventListener('pause', update);
   audio.addEventListener('error', () => {
@@ -372,5 +392,6 @@
   document.addEventListener('click', retryOnGesture, true);
   document.addEventListener('keydown', retryOnGesture, true);
   document.addEventListener('visibilitychange', tryWhenVisible);
+  update();
   tryWhenVisible();
 })();
