@@ -10,7 +10,6 @@
   const tempo = el('capa-tempo');
   const ampliar = el('capa-ampliar');
   const som = el('capa-som');
-  const trilha = el('trilha-audio');
   const aviso = el('capa-aviso');
   const reduzir = matchMedia('(prefers-reduced-motion: reduce)');
   const video = midia => midia instanceof HTMLVideoElement;
@@ -26,7 +25,6 @@
   let pausada = reduzir.matches;
   let visivel = false;
   let ampliada = false;
-  let retomarMusica = false;
   let timer, arraste, focoAnterior, toque;
   let falhas = 0;
   busca.max = itens.length;
@@ -45,16 +43,8 @@
     contador.lastElementChild.textContent = '/ ' + itens.length;
   }
 
-  // A música é suspensa só quando alguém escolhe ouvir o áudio do vídeo.
   function definirSom(ouvir) {
     if (video(atual)) atual.muted = !ouvir;
-    if (ouvir) {
-      retomarMusica = !trilha.paused;
-      trilha.pause();
-    } else if (retomarMusica) {
-      retomarMusica = false;
-      trilha.play().catch(() => {});
-    }
     som.setAttribute('aria-pressed', String(ouvir));
     rotulo(som, ouvir ? 'Silenciar vídeo' : 'Ouvir vídeo');
   }
@@ -237,9 +227,6 @@
   som.onclick = () => {
     if (video(atual)) definirSom(atual.muted);
   };
-  trilha.addEventListener('play', () => {
-    if (!trilha.paused && video(atual) && !atual.muted) { retomarMusica = false; definirSom(false); }
-  });
   el('replay').addEventListener('click', () => {
     pausada = reduzir.matches;
     irPara(0);
@@ -334,6 +321,27 @@
   ];
   let index = 0;
   let autoplayPending = true;
+  // O som dos vídeos tem prioridade, sem interromper a faixa nem desfazer uma pausa manual.
+  let volumeNormal = null;
+  function ajustarVolume() {
+    const videos = document.querySelectorAll('#capa-quadro video, #foto-quadro video');
+    const ouvindo = Array.from(videos).some(v => !v.paused && !v.ended && !v.muted && v.volume > 0);
+    if (ouvindo && volumeNormal === null) {
+      volumeNormal = audio.volume;
+      audio.volume = volumeNormal * 0.18;
+    } else if (!ouvindo && volumeNormal !== null) {
+      audio.volume = volumeNormal;
+      volumeNormal = null;
+    }
+  }
+  document.addEventListener('play', event => {
+    if (!(event.target instanceof HTMLVideoElement)) return;
+    for (const tipo of ['volumechange','pause','ended','emptied','error']) {
+      event.target.addEventListener(tipo, ajustarVolume);
+    }
+    ajustarVolume();
+  }, true);
+  document.addEventListener('close', ajustarVolume, true);
   function update() {
     button.textContent = audio.paused ? '♪ Tocar música' : '♪ Pausar música';
     button.title = tracks[index].name;
@@ -366,8 +374,6 @@
   }
   function retryOnGesture(event) {
     if (!autoplayPending || !event.isTrusted || button.contains(event.target) || next.contains(event.target)) return;
-    const somVideo = document.getElementById('capa-som');
-    if (somVideo.contains(event.target) || somVideo.getAttribute('aria-pressed') === 'true') return;
     if (event.type === 'keydown' && event.key !== 'Enter' && event.key !== ' ') return;
     if (audio.paused) play();
     else stopRetry();

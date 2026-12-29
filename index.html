@@ -352,7 +352,7 @@ body:has(dialog[open]){overflow:hidden}
 <link rel="stylesheet" href="./virada.css?v=5">
 <link rel="stylesheet" href="./romance.css?v=7">
 <link rel="stylesheet" href="./cartas.css?v=6">
-<link rel="stylesheet" href="./fotos.css?v=14">
+<link rel="stylesheet" href="./fotos.css?v=16">
 <style>
 #mural .foto-acoes{flex-wrap:wrap}
 #mural #foto-historia{background:#9e4168;color:#fffaf9;border-color:#9e4168}
@@ -602,43 +602,63 @@ body:has(dialog[open]){overflow:hidden}
 
 <section class="section wrap" id="mural" aria-labelledby="foto-titulo">
   <span id="fotos" aria-hidden="true"></span>
-  <div class="foto-cabecalho">
-    <div>
-      <div class="eyebrow">Nosso 2026</div>
-      <h2 id="foto-titulo">Mural de <em>fotos</em></h2>
+  <div id="mural-resumo">
+    <div class="foto-cabecalho">
+      <div>
+        <div class="eyebrow">Nosso 2026</div>
+        <h2 id="foto-titulo">Mural de <em>fotos</em></h2>
+      </div>
+      <div class="foto-acoes">
+        <button type="button" class="foto-todas" id="foto-historia">Uma foto, uma história</button>
+        <a class="foto-todas" id="abrir-album" href="#album" aria-controls="album">Ver 52 fotos e 1 vídeo</a>
+        <button type="button" class="foto-play" id="foto-play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1.5-.9l13 8a1 1 0 0 1 0 1.8l-13 8A1 1 0 0 1 6 20Z"/></svg>
+          Apresentar
+        </button>
+      </div>
     </div>
-    <div class="foto-acoes">
-      <button type="button" class="foto-todas" id="foto-historia">Uma foto, uma história</button>
-      <a class="foto-todas" id="abrir-album" href="./fotos.html?v=14">Ver 52 fotos e 1 vídeo</a>
-      <button type="button" class="foto-play" id="foto-play">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1.5-.9l13 8a1 1 0 0 1 0 1.8l-13 8A1 1 0 0 1 6 20Z"/></svg>
-        Apresentar
-      </button>
+    <div class="foto-colagem">
+      <a class="foto-papel" href="./media/ano-2026/02.webp" data-foto="2">
+        <img src="./media/ano-2026/02.webp" alt="Um beijo na virada de janeiro" fetchpriority="low" decoding="async">
+        <span>Um beijo pra começar</span>
+      </a>
+      <a class="foto-papel foto-centro" href="./media/ano-2026/38.webp" data-foto="38">
+        <img src="./media/ano-2026/38.webp" alt="Filipe e Thati sorrindo, rosto com rosto" fetchpriority="low" decoding="async">
+        <span>Filipe &amp; Thati <svg viewBox="0 0 44 38" aria-hidden="true"><path d="M23 35C14 27-1 17 4 7 9-2 20 5 21 15 26 1 37-2 40 7c4 10-13 22-17 28Zm-3-3C15 26 3 18 4 11"/></svg></span>
+      </a>
+      <a class="foto-papel" href="./media/ano-2026/11.webp" data-foto="11">
+        <img src="./media/ano-2026/11.webp" alt="Filipe e Thati com os dois gatos e o bolo" fetchpriority="low" decoding="async">
+        <span>Nós quatro</span>
+      </a>
+      <a class="foto-papel" href="./media/ano-2026/45.webp" data-foto="45">
+        <img src="./media/ano-2026/45.webp" alt="O céu ao anoitecer sobre a cidade" fetchpriority="low" decoding="async">
+        <span>O céu de setembro</span>
+      </a>
+      <a class="foto-papel" href="./media/ano-2026/48.webp" data-foto="48">
+        <img src="./media/ano-2026/48.webp" alt="Os dois fazendo graça no sofá" fetchpriority="low" decoding="async">
+        <span>Do nosso jeitinho</span>
+      </a>
     </div>
+    <div class="foto-datas" id="fim-de-ano" data-fotos="50 51 52 53" role="group" aria-label="Aniversário da Thati e Natal"></div>
   </div>
-  <div class="foto-colagem">
-    <a class="foto-papel" href="./media/ano-2026/02.webp" data-foto="2">
-      <img src="./media/ano-2026/02.webp" alt="Um beijo na virada de janeiro" fetchpriority="low" decoding="async">
-      <span>Um beijo pra começar</span>
-    </a>
-    <a class="foto-papel foto-centro" href="./media/ano-2026/38.webp" data-foto="38">
-      <img src="./media/ano-2026/38.webp" alt="Filipe e Thati sorrindo, rosto com rosto" fetchpriority="low" decoding="async">
-      <span>Filipe &amp; Thati <svg viewBox="0 0 44 38" aria-hidden="true"><path d="M23 35C14 27-1 17 4 7 9-2 20 5 21 15 26 1 37-2 40 7c4 10-13 22-17 28Zm-3-3C15 26 3 18 4 11"/></svg></span>
-    </a>
-    <a class="foto-papel" href="./media/ano-2026/11.webp" data-foto="11">
-      <img src="./media/ano-2026/11.webp" alt="Filipe e Thati com os dois gatos e o bolo" fetchpriority="low" decoding="async">
-      <span>Nós quatro</span>
-    </a>
-    <a class="foto-papel" href="./media/ano-2026/45.webp" data-foto="45">
-      <img src="./media/ano-2026/45.webp" alt="O céu ao anoitecer sobre a cidade" fetchpriority="low" decoding="async">
-      <span>O céu de setembro</span>
-    </a>
-    <a class="foto-papel" href="./media/ano-2026/48.webp" data-foto="48">
-      <img src="./media/ano-2026/48.webp" alt="Os dois fazendo graça no sofá" fetchpriority="low" decoding="async">
-      <span>Do nosso jeitinho</span>
-    </a>
+  <div id="album" class="album-pagina album-conteudo" hidden>
+    <div class="foto-cabecalho">
+      <div>
+        <div class="eyebrow">Filipe &amp; Thati · <span id="foto-contagem" role="status">52 fotos e 1 vídeo</span></div>
+        <h2 id="album-titulo" tabindex="-1">Nosso 2026 <em>em fotos</em></h2>
+      </div>
+      <div class="foto-acoes">
+        <a class="foto-todas" href="#mural">Voltar ao mural</a>
+        <button type="button" class="foto-play" id="album-play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1.5-.9l13 8a1 1 0 0 1 0 1.8l-13 8A1 1 0 0 1 6 20Z"/></svg>
+          Apresentar
+        </button>
+      </div>
+    </div>
+    <div class="album-filtros" id="album-filtros" role="group" aria-label="Filtrar lembranças por mês"></div>
+    <div id="album-grade" class="album-grade"></div>
+    <div class="album-final"><a class="foto-todas" href="#mural">Voltar ao mural</a></div>
   </div>
-  <div class="foto-datas" id="fim-de-ano" data-fotos="50 51 52 53" role="group" aria-label="Aniversário da Thati e Natal"></div>
 </section>
 
 <section class="section wrap midnight-section" id="virada" aria-labelledby="midnight-title">
@@ -1466,7 +1486,7 @@ function notify(msg) {
 })();
 </script>
 <script src="./virada.js?v=6"></script>
-<script src="./fotos.js?v=14"></script>
+<script src="./fotos.js?v=16"></script>
 <script id="capa-fotos" type="application/json">
 [{"src":"./media/abertura-virada/001.webp","alt":"Filipe e Thati lado a lado na sala"},
 {"src":"./media/abertura-virada/002.webp"},
@@ -1611,5 +1631,5 @@ function notify(msg) {
 {"src":"./media/abertura-virada/139.webp","alt":"Os dois descansando juntos"},
 {"src":"./media/abertura-virada/140.webp","alt":"Um cochilo no abraço de Thati"}]
 </script>
-<script src="./abertura-virada.js?v=5"></script>
+<script src="./abertura-virada.js?v=6"></script>
 </body></html>

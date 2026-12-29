@@ -159,24 +159,15 @@
 }
 
 /* Álbum por mês */
-.album-pagina {margin:0; min-height:100vh; color:#63384d; background:#fdf5f4; font:1rem/1.45 var(--sans)}
+.album-pagina {margin:0; min-height:calc(100svh - var(--nav-height) - 88px); color:#63384d; font:1rem/1.45 var(--sans)}
 .album-pagina *, #foto-cinema, #foto-cinema * {box-sizing:border-box}
 .album-pagina [hidden] {display:none!important}
 .album-pagina :focus-visible {outline: 2px solid var(--rosa); outline-offset: 3px}
-.album-topo {background:#fff9f7; border-bottom:1px solid #e9cbd7}
-.album-topo nav, .album-conteudo {width:min(1230px,91%); margin:auto}
-.album-topo nav {display:flex; align-items:center; justify-content:space-between; min-height:74px}
-.album-topo .foto-todas {min-height:42px; padding:9px 16px; font-size:.875rem; font-weight:400}
-.album-marca {font:1.9rem/1 Georgia,serif; color:#71384e; text-decoration:none; letter-spacing:-.05em}
-.album-marca span {color:#b56f91; margin-inline:3px; font-size:.74em}
-.album-conteudo {padding-block:clamp(26px,4vw,56px) 38px}
 .album-conteudo .eyebrow {color:#9a4066; font:500 .82rem/1.4 var(--sans); text-transform:uppercase; letter-spacing:.15em}
-.album-conteudo h1 {font:400 clamp(2.3rem,4.6vw,4.1rem)/1.07 Georgia,serif; letter-spacing:-.045em; margin:10px 0 0}
-.album-conteudo h1 span {color:var(--rosa)}
 .album-conteudo .foto-cabecalho {margin-bottom:13px}
 .album-filtros {
   display:flex; justify-content:space-between; gap:3px;
-  position:sticky; top:0; z-index:5; background:#fdf5f4f7;
+  position:sticky; top:var(--nav-height); z-index:5; background:#fdf5f4f7;
   border-bottom:1px solid #e9cdd9; padding:12px 0;
 }
 .album-filtros button {
@@ -216,7 +207,6 @@
   .album-grade {--col:3; --altura:37vw}
 }
 @media(max-width:650px) {
-  .album-topo nav {min-height:62px}
   .album-grade {--col:2; --altura:54vw; padding:28px 1px; scroll-margin-top:118px}
   .album-grade .foto-papel {padding:6px 6px 0}
   .album-grade .foto-papel span {font-size:clamp(1.13rem,4.8vw,1.5rem)}
@@ -224,8 +214,8 @@
   .album-filtros button:first-child {grid-row:span 2}
   .album-filtros button {min-height:40px; font-size:.875rem; padding-inline:0}
   .album-conteudo .foto-cabecalho {gap:14px}
-  .album-conteudo .foto-play {width:100%}
-  .album-conteudo h1 {font-size:clamp(1.9rem,8.9vw,2.85rem)}
+  .album-conteudo .foto-acoes {justify-content:center}
+  .album-conteudo .foto-acoes > * {padding-inline:12px}
 }
 @media(max-height:500px) {.album-filtros {position:static}}
 

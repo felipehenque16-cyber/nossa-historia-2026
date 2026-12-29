@@ -38,11 +38,11 @@
     ['07-27','Os dois gatos brincando no chão',54],
     ['07-28','Thati mostrando uma bolsa com desenho de gato',50],
     ['08-01','Thati mostrando uma estampa com gatinhos',33],
-    ['08-17','Filipe com os gatos atrás do bolo',45],
-    ['08-17','Filipe à mesa com o gato laranja',42],
-    ['08-17','Filipe e Thati sorrindo, rosto com rosto',24],
-    ['08-17','Filipe soprando as velas do bolo',35],
-    ['08-17','Filipe sorrindo à mesa de aniversário',42],
+    ['08-16','Filipe com os gatos atrás do bolo',45],
+    ['08-16','Filipe à mesa com o gato laranja',42],
+    ['08-16','Filipe e Thati sorrindo, rosto com rosto',24],
+    ['08-16','Filipe soprando as velas do bolo',35],
+    ['08-16','Filipe sorrindo à mesa de aniversário',42],
     ['09-04','Um colchão na loja',50],
     ['09-08','Thati pedalando em casa',41],
     ['09-09','Detalhe da embalagem dos pés de um móvel',50],
@@ -75,9 +75,12 @@
   }
 
   const $ = id => document.getElementById(id);
+  const mural = $('mural');
+  const album = $('album');
   const grade = $('album-grade');
   const filtros = $('album-filtros');
   const play = $('foto-play');
+  const playAlbum = $('album-play');
   const historia = $('foto-historia');
   let modoHistoria = false;
   let baralho = [];
@@ -95,6 +98,7 @@
     'Que som ou cheiro faz vocês voltarem pra esse momento?',
     'Que detalhe vocês só perceberam olhando a foto agora?'
   ];
+  let filtradas = lembrancas;
   let lista = lembrancas;
   let posicao = 0;
   let tocando = false;
@@ -106,8 +110,6 @@
   let disponivel = false;
   let proximaImagem;
   let filme = null;
-  const trilha = $('trilha-audio');
-  let retomarTrilha = false;
   const svg = path => '<svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg>';
   const icones = {
     tocar:svg('<path d="M7 4.5v15l12-7.5Z" fill="currentColor"/>'),
@@ -149,13 +151,13 @@
   }
 
   function filtrar(mes) {
-    lista = mes ? lembrancas.filter(f => f.mes === mes) : lembrancas;
+    filtradas = mes ? lembrancas.filter(f => f.mes === mes) : lembrancas;
     for (const botao of filtros.children) {
       botao.setAttribute('aria-pressed', String(Number(botao.value) === mes));
     }
-    $('foto-contagem').textContent = contagem(lista);
-    play.hidden = lista.length < 2;
-    grade.replaceChildren(...lista.map(cartao));
+    $('foto-contagem').textContent = contagem(filtradas);
+    playAlbum.hidden = filtradas.length < 2;
+    grade.replaceChildren(...filtradas.map(cartao));
   }
 
   if (grade) {
@@ -169,11 +171,10 @@
       botao.innerHTML = '<span class="album-mes-longo">'+nome+'</span><span class="album-mes-curto">'+(mes ? nome.slice(0,3) : nome)+'</span>';
       botao.addEventListener('click', () => {
         filtrar(mes);
-        window.scrollTo({top:0,behavior:'instant'});
+        mural.scrollIntoView({block:'start',behavior:'instant'});
       });
       filtros.append(botao);
     }
-    filtrar(0);
   }
 
   // Um único visualizador para a colagem e o álbum por mês.
@@ -257,25 +258,13 @@
     configurar($('foto-tocar'), tocando ? 'Pausar apresentação' : 'Iniciar apresentação', tocando ? icones.pausar : icones.tocar);
     agendar();
   }
-  function ajustarTrilha() {
-    if (!trilha) return;
-    const ouvindo = filme && !filme.paused && !filme.ended && !filme.muted && filme.volume > 0;
-    if (ouvindo && !trilha.paused) {
-      retomarTrilha = true;
-      trilha.pause();
-    } else if (!ouvindo && retomarTrilha) {
-      retomarTrilha = false;
-      trilha.play().catch(() => {});
-    }
-  }
   function liberarFilme() {
     if (!filme) return;
-    filme.onplaying = filme.onvolumechange = filme.onpause = filme.onended = filme.onerror = null;
+    filme.onended = filme.onerror = null;
     filme.pause();
     filme.removeAttribute('src');
     filme.load();
     filme = null;
-    ajustarTrilha();
   }
   function tocarFilme(video) {
     video.play().catch(erro => {
@@ -290,8 +279,7 @@
     video.muted = tocando;
     video.poster = item.mini;
     video.setAttribute('aria-label', item.alt);
-    video.onplaying = video.onvolumechange = video.onpause = ajustarTrilha;
-    video.onended = () => { ajustarTrilha(); agendar(); };
+    video.onended = agendar;
     video.onerror = () => {
       liberarFilme();
       const link = document.createElement('a');
@@ -347,7 +335,7 @@
   function abrir(indice, iniciar, origem, contar = false) {
     volta = origem;
     modoHistoria = contar;
-    if (!grade) lista = contar ? fotos : lembrancas;
+    lista = contar ? fotos : album.hidden ? lembrancas : filtradas;
     cinema.classList.toggle('modo-historia', contar);
     cinema.setAttribute('aria-label', contar ? 'Uma foto, uma história' : 'Retrospectiva de 2026');
     $('historia-rodape').hidden = !contar;
@@ -435,10 +423,12 @@
   };
   $('historia-outra').onclick = sortearComAnimacao;
   play.onclick = () => abrir(0, true, play);
-  (grade || $('mural')).addEventListener('click', e => {
+  playAlbum.onclick = () => abrir(0, true, playAlbum);
+  mural.addEventListener('click', e => {
     const link = e.target.closest('a[data-foto]');
     if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const indice = lista.findIndex(f => f.id === Number(link.dataset.foto));
+    const itens = album.hidden ? lembrancas : filtradas;
+    const indice = itens.findIndex(f => f.id === Number(link.dataset.foto));
     if (indice < 0) return;
     e.preventDefault();
     abrir(indice, false, link);
@@ -481,7 +471,6 @@
     clearTimeout(animacaoHistoria);
     liberarFilme();
     cinema.classList.remove('com-video');
-    if (!grade) lista = lembrancas;
     sorteando = false;
     $('historia-anuncio').textContent = '';
     reproduzir(false);
@@ -491,4 +480,25 @@
     if (telaPropria && document.fullscreenElement) document.exitFullscreen().catch(() => {});
     volta?.focus({preventScroll:true});
   });
+
+  // Os dois modos do mural compartilham a página e o mesmo áudio da abertura.
+  function mostrarAlbum() {
+    const destino = location.hash.slice(1);
+    const completo = destino === 'album';
+    if (completo === !album.hidden) return;
+    if (cinema.open) cinema.close();
+    $('mural-resumo').hidden = completo;
+    album.hidden = !completo;
+    mural.setAttribute('aria-labelledby', completo ? 'album-titulo' : 'foto-titulo');
+    if (completo) {
+      filtrar(0);
+      $('album-titulo').focus({preventScroll:true});
+    } else if (destino === 'mural') {
+      $('abrir-album').focus({preventScroll:true});
+    }
+    const secao = completo ? mural : $(destino || 'mural');
+    secao?.scrollIntoView({block:'start', behavior:'instant'});
+  }
+  window.addEventListener('hashchange', mostrarAlbum);
+  mostrarAlbum();
 })();
