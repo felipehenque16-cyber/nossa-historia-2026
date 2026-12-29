@@ -91,6 +91,18 @@
 }
 .foto-colagem .foto-papel.foto-centro::before {transform:translate(-50%,-48%) rotate(3deg); background-color:#e7d1a9c4}
 .foto-colagem .foto-papel:nth-child(3)::before {background-color:#d6bee7c4}
+.foto-datas {
+  display:grid; grid-template-columns:1fr .4fr 1fr; gap:3%;
+  align-items:center; margin:clamp(30px,3vw,44px) auto 16px;
+  padding-inline:1%; scroll-margin-top:28px;
+}
+.foto-datas .foto-papel {grid-template-rows:auto auto; --giro:-1.6deg}
+.foto-datas .foto-papel:first-child {grid-area:1 / 2; --giro:1.4deg}
+.foto-datas .foto-papel:last-child {--giro:1.8deg}
+.foto-datas .foto-papel span {font-size:clamp(1rem,1.85vw,1.6rem); line-height:1.1}
+.foto-papel.foto-inteira img {object-fit:contain; background:#fffdf9}
+.foto-datas .foto-papel img {height:auto; aspect-ratio:9/16}
+.foto-datas .foto-paisagem img {aspect-ratio:16/9}
 @media(hover:hover) {
   .foto-papel:hover {
     transform: rotate(0) translateY(-4px) scale(1.025); z-index:2;
@@ -120,6 +132,13 @@
   .foto-colagem .foto-papel:nth-child(3) {--giro:2deg}
   .foto-colagem .foto-centro span {min-height:1.55em}
   .foto-colagem::before {inset:-3%}
+  .foto-datas {
+    max-width:490px; padding-inline:0; grid-template-columns:.77fr 1fr;
+    gap:16px 4%; margin:26px auto 8px;
+  }
+  .foto-datas .foto-papel {padding:6px 6px 0}
+  .foto-datas .foto-papel:first-child {grid-area:1 / 1 / 3 / 2; --giro:-1.75deg}
+  .foto-datas .foto-papel span {font-size:clamp(1rem,4.3vw,1.35rem);min-height:2em}
   .mural-inline .mural-toolbar .soft-btn {padding-inline:12px}
 }
 @media(max-width:374px) {
@@ -192,7 +211,8 @@
   .album-grade {--col:2; --altura:54vw; padding:28px 1px; scroll-margin-top:118px}
   .album-grade .foto-papel {padding:6px 6px 0}
   .album-grade .foto-papel span {font-size:clamp(1.13rem,4.8vw,1.5rem)}
-  .album-filtros {display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); padding:8px 0}
+  .album-filtros {display:grid; grid-template-columns:1.25fr repeat(6, minmax(0,1fr)); padding:8px 0}
+  .album-filtros button:first-child {grid-row:span 2}
   .album-filtros button {min-height:40px; font-size:.875rem; padding-inline:0}
   .album-conteudo .foto-cabecalho {gap:14px}
   .album-conteudo .foto-play {width:100%}

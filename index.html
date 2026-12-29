@@ -352,7 +352,7 @@ body:has(dialog[open]){overflow:hidden}
 <link rel="stylesheet" href="./virada.css?v=5">
 <link rel="stylesheet" href="./romance.css?v=7">
 <link rel="stylesheet" href="./cartas.css?v=6">
-<link rel="stylesheet" href="./fotos.css?v=11">
+<link rel="stylesheet" href="./fotos.css?v=13">
 <style>
 #mural .foto-acoes{flex-wrap:wrap}
 #mural #foto-historia{background:#9e4168;color:#fffaf9;border-color:#9e4168}
@@ -606,7 +606,7 @@ body:has(dialog[open]){overflow:hidden}
     </div>
     <div class="foto-acoes">
       <button type="button" class="foto-todas" id="foto-historia">Uma foto, uma história</button>
-      <a class="foto-todas" href="./fotos.html">Ver as 49 fotos</a>
+      <a class="foto-todas" id="abrir-album" href="./fotos.html?v=13">Ver as 52 fotos</a>
       <button type="button" class="foto-play" id="foto-play">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1.5-.9l13 8a1 1 0 0 1 0 1.8l-13 8A1 1 0 0 1 6 20Z"/></svg>
         Apresentar
@@ -635,6 +635,7 @@ body:has(dialog[open]){overflow:hidden}
       <span>Do nosso jeitinho</span>
     </a>
   </div>
+  <div class="foto-datas" id="fim-de-ano" data-fotos="50 51 52" role="group" aria-label="Aniversário da Thati e Natal"></div>
 </section>
 
 <section class="section wrap midnight-section" id="virada" aria-labelledby="midnight-title">
@@ -1462,7 +1463,7 @@ function notify(msg) {
 })();
 </script>
 <script src="./virada.js?v=6"></script>
-<script src="./fotos.js?v=12"></script>
+<script src="./fotos.js?v=13"></script>
 <script id="capa-fotos" type="application/json">
 [{"src":"./media/abertura-virada/123.webp","alt":"Filipe e Thati sorrindo para a câmera"},
 {"src":"./media/abertura-virada/124.webp","alt":"Um beijo no espelho"},

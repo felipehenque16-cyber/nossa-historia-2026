@@ -1,8 +1,7 @@
 (() => {
   'use strict';
   const meses = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-  // Data no nome original, descrição e posição vertical do recorte na miniatura.
-  // A visualização ampliada exibe o enquadramento inteiro.
+  // Mês-dia, descrição, foco vertical, paisagem e número opcional da foto da abertura.
   const fotos = [
     ['01-01','Filipe e Thati sorrindo no primeiro dia do ano',50,true],
     ['01-01','Um beijo de Filipe e Thati na sala',52],
@@ -52,12 +51,16 @@
     ['10-02','Uma selfie de Filipe de óculos',35],
     ['10-05','Filipe ao ar livre sob o céu azul',35],
     ['10-31','Filipe e Thati fazendo graça no sofá',40,true],
-    ['11-23','Um retrato de Thati',30]
-  ].map(([data, alt, foco, paisagem], i) => {
+    ['11-23','Um retrato de Thati',30],
+    ['11-24','Thati soprando as velas do bolo de aniversário',50,false,129],
+    ['12-24','Filipe e Thati sorrindo na noite de Natal',50,true,123],
+    ['12-24','Filipe e Thati juntos na véspera de Natal',50,true,137]
+  ].map(([data, alt, foco, paisagem, abertura], i) => {
     const [mes, dia] = data.split('-').map(Number);
     const arquivo = String(i + 1).padStart(2, '0') + '.webp';
+    const src = abertura ? './media/abertura-virada/'+abertura+'.webp' : './media/ano-2026/'+arquivo;
     return {id:i+1, mes, data:dia+' de '+meses[mes-1].toLowerCase(), alt, foco, paisagem,
-      src:'./media/ano-2026/'+arquivo, mini:'./media/ano-2026/mini/'+arquivo};
+      src, mini:abertura ? src : './media/ano-2026/mini/'+arquivo};
   });
 
   const $ = id => document.getElementById(id);
@@ -102,6 +105,31 @@
     reduzir:svg('<path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/>')
   };
 
+  function cartao(foto) {
+    const link = document.createElement('a');
+    link.className = 'foto-papel' + (foto.paisagem ? ' foto-paisagem' : '');
+    if (foto.src === foto.mini) link.classList.add('foto-inteira');
+    link.href = foto.src;
+    link.dataset.foto = foto.id;
+    link.style.setProperty('--foco', '50% '+foto.foco+'%');
+    const imagem = document.createElement('img');
+    imagem.alt = foto.alt;
+    imagem.loading = 'lazy';
+    imagem.decoding = 'async';
+    imagem.src = foto.mini;
+    const data = document.createElement('span');
+    data.textContent = foto.data;
+    link.append(imagem, data);
+    return link;
+  }
+
+  const destaques = $('fim-de-ano');
+  if (destaques) {
+    const ids = destaques.dataset.fotos.split(' ').map(Number);
+    destaques.replaceChildren(...fotos.filter(f => ids.includes(f.id)).map(cartao));
+    $('abrir-album').textContent = 'Ver as ' + fotos.length + ' fotos';
+  }
+
   function filtrar(mes) {
     lista = mes ? fotos.filter(f => f.mes === mes) : fotos;
     for (const botao of filtros.children) {
@@ -109,24 +137,7 @@
     }
     $('foto-contagem').textContent = lista.length + (lista.length === 1 ? ' foto' : ' fotos');
     play.hidden = lista.length < 2;
-    const fragmento = document.createDocumentFragment();
-    for (const foto of lista) {
-      const link = document.createElement('a');
-      link.className = 'foto-papel' + (foto.paisagem ? ' foto-paisagem' : '');
-      link.href = foto.src;
-      link.dataset.foto = foto.id;
-      link.style.setProperty('--foco', '50% '+foto.foco+'%');
-      const imagem = document.createElement('img');
-      imagem.alt = foto.alt;
-      imagem.loading = 'lazy';
-      imagem.decoding = 'async';
-      imagem.src = foto.mini;
-      const data = document.createElement('span');
-      data.textContent = foto.data;
-      link.append(imagem, data);
-      fragmento.append(link);
-    }
-    grade.replaceChildren(fragmento);
+    grade.replaceChildren(...lista.map(cartao));
   }
 
   if (grade) {
@@ -248,7 +259,7 @@
     };
     imagem.onerror = () => {
       if (!quadro.contains(imagem)) return;
-      if (imagem.getAttribute('src') === foto.src) { imagem.src = foto.mini; return; }
+      if (foto.mini !== foto.src && imagem.getAttribute('src') === foto.src) { imagem.src = foto.mini; return; }
       quadro.textContent = 'Não foi possível abrir esta foto.';
       disponivel = true;
       agendar();
@@ -340,7 +351,7 @@
   };
   $('historia-outra').onclick = sortearComAnimacao;
   play.onclick = () => abrir(0, true, play);
-  (grade || document.querySelector('.foto-colagem')).addEventListener('click', e => {
+  (grade || $('mural')).addEventListener('click', e => {
     const link = e.target.closest('a[data-foto]');
     if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const indice = lista.findIndex(f => f.id === Number(link.dataset.foto));
