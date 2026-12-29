@@ -1,8 +1,8 @@
 (() => {
   'use strict';
   const meses = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-  // Mês-dia, descrição, foco vertical, paisagem e número opcional da foto da abertura.
-  const fotos = [
+  // Mês-dia, descrição, foco vertical, paisagem e arquivo opcional da abertura.
+  const lembrancas = [
     ['01-01','Filipe e Thati sorrindo no primeiro dia do ano',50,true],
     ['01-01','Um beijo de Filipe e Thati na sala',52],
     ['01-03','Filipe e Thati debaixo da coberta',34],
@@ -53,15 +53,26 @@
     ['10-31','Filipe e Thati fazendo graça no sofá',40,true],
     ['11-23','Um retrato de Thati',30],
     ['11-24','Thati soprando as velas do bolo de aniversário',50,false,129],
+    ['11-24','Thati com o bolo de aniversário nas mãos',50,false,'parabens.mp4'],
     ['12-24','Filipe e Thati sorrindo na noite de Natal',50,true,123],
     ['12-24','Filipe e Thati juntos na véspera de Natal',50,true,137]
   ].map(([data, alt, foco, paisagem, abertura], i) => {
     const [mes, dia] = data.split('-').map(Number);
     const arquivo = String(i + 1).padStart(2, '0') + '.webp';
-    const src = abertura ? './media/abertura-virada/'+abertura+'.webp' : './media/ano-2026/'+arquivo;
+    const video = typeof abertura === 'string' && abertura.endsWith('.mp4');
+    const src = abertura ? './media/abertura-virada/'+abertura+(video ? '' : '.webp') : './media/ano-2026/'+arquivo;
+    const mini = abertura ? src.replace(/\.mp4$/, '.webp') : './media/ano-2026/mini/'+arquivo;
     return {id:i+1, mes, data:dia+' de '+meses[mes-1].toLowerCase(), alt, foco, paisagem,
-      src, mini:abertura ? src : './media/ano-2026/mini/'+arquivo};
+      src, mini, video};
   });
+  const fotos = lembrancas.filter(f => !f.video);
+
+  function contagem(itens) {
+    const videos = itens.filter(f => f.video).length;
+    const imagens = itens.length - videos;
+    return [imagens && imagens + (imagens === 1 ? ' foto' : ' fotos'),
+      videos && videos + (videos === 1 ? ' vídeo' : ' vídeos')].filter(Boolean).join(' e ');
+  }
 
   const $ = id => document.getElementById(id);
   const grade = $('album-grade');
@@ -84,7 +95,7 @@
     'Que som ou cheiro faz vocês voltarem pra esse momento?',
     'Que detalhe vocês só perceberam olhando a foto agora?'
   ];
-  let lista = fotos;
+  let lista = lembrancas;
   let posicao = 0;
   let tocando = false;
   let timer;
@@ -94,6 +105,9 @@
   let podeExpandir = Boolean(document.fullscreenEnabled);
   let disponivel = false;
   let proximaImagem;
+  let filme = null;
+  const trilha = $('trilha-audio');
+  let retomarTrilha = false;
   const svg = path => '<svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg>';
   const icones = {
     tocar:svg('<path d="M7 4.5v15l12-7.5Z" fill="currentColor"/>'),
@@ -108,7 +122,11 @@
   function cartao(foto) {
     const link = document.createElement('a');
     link.className = 'foto-papel' + (foto.paisagem ? ' foto-paisagem' : '');
-    if (foto.src === foto.mini) link.classList.add('foto-inteira');
+    if (foto.video || foto.src === foto.mini) link.classList.add('foto-inteira');
+    if (foto.video) {
+      link.classList.add('foto-video');
+      link.setAttribute('aria-label', 'Assistir ao vídeo de ' + foto.data + ' — ' + foto.alt);
+    }
     link.href = foto.src;
     link.dataset.foto = foto.id;
     link.style.setProperty('--foco', '50% '+foto.foco+'%');
@@ -126,22 +144,22 @@
   const destaques = $('fim-de-ano');
   if (destaques) {
     const ids = destaques.dataset.fotos.split(' ').map(Number);
-    destaques.replaceChildren(...fotos.filter(f => ids.includes(f.id)).map(cartao));
-    $('abrir-album').textContent = 'Ver as ' + fotos.length + ' fotos';
+    destaques.replaceChildren(...lembrancas.filter(f => ids.includes(f.id)).map(cartao));
+    $('abrir-album').textContent = 'Ver ' + contagem(lembrancas);
   }
 
   function filtrar(mes) {
-    lista = mes ? fotos.filter(f => f.mes === mes) : fotos;
+    lista = mes ? lembrancas.filter(f => f.mes === mes) : lembrancas;
     for (const botao of filtros.children) {
       botao.setAttribute('aria-pressed', String(Number(botao.value) === mes));
     }
-    $('foto-contagem').textContent = lista.length + (lista.length === 1 ? ' foto' : ' fotos');
+    $('foto-contagem').textContent = contagem(lista);
     play.hidden = lista.length < 2;
     grade.replaceChildren(...lista.map(cartao));
   }
 
   if (grade) {
-    for (const mes of [0,...new Set(fotos.map(f => f.mes))]) {
+    for (const mes of [0,...new Set(lembrancas.map(f => f.mes))]) {
       const botao = document.createElement('button');
       const nome = mes ? meses[mes-1] : 'Todas';
       botao.type = 'button';
@@ -165,13 +183,13 @@
   cinema.innerHTML =
     '<div class="foto-barra"><div class="foto-data" id="foto-data"></div>'+
     '<button type="button" id="foto-tela"></button>'+
-    '<button type="button" id="foto-fechar" aria-label="Fechar foto" title="Fechar foto" autofocus>'+icones.fechar+'</button></div>'+
+    '<button type="button" id="foto-fechar" aria-label="Fechar" title="Fechar" autofocus>'+icones.fechar+'</button></div>'+
     '<div class="foto-tela" id="foto-quadro"></div>'+
     '<div class="foto-controles"><div class="foto-contador" id="foto-contador"></div>'+
     '<div class="foto-transporte">'+
-    '<button type="button" id="foto-anterior" aria-label="Foto anterior" title="Foto anterior">'+icones.anterior+'</button>'+
+    '<button type="button" id="foto-anterior" aria-label="Lembrança anterior" title="Lembrança anterior">'+icones.anterior+'</button>'+
     '<button type="button" id="foto-tocar"></button>'+
-    '<button type="button" id="foto-proxima" aria-label="Próxima foto" title="Próxima foto">'+icones.proxima+'</button></div>'+
+    '<button type="button" id="foto-proxima" aria-label="Próxima lembrança" title="Próxima lembrança">'+icones.proxima+'</button></div>'+
     '<span class="foto-assinatura" aria-hidden="true">Filipe &amp; Thati</span></div>'+
     '<div id="historia-rodape" hidden><div><strong id="historia-vez">Vez de Filipe</strong><p id="historia-pergunta"></p></div><button type="button" id="historia-outra">Sortear outra</button></div>'+
     '<span class="historia-sr" id="historia-anuncio" role="status" aria-atomic="true"></span>'+
@@ -194,7 +212,7 @@
   function ampliar(ativa) {
     cinema.classList.toggle('ampliado',ativa && !modoHistoria);
     cinema.classList.toggle('historia-expandida',ativa && modoHistoria);
-    const titulo = !document.fullscreenElement && podeExpandir ? 'Tela cheia' : 'Ampliar foto';
+    const titulo = !document.fullscreenElement && podeExpandir ? 'Tela cheia' : 'Ampliar';
     configurar($('foto-tela'), ativa ? 'Restaurar visualização' : titulo, ativa ? icones.reduzir : icones.ampliar);
     mostrarPainel();
   }
@@ -222,13 +240,16 @@
     cinema.addEventListener(evento,mostrarPainel);
   }
 
+  function proximaAutomatica() {
+    if (!tocando || !cinema.open) return;
+    if (posicao === lista.length - 1) reproduzir(false);
+    else exibir(posicao + 1);
+  }
   function agendar() {
     clearTimeout(timer);
     if (tocando && disponivel && cinema.open && !document.hidden) {
-      timer = setTimeout(() => {
-        if (posicao === lista.length - 1) reproduzir(false);
-        else exibir(posicao + 1);
-      }, 5000);
+      if (filme && !filme.ended) return;
+      timer = setTimeout(proximaAutomatica, filme ? 0 : 5000);
     }
   }
   function reproduzir(ativo) {
@@ -236,14 +257,70 @@
     configurar($('foto-tocar'), tocando ? 'Pausar apresentação' : 'Iniciar apresentação', tocando ? icones.pausar : icones.tocar);
     agendar();
   }
+  function ajustarTrilha() {
+    if (!trilha) return;
+    const ouvindo = filme && !filme.paused && !filme.ended && !filme.muted && filme.volume > 0;
+    if (ouvindo && !trilha.paused) {
+      retomarTrilha = true;
+      trilha.pause();
+    } else if (!ouvindo && retomarTrilha) {
+      retomarTrilha = false;
+      trilha.play().catch(() => {});
+    }
+  }
+  function liberarFilme() {
+    if (!filme) return;
+    filme.onplaying = filme.onvolumechange = filme.onpause = filme.onended = filme.onerror = null;
+    filme.pause();
+    filme.removeAttribute('src');
+    filme.load();
+    filme = null;
+    ajustarTrilha();
+  }
+  function tocarFilme(video) {
+    video.play().catch(erro => {
+      if (filme !== video || erro.name === 'AbortError') return;
+      // Se o navegador bloquear a reprodução, os controles nativos continuam disponíveis.
+      reproduzir(false);
+    });
+  }
+  function mostrarFilme(item) {
+    const video = filme = document.createElement('video');
+    video.playsInline = video.controls = true;
+    video.muted = tocando;
+    video.poster = item.mini;
+    video.setAttribute('aria-label', item.alt);
+    video.onplaying = video.onvolumechange = video.onpause = ajustarTrilha;
+    video.onended = () => { ajustarTrilha(); agendar(); };
+    video.onerror = () => {
+      liberarFilme();
+      const link = document.createElement('a');
+      link.href = item.src;
+      link.textContent = 'Abrir o vídeo de ' + item.data + ' em outra aba';
+      link.target = '_blank';
+      link.rel = 'noopener';
+      quadro.replaceChildren(link);
+      agendar();
+    };
+    quadro.replaceChildren(video);
+    video.src = item.src;
+    disponivel = true;
+    tocarFilme(video);
+  }
   function exibir(destino) {
     clearTimeout(timer);
+    liberarFilme();
     disponivel = false;
     posicao = (destino + lista.length) % lista.length;
     const foto = lista[posicao];
     $('foto-data').textContent = foto.data+' de 2026';
     $('foto-contador').textContent = (posicao + 1)+' / '+lista.length;
     $('foto-andamento').style.width = (posicao + 1) / lista.length * 100 + '%';
+    cinema.classList.toggle('com-video', foto.video);
+    if (foto.video) {
+      mostrarFilme(foto);
+      return;
+    }
     const imagem = new Image();
     imagem.alt = foto.alt;
     imagem.draggable = false;
@@ -251,7 +328,7 @@
       if (!quadro.contains(imagem)) return;
       disponivel = true;
       imagem.classList.add('pronta');
-      if (!modoHistoria && posicao + 1 < lista.length) {
+      if (!modoHistoria && posicao + 1 < lista.length && !lista[posicao + 1].video) {
         proximaImagem = new Image();
         proximaImagem.src = lista[posicao + 1].src;
       }
@@ -270,16 +347,23 @@
   function abrir(indice, iniciar, origem, contar = false) {
     volta = origem;
     modoHistoria = contar;
+    if (!grade) lista = contar ? fotos : lembrancas;
     cinema.classList.toggle('modo-historia', contar);
     cinema.setAttribute('aria-label', contar ? 'Uma foto, uma história' : 'Retrospectiva de 2026');
     $('historia-rodape').hidden = !contar;
     cinema.querySelector('.foto-transporte').hidden = lista.length === 1;
     cinema.showModal();
     ampliar(false);
-    if (!contar) exibir(indice);
     reproduzir(iniciar);
+    if (!contar) exibir(indice);
   }
   function alternar() {
+    if (filme && !filme.ended) {
+      reproduzir(!tocando);
+      if (tocando) tocarFilme(filme);
+      else filme.pause();
+      return;
+    }
     if (!tocando && posicao === lista.length - 1) exibir(0);
     reproduzir(!tocando);
   }
@@ -364,6 +448,7 @@
   $('foto-anterior').onclick = () => avancar(-1);
   $('foto-proxima').onclick = () => avancar(1);
   cinema.addEventListener('keydown', e => {
+    if (e.target === filme) return;
     if (modoHistoria) {
       if (e.key === 'ArrowRight' && !e.repeat) {
         e.preventDefault();
@@ -381,7 +466,7 @@
   });
   let toque = null;
   quadro.addEventListener('touchstart', e => {
-    toque = e.touches.length === 1 ? e.touches[0] : null;
+    toque = !filme && e.touches.length === 1 ? e.touches[0] : null;
   },{passive:true});
   quadro.addEventListener('touchend', e => {
     if (!toque) return;
@@ -394,6 +479,9 @@
   document.addEventListener('visibilitychange', agendar);
   cinema.addEventListener('close', () => {
     clearTimeout(animacaoHistoria);
+    liberarFilme();
+    cinema.classList.remove('com-video');
+    if (!grade) lista = lembrancas;
     sorteando = false;
     $('historia-anuncio').textContent = '';
     reproduzir(false);

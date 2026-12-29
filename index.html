@@ -352,7 +352,7 @@ body:has(dialog[open]){overflow:hidden}
 <link rel="stylesheet" href="./virada.css?v=5">
 <link rel="stylesheet" href="./romance.css?v=7">
 <link rel="stylesheet" href="./cartas.css?v=6">
-<link rel="stylesheet" href="./fotos.css?v=13">
+<link rel="stylesheet" href="./fotos.css?v=14">
 <style>
 #mural .foto-acoes{flex-wrap:wrap}
 #mural #foto-historia{background:#9e4168;color:#fffaf9;border-color:#9e4168}
@@ -426,7 +426,7 @@ body:has(dialog[open]){overflow:hidden}
   </div>
   <div id="capa" class="capa-mural" role="region" aria-label="Lembranças da abertura" aria-roledescription="apresentação">
     <button id="capa-quadro" class="capa-quadro" type="button" title="Ampliar apresentação" aria-label="Ampliar apresentação" aria-describedby="capa-descricao">
-      <img src="./media/abertura-virada/123.webp" alt="Filipe e Thati sorrindo para a câmera" fetchpriority="high" draggable="false" class="atual">
+      <img src="./media/abertura-virada/001.webp" alt="Filipe e Thati lado a lado na sala" fetchpriority="high" draggable="false" class="atual">
     </button>
     <span id="capa-descricao" class="historia-sr"></span>
     <div class="capa-controles">
@@ -606,7 +606,7 @@ body:has(dialog[open]){overflow:hidden}
     </div>
     <div class="foto-acoes">
       <button type="button" class="foto-todas" id="foto-historia">Uma foto, uma história</button>
-      <a class="foto-todas" id="abrir-album" href="./fotos.html?v=13">Ver as 52 fotos</a>
+      <a class="foto-todas" id="abrir-album" href="./fotos.html?v=14">Ver 52 fotos e 1 vídeo</a>
       <button type="button" class="foto-play" id="foto-play">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1.5-.9l13 8a1 1 0 0 1 0 1.8l-13 8A1 1 0 0 1 6 20Z"/></svg>
         Apresentar
@@ -635,7 +635,7 @@ body:has(dialog[open]){overflow:hidden}
       <span>Do nosso jeitinho</span>
     </a>
   </div>
-  <div class="foto-datas" id="fim-de-ano" data-fotos="50 51 52" role="group" aria-label="Aniversário da Thati e Natal"></div>
+  <div class="foto-datas" id="fim-de-ano" data-fotos="50 51 52 53" role="group" aria-label="Aniversário da Thati e Natal"></div>
 </section>
 
 <section class="section wrap midnight-section" id="virada" aria-labelledby="midnight-title">
@@ -1463,29 +1463,9 @@ function notify(msg) {
 })();
 </script>
 <script src="./virada.js?v=6"></script>
-<script src="./fotos.js?v=13"></script>
+<script src="./fotos.js?v=14"></script>
 <script id="capa-fotos" type="application/json">
-[{"src":"./media/abertura-virada/123.webp","alt":"Filipe e Thati sorrindo para a câmera"},
-{"src":"./media/abertura-virada/124.webp","alt":"Um beijo no espelho"},
-{"src":"./media/abertura-virada/125.webp","alt":"Os dois gatos assistindo à TV no Natal"},
-{"src":"./media/abertura-virada/natal.mp4","alt":"Thati e os dois gatos em frente à TV no Natal"},
-{"src":"./media/abertura-virada/126.webp","alt":"Filipe e Thati ao sol"},
-{"src":"./media/abertura-virada/127.webp","alt":"Café da manhã com frutas junto à janela"},
-{"src":"./media/abertura-virada/128.webp","alt":"Os três no sofá amarelo"},
-{"src":"./media/abertura-virada/129.webp","alt":"Soprando juntas as velas do bolo"},
-{"src":"./media/abertura-virada/parabens.mp4","alt":"Comemoração com bolo e uma vela acesa"},
-{"src":"./media/abertura-virada/130.webp","alt":"Uma careta durante a selfie"},
-{"src":"./media/abertura-virada/131.webp","alt":"Petiscos e vinho à mesa"},
-{"src":"./media/abertura-virada/132.webp","alt":"Filipe e Thati posando no espelho"},
-{"src":"./media/abertura-virada/133.webp","alt":"Treino na sala de casa"},
-{"src":"./media/abertura-virada/134.webp","alt":"Filipe e Thati deitados lado a lado"},
-{"src":"./media/abertura-virada/135.webp","alt":"Sushi em casa"},
-{"src":"./media/abertura-virada/136.webp","alt":"Thati mostrando uma nota de cem reais"},
-{"src":"./media/abertura-virada/137.webp","alt":"Um retrato a dois em frente à rede azul"},
-{"src":"./media/abertura-virada/138.webp","alt":"Detalhe do jantar a dois"},
-{"src":"./media/abertura-virada/139.webp","alt":"Os dois descansando juntos"},
-{"src":"./media/abertura-virada/140.webp","alt":"Um cochilo no abraço de Thati"},
-{"src":"./media/abertura-virada/001.webp"},
+[{"src":"./media/abertura-virada/001.webp","alt":"Filipe e Thati lado a lado na sala"},
 {"src":"./media/abertura-virada/002.webp"},
 {"src":"./media/abertura-virada/003.webp"},
 {"src":"./media/abertura-virada/004.webp"},
@@ -1606,7 +1586,27 @@ function notify(msg) {
 {"src":"./media/abertura-virada/119.webp"},
 {"src":"./media/abertura-virada/120.webp"},
 {"src":"./media/abertura-virada/121.webp"},
-{"src":"./media/abertura-virada/122.webp"}]
+{"src":"./media/abertura-virada/122.webp"},
+{"src":"./media/abertura-virada/123.webp","alt":"Filipe e Thati sorrindo para a câmera"},
+{"src":"./media/abertura-virada/124.webp","alt":"Um beijo no espelho"},
+{"src":"./media/abertura-virada/125.webp","alt":"Os dois gatos assistindo à TV no Natal"},
+{"src":"./media/abertura-virada/natal.mp4","alt":"Thati e os dois gatos em frente à TV no Natal"},
+{"src":"./media/abertura-virada/126.webp","alt":"Filipe e Thati ao sol"},
+{"src":"./media/abertura-virada/127.webp","alt":"Café da manhã com frutas junto à janela"},
+{"src":"./media/abertura-virada/128.webp","alt":"Os três no sofá amarelo"},
+{"src":"./media/abertura-virada/129.webp","alt":"Soprando juntas as velas do bolo"},
+{"src":"./media/abertura-virada/parabens.mp4","alt":"Thati com o bolo de aniversário nas mãos"},
+{"src":"./media/abertura-virada/130.webp","alt":"Uma careta durante a selfie"},
+{"src":"./media/abertura-virada/131.webp","alt":"Petiscos e vinho à mesa"},
+{"src":"./media/abertura-virada/132.webp","alt":"Filipe e Thati posando no espelho"},
+{"src":"./media/abertura-virada/133.webp","alt":"Treino na sala de casa"},
+{"src":"./media/abertura-virada/134.webp","alt":"Filipe e Thati deitados lado a lado"},
+{"src":"./media/abertura-virada/135.webp","alt":"Sushi em casa"},
+{"src":"./media/abertura-virada/136.webp","alt":"Thati mostrando uma nota de cem reais"},
+{"src":"./media/abertura-virada/137.webp","alt":"Um retrato a dois em frente à rede azul"},
+{"src":"./media/abertura-virada/138.webp","alt":"Detalhe do jantar a dois"},
+{"src":"./media/abertura-virada/139.webp","alt":"Os dois descansando juntos"},
+{"src":"./media/abertura-virada/140.webp","alt":"Um cochilo no abraço de Thati"}]
 </script>
 <script src="./abertura-virada.js?v=4"></script>
 </body></html>
