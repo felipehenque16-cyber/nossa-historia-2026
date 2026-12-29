@@ -310,14 +310,47 @@
   irPara(0, true);
 })();
 
+// Somente os botões mudam de lugar. O elemento de áudio permanece no documento.
+(() => {
+  const el = id => document.getElementById(id);
+  const controles = el('trilha');
+  const cinema = el('foto-cinema');
+  const pergunta = el('modal-question');
+  const festa = el('celebration');
+  const capa = el('capa');
+  const virada = document.querySelector('.midnight-board');
+
+  function posicionar() {
+    let antes = el('tv-mode');
+    if (festa.open) antes = el('celebration-label');
+    else if (pergunta.open) antes = el('modal-accent');
+    else if (cinema.open) antes = el('foto-tela');
+    else if (capa.classList.contains('ampla')) antes = el('capa-busca');
+    else if (document.fullscreenElement === virada || virada.classList.contains('is-immersive')) {
+      antes = virada.querySelector('.eyebrow');
+    }
+    if (controles.nextElementSibling !== antes) antes.before(controles);
+  }
+  const observer = new MutationObserver(posicionar);
+  for (const dialogo of [cinema, pergunta, festa]) observer.observe(dialogo, {attributeFilter:['open']});
+  for (const painel of [capa, virada]) observer.observe(painel, {attributeFilter:['class']});
+  document.addEventListener('fullscreenchange', posicionar);
+  controles.addEventListener('keydown', e => {
+    // Espaço e as setas não devem avançar a apresentação ao controlar a música.
+    if (e.code === 'Space' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') e.stopPropagation();
+  });
+  posicionar();
+})();
+
 (() => {
   const audio = document.getElementById('trilha-audio');
   const button = document.getElementById('trilha-tocar');
   const next = document.getElementById('trilha-proxima');
+  const label = document.getElementById('trilha-nome');
   const status = document.getElementById('trilha-estado');
   const tracks = [
-    { src: audio.getAttribute('src'), name: 'Home (Acoustic)' },
-    { src: './media/trilha/skott-overcome.mp3', name: 'Skott — Overcome (Slowed N Reverb, 432 Hz)' }
+    { src: audio.getAttribute('src'), title: 'Home', name: 'Home (Acoustic)' },
+    { src: './media/trilha/skott-overcome.mp3', title: 'Overcome', name: 'Skott — Overcome (Slowed N Reverb, 432 Hz)' }
   ];
   let index = 0;
   let autoplayPending = true;
@@ -343,8 +376,12 @@
   }, true);
   document.addEventListener('close', ajustarVolume, true);
   function update() {
-    button.textContent = audio.paused ? '♪ Tocar música' : '♪ Pausar música';
-    button.title = tracks[index].name;
+    const action = audio.paused ? 'Tocar música' : 'Pausar música';
+    if (label.textContent !== tracks[index].title) label.textContent = tracks[index].title;
+    label.title = tracks[index].name;
+    button.setAttribute('aria-label', action);
+    button.setAttribute('data-tocando', String(!audio.paused));
+    button.title = action + ' · ' + tracks[index].name;
     next.title = 'Próxima música · ' + tracks[(index + 1) % tracks.length].name;
     next.setAttribute('aria-label', next.title);
   }
@@ -389,6 +426,7 @@
   };
   next.onclick = advance;
   audio.addEventListener('ended', advance);
+  audio.addEventListener('play', update);
   audio.addEventListener('playing', () => { update(); stopRetry(); });
   audio.addEventListener('pause', update);
   audio.addEventListener('error', () => {
