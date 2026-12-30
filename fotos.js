@@ -58,7 +58,7 @@
     ['12-24','Filipe e Thati juntos na véspera de Natal',50,true,137]
   ].map(([data, alt, foco, paisagem, abertura], i) => {
     const [mes, dia] = data.split('-').map(Number);
-    const arquivo = String(i + 1).padStart(2, '0') + '.webp';
+    const arquivo = (i < 9 ? '0' : '') + (i + 1) + '.webp';
     const video = typeof abertura === 'string' && abertura.endsWith('.mp4');
     const src = abertura ? './media/abertura-virada/'+abertura+(video ? '' : '.webp') : './media/ano-2026/'+arquivo;
     const mini = abertura ? src.replace(/\.mp4$/, '.webp') : './media/ano-2026/mini/'+arquivo;
@@ -89,7 +89,7 @@
   let sorteando = false;
   let animacaoHistoria;
   const duplaHistoria = ['Filipe', 'Thati'];
-  const menosMovimento = matchMedia('(prefers-reduced-motion: reduce)');
+  const menosMovimento = ViradaTV.media('(prefers-reduced-motion: reduce)');
   const perguntas = [
     'Que detalhe daquele dia só vocês dois lembram?',
     'O que aconteceu logo antes ou depois dessa foto?',
@@ -106,7 +106,7 @@
   let volta;
   let telaPropria = false;
   let painelTimer;
-  let podeExpandir = Boolean(document.fullscreenEnabled);
+  let podeExpandir = Boolean(document.fullscreenEnabled || document.webkitFullscreenEnabled);
   let disponivel = false;
   let proximaImagem;
   let filme = null;
@@ -146,13 +146,13 @@
   const destaques = $('fim-de-ano');
   if (destaques) {
     const ids = destaques.dataset.fotos.split(' ').map(Number);
-    destaques.replaceChildren(...lembrancas.filter(f => ids.includes(f.id)).map(cartao));
+    destaques.replaceChildren(...lembrancas.filter(f => ids.indexOf(f.id) >= 0).map(cartao));
     $('abrir-album').textContent = 'Ver ' + contagem(lembrancas);
   }
 
   function filtrar(mes) {
     filtradas = mes ? lembrancas.filter(f => f.mes === mes) : lembrancas;
-    for (const botao of filtros.children) {
+    for (const botao of Array.from(filtros.children)) {
       botao.setAttribute('aria-pressed', String(Number(botao.value) === mes));
     }
     $('foto-contagem').textContent = contagem(filtradas);
@@ -196,6 +196,7 @@
     '<span class="historia-sr" id="historia-anuncio" role="status" aria-atomic="true"></span>'+
     '<div class="foto-trilha"><div id="foto-andamento"></div></div>';
   document.body.append(cinema);
+  ViradaTV.dialogo(cinema);
   const quadro = $('foto-quadro');
 
   function configurar(botao, rotulo, desenho) {
@@ -213,26 +214,25 @@
   function ampliar(ativa) {
     cinema.classList.toggle('ampliado',ativa && !modoHistoria);
     cinema.classList.toggle('historia-expandida',ativa && modoHistoria);
-    const titulo = !document.fullscreenElement && podeExpandir ? 'Tela cheia' : 'Ampliar';
+    const titulo = !ViradaTV.tela() && podeExpandir ? 'Tela cheia' : 'Ampliar';
     configurar($('foto-tela'), ativa ? 'Restaurar visualização' : titulo, ativa ? icones.reduzir : icones.ampliar);
     mostrarPainel();
   }
-  $('foto-tela').onclick = async () => {
+  $('foto-tela').onclick = () => {
     if (cinema.classList.contains('ampliado') || cinema.classList.contains('historia-expandida')) {
-      if (telaPropria && document.fullscreenElement) await document.exitFullscreen().catch(() => {});
+      if (telaPropria) ViradaTV.sair();
+      telaPropria = false;
       ampliar(false);
       return;
     }
     ampliar(true);
-    if (!document.fullscreenElement && podeExpandir) {
-      try {
-        await document.documentElement.requestFullscreen();
-        telaPropria = true;
-      } catch { podeExpandir = false; }
+    if (!ViradaTV.tela()) {
+      telaPropria = true;
+      ViradaTV.pedir(document.documentElement, () => { telaPropria = false; });
     }
   };
-  document.addEventListener('fullscreenchange', () => {
-    if (telaPropria && !document.fullscreenElement) {
+  ViradaTV.mudou(() => {
+    if (telaPropria && !ViradaTV.tela()) {
       telaPropria = false;
       ampliar(false);
     }
@@ -267,7 +267,7 @@
     filme = null;
   }
   function tocarFilme(video) {
-    video.play().catch(erro => {
+    ViradaTV.tentar(() => video.play(), erro => {
       if (filme !== video || erro.name === 'AbortError') return;
       // Se o navegador bloquear a reprodução, os controles nativos continuam disponíveis.
       reproduzir(false);
@@ -275,12 +275,21 @@
   }
   function mostrarFilme(item) {
     const video = filme = document.createElement('video');
-    video.playsInline = video.controls = true;
+    ViradaTV.configurarVideo(video);
+    video.controls = true;
     video.muted = tocando;
     video.poster = item.mini;
     video.setAttribute('aria-label', item.alt);
     video.onended = agendar;
+    let segunda = false;
     video.onerror = () => {
+      if (video !== filme) return;
+      if (!segunda) {
+        segunda = true;
+        video.src = ViradaTV.fonte(item.src, true);
+        tocarFilme(video);
+        return;
+      }
       liberarFilme();
       const link = document.createElement('a');
       link.href = item.src;
@@ -291,7 +300,7 @@
       agendar();
     };
     quadro.replaceChildren(video);
-    video.src = item.src;
+    video.src = ViradaTV.fonte(item.src);
     disponivel = true;
     tocarFilme(video);
   }
@@ -419,7 +428,7 @@
   if (historia) historia.onclick = () => {
     abrir(0, false, historia, true);
     sortearComAnimacao();
-    if (!document.fullscreenElement && podeExpandir) $('foto-tela').click();
+    if (!ViradaTV.tela() && podeExpandir) $('foto-tela').click();
   };
   $('historia-outra').onclick = sortearComAnimacao;
   play.onclick = () => abrir(0, true, play);
@@ -438,18 +447,24 @@
   $('foto-anterior').onclick = () => avancar(-1);
   $('foto-proxima').onclick = () => avancar(1);
   cinema.addEventListener('keydown', e => {
+    const tecla = ViradaTV.tecla(e);
+    if (tecla === 'Escape' && !e.defaultPrevented) {
+      e.preventDefault();
+      cinema.close();
+      return;
+    }
     if (e.target === filme) return;
     if (modoHistoria) {
-      if (e.key === 'ArrowRight' && !e.repeat) {
+      if (tecla === 'ArrowRight' && !e.repeat) {
         e.preventDefault();
         sortearComAnimacao();
       }
       return;
     }
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    if (tecla === 'ArrowRight' || tecla === 'ArrowLeft') {
       e.preventDefault();
-      avancar(e.key === 'ArrowRight' ? 1 : -1);
-    } else if (e.code === 'Space' && lista.length > 1) {
+      avancar(tecla === 'ArrowRight' ? 1 : -1);
+    } else if ((tecla === ' ' || tecla === 'MediaPlayPause') && lista.length > 1) {
       e.preventDefault();
       if (!e.repeat) alternar();
     }
@@ -477,8 +492,9 @@
     ampliar(false);
     proximaImagem = null;
     quadro.replaceChildren();
-    if (telaPropria && document.fullscreenElement) document.exitFullscreen().catch(() => {});
-    volta?.focus({preventScroll:true});
+    if (telaPropria) ViradaTV.sair();
+    telaPropria = false;
+    if (volta) volta.focus({preventScroll:true});
   });
 
   // Os dois modos do mural compartilham a página e o mesmo áudio da abertura.
@@ -497,7 +513,7 @@
       $('abrir-album').focus({preventScroll:true});
     }
     const secao = completo ? mural : $(destino || 'mural');
-    secao?.scrollIntoView({block:'start', behavior:'instant'});
+    if (secao) secao.scrollIntoView({block:'start', behavior:'instant'});
   }
   window.addEventListener('hashchange', mostrarAlbum);
   mostrarAlbum();

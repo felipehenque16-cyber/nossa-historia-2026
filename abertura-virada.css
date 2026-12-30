@@ -388,3 +388,45 @@ body.capa-aberta .opening { z-index: 15; }
   #foto-cinema #trilha .trilha-nota { margin-right: 0; }
   #foto-cinema #trilha-estado { left: 0; right: auto; }
 }
+
+/* Dimensões para TVs sem inset, clamp, svh ou :fullscreen. */
+.masthead { top: 0; left: 0; right: 0; }
+.capa-quadro img, .capa-quadro video, .capa-mural.ampla,
+#foto-cinema, #foto-cinema.ampliado:not(.com-video) .foto-tela,
+.midnight-board.is-immersive { top: 0; right: 0; bottom: 0; left: 0; }
+#trilha button::before { top: 4px; right: 4px; bottom: 4px; left: 4px; }
+.midnight-board.is-immersive {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; overflow: auto; border-radius: 0;
+}
+dialog:not([open]) { display: none !important; }
+.dialogo-tv[open] {
+  display: block; position: fixed; z-index: 999; top: 0; left: 0;
+  right: 0; bottom: 0; margin: auto; max-height: 96vh; overflow: auto;
+  box-shadow: 0 0 0 100vmax rgba(25, 10, 18, .7);
+}
+#foto-cinema.dialogo-tv[open] { max-height: 100vh; }
+.capa-mural.ampla button:focus { outline: 3px solid #ffc2db; outline-offset: 1px; }
+.capa-mural.ampla .capa-quadro:focus { outline-offset: -4px; }
+@supports not (height: clamp(1px, 2vh, 5px)) {
+  .opening { padding: 100px 4% 24px; }
+  .opening h1 { font-size: 6vw; }
+  .capa-mural { height: 72vh; }
+  .capa-mural.ampla { height: 100%; padding: 6px 16px 12px; }
+  .capa-barra button, #trilha button[aria-controls] {
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .midnight-board.is-immersive { padding: 16px; }
+  .foto-barra, .foto-controles { padding: 10px 22px; }
+}
+@supports not (display: grid) {
+  .opening { display: block; padding: 90px 4% 30px; }
+  .capa-mural { display: block; height: 70vh; margin: 16px auto; }
+  .capa-mural.ampla { height: 100%; margin: 0; }
+  .capa-quadro { height: calc(100% - 130px); }
+  .capa-barra, .ampla .capa-controles { display: block; }
+  .capa-navegar, .capa-opcoes { display: inline-flex; vertical-align: middle; }
+  .ampla #trilha { margin: auto; }
+  #foto-cinema[open] { display: block; }
+  #foto-cinema .foto-tela { height: calc(100% - 180px); }
+}

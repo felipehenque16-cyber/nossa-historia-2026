@@ -374,7 +374,7 @@ body:has(dialog[open]){overflow:hidden}
 .historia-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(prefers-reduced-motion:reduce){#foto-cinema .historia-quadro-previa{animation:none}}
 </style>
-<link rel="stylesheet" href="./abertura-virada.css?v=7">
+<link rel="stylesheet" href="./abertura-virada.css?v=tv1">
 </head>
 <body>
 <audio id="trilha-audio" src="./media/trilha/home-acoustic.mp3" autoplay preload="auto"></audio>
@@ -701,14 +701,17 @@ body:has(dialog[open]){overflow:hidden}
 </section>
 </main>
 <div class="toast" id="toast" role="status"></div>
+<script src="./compat-tv.js?v=1"></script>
 <script>
-let noticeTimer;
+ViradaTV.dialogo(document.getElementById('modal-question'));
+ViradaTV.dialogo(document.getElementById('celebration'));
+var noticeTimer;
 function notify(msg) {
-  const toast = document.getElementById('toast');
+  var toast = document.getElementById('toast');
   clearTimeout(noticeTimer);
   toast.textContent = msg;
   toast.style.display = 'block';
-  noticeTimer = setTimeout(() => { toast.style.display = 'none'; }, 2800);
+  noticeTimer = setTimeout(function () { toast.style.display = 'none'; }, 2800);
 }
 </script>
 <script>
@@ -727,7 +730,7 @@ function notify(msg) {
   const sound = el('btn-sound');
   const specials = el('toggle-specials');
   const circle = Math.PI * 2;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedMotion = ViradaTV.media('(prefers-reduced-motion: reduce)');
   let angle = 0;
   let spinning = false;
   let selected = null;
@@ -940,22 +943,22 @@ function notify(msg) {
       }
       appState.firstIndex = data.firstIndex === 1 ? 1 : 0;
       if (Array.isArray(data.coupleAnsweredIds)) {
-        coupleQuestions.forEach(q => { q.answered = data.coupleAnsweredIds.includes(q.id); });
+        coupleQuestions.forEach(q => { q.answered = data.coupleAnsweredIds.indexOf(q.id) !== -1; });
       }
       appState.soundEnabled = data.soundEnabled !== false;
       appState.includeSpecials = data.includeSpecials !== false;
       if (Array.isArray(data.answeredIds)) {
-        questions.forEach(q => { q.answered = data.answeredIds.includes(q.id); });
+        questions.forEach(q => { q.answered = data.answeredIds.indexOf(q.id) !== -1; });
       }
-    } catch { /* A partida também funciona sem armazenamento local. */ }
+    } catch (erro) { /* A partida também funciona sem armazenamento local. */ }
   }
 
   function save() {
     const answeredIds = questions.filter(q => q.answered).map(q => q.id);
     const coupleAnsweredIds = coupleQuestions.filter(q => q.answered).map(q => q.id);
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...appState, answeredIds, coupleAnsweredIds }));
-    } catch {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(Object.assign({}, appState, {answeredIds, coupleAnsweredIds})));
+    } catch (erro) {
       el('storage-hint').textContent = 'O armazenamento está indisponível. O progresso vale só para esta sessão.';
     }
   }
@@ -969,7 +972,7 @@ function notify(msg) {
         }
       }
       if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(function () {});
+        ViradaTV.tentar(() => audioCtx.resume(), function () {});
       }
     } catch (err) {
       audioCtx = null;
@@ -1209,7 +1212,7 @@ function notify(msg) {
     wheelOptions = dealWheel(pool);
     angle = wheelOptions.length ? -circle / wheelOptions.length / 2 : 0;
     drawWheel(wheelOptions);
-    el('wheel-options-readout').textContent = wheelOptions.length ? 'Opções neste giro: ' + wheelOptions.map(q => q.label.replaceAll('|',' ')).join('; ') + '.' : 'Todas as perguntas foram respondidas.';
+    el('wheel-options-readout').textContent = wheelOptions.length ? 'Opções neste giro: ' + wheelOptions.map(q => q.label.split('|').join(' ')).join('; ') + '.' : 'Todas as perguntas foram respondidas.';
   }
   specials.onchange = () => {
     appState.includeSpecials = specials.checked;
@@ -1326,7 +1329,7 @@ function notify(msg) {
 
     function step(now) {
       const progress = duration ? Math.min(Math.max(0, now - start) / duration, 1) : 1;
-      const rotation = progress === 1 ? stop : angle + travel * (1 - (1 - progress) ** 3);
+      const rotation = progress === 1 ? stop : angle + travel * (1 - Math.pow(1 - progress, 3));
       canvas.style.transform = 'rotate(' + rotation + 'rad)';
       const index = Math.floor((circle * 0.75 - rotation) / sector);
       if (duration && index !== lastIndex) playTick();
@@ -1417,8 +1420,8 @@ function notify(msg) {
   const sections = links.map(link => document.querySelector(link.hash));
   const opening = document.getElementById('inicio');
   const dust = opening.querySelector('.stardust');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const mobile = matchMedia('(max-width:850px)');
+  const motion = ViradaTV.media('(prefers-reduced-motion: reduce)');
+  const mobile = ViradaTV.media('(max-width:850px)');
 
   function setMenu(open) {
     header.classList.toggle('menu-open', open);
@@ -1441,7 +1444,7 @@ function notify(msg) {
       menu.focus();
     }
   });
-  mobile.addEventListener('change', () => setMenu(false));
+  ViradaTV.observar(mobile, () => setMenu(false));
 
   let frame = 0;
   function highlight() {
@@ -1463,7 +1466,7 @@ function notify(msg) {
   }
   window.addEventListener('scroll', scheduleHighlight, {passive:true});
   window.addEventListener('resize', scheduleHighlight);
-  if ('ResizeObserver' in window) {
+  if (typeof window.ResizeObserver === 'function') {
     const observer = new ResizeObserver(scheduleHighlight);
     sections.forEach(s => observer.observe(s));
   }
@@ -1492,8 +1495,8 @@ function notify(msg) {
   if (!location.hash || location.hash === '#inicio') playOpening();
 })();
 </script>
-<script src="./virada.js?v=6"></script>
-<script src="./fotos.js?v=16"></script>
+<script src="./virada.js?v=tv1"></script>
+<script src="./fotos.js?v=tv1"></script>
 <script id="capa-fotos" type="application/json">
 [{"src":"./media/abertura-virada/001.webp","alt":"Filipe e Thati lado a lado na sala"},
 {"src":"./media/abertura-virada/002.webp"},
@@ -1638,5 +1641,5 @@ function notify(msg) {
 {"src":"./media/abertura-virada/139.webp","alt":"Os dois descansando juntos"},
 {"src":"./media/abertura-virada/140.webp","alt":"Um cochilo no abraço de Thati"}]
 </script>
-<script src="./abertura-virada.js?v=7"></script>
+<script src="./abertura-virada.js?v=tv1"></script>
 </body></html>

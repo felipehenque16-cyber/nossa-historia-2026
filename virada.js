@@ -5,21 +5,25 @@
   // Enlarge the reading and controls for TVs; preserve ordinary navigation.
   const tvButton = $('tv-mode');
   const syncTv = () => {
-    const active = document.fullscreenElement === document.documentElement || document.body.classList.contains('tv-fallback');
+    const active = ViradaTV.tela() === document.documentElement || document.body.classList.contains('tv-fallback');
     document.body.classList.toggle('tv-mode', active);
     tvButton.setAttribute('aria-pressed', String(active));
     $('tv-label').textContent = active ? 'Sair da tela cheia' : 'Tela cheia';
     tvButton.title = active ? 'Sair da tela cheia' : 'Ativar tela cheia';
   };
-  tvButton.onclick = async () => {
-    if (document.fullscreenElement) { await document.exitFullscreen(); return; }
-    if (document.body.classList.contains('tv-fallback')) {
-      document.body.classList.remove('tv-fallback'); syncTv(); return;
-    }
-    try { await document.documentElement.requestFullscreen(); }
-    catch { document.body.classList.add('tv-fallback'); syncTv(); notify('Modo TV ativado. A tela cheia depende do navegador.'); }
+  tvButton.onclick = () => {
+    if (ViradaTV.tela()) { ViradaTV.sair(); return; }
+    const ativar = !document.body.classList.contains('tv-fallback');
+    document.body.classList.toggle('tv-fallback', ativar);
+    syncTv();
+    if (ativar) ViradaTV.pedir(document.documentElement, () => {
+      if (document.body.classList.contains('tv-fallback')) notify('Modo TV ativado. A tela cheia depende do navegador.');
+    });
   };
-  document.addEventListener('fullscreenchange', syncTv);
+  ViradaTV.mudou(() => {
+    document.body.classList.remove('tv-fallback');
+    syncTv();
+  });
 
   // An intentionally local notebook: no uploads or remote writes.
   if ($('note-form')) {
@@ -35,13 +39,13 @@
     try {
       const saved = JSON.parse(localStorage.getItem(key));
       for (const kind of ['past','future']) {
-        if (Array.isArray(saved?.[kind])) lists[kind] = saved[kind].filter(n => n && typeof n.text === 'string' && typeof n.author === 'string').slice(0,200);
+        if (Array.isArray(saved && saved[kind])) lists[kind] = saved[kind].filter(n => n && typeof n.text === 'string' && typeof n.author === 'string').slice(0,200);
       }
-    } catch {}
+    } catch (erro) {}
     let persisted = true;
     function saveNotes() {
       try { localStorage.setItem(key, JSON.stringify(lists)); window.dispatchEvent(new Event('virada-notes-changed')); }
-      catch { persisted = false; document.querySelector('.note-private').textContent = 'O navegador bloqueou o armazenamento. Baixe os bilhetes antes de fechar a página.'; }
+      catch (erro) { persisted = false; document.querySelector('.note-private').textContent = 'O navegador bloqueou o armazenamento. Baixe os bilhetes antes de fechar a página.'; }
     }
     function renderNotes() {
       const past = tab === 'past';
@@ -50,7 +54,7 @@
       $('note-text').placeholder = past ? 'Neste ano, quero lembrar de…' : 'Em 2027, quero que a gente…';
       $('note-submit').textContent = past ? 'Guardar bilhete' : 'Guardar sonho';
       $('note-prompt').textContent = prompts[tab][promptIndex];
-      document.querySelectorAll('.memory-tab').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.memory === tab)));
+      Array.prototype.forEach.call(document.querySelectorAll('.memory-tab'), b => b.setAttribute('aria-pressed', String(b.dataset.memory === tab)));
       const entries = lists[tab];
       $('notes-count').textContent = entries.length === 0 ? 'Nenhum bilhete ainda' : entries.length + (entries.length === 1 ? ' bilhete guardado' : ' bilhetes guardados');
       $('notes-export').disabled = !lists.past.length && !lists.future.length;
@@ -71,7 +75,7 @@
       });
       $('notes-list').replaceChildren(...nodes);
     }
-    document.querySelectorAll('.memory-tab').forEach(b => b.onclick = () => {
+    Array.prototype.forEach.call(document.querySelectorAll('.memory-tab'), b => b.onclick = () => {
       drafts[tab] = $('note-text').value;
       tab = b.dataset.memory;
       $('note-text').value = drafts[tab];
@@ -106,7 +110,7 @@
           if (Array.isArray(saved[kind])) lists[kind] = saved[kind].filter(n => n && typeof n.text === 'string' && typeof n.author === 'string').slice(0,200);
         }
         renderNotes();
-      } catch {}
+      } catch (erro) {}
     }
     window.addEventListener('pageshow', e => { if (e.persisted) refreshNotesFromStorage(); });
     window.addEventListener('storage', e => { if (e.key === key) refreshNotesFromStorage(); });
@@ -125,7 +129,7 @@
   const ctx = canvas.getContext('2d');
   let particles = [];
   const palette = ['#c46e96','#efb7cf','#cab1e4','#e2ab97','#d5b36d'];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduce = ViradaTV.media('(prefers-reduced-motion: reduce)');
   function confetti() {
     cancelAnimationFrame(frame);
     const rect=canvas.getBoundingClientRect();
@@ -142,7 +146,7 @@
     }
     frame=requestAnimationFrame(draw);
   }
-  async function celebrate(isDemo) {
+  function celebrate(isDemo) {
     $('celebration-label').textContent = isDemo ? 'Prévia · Feliz Ano Novo' : 'Feliz Ano Novo';
     $('midnight-demo-label').hidden = true;
     $('midnight-test').textContent = 'Testar últimos 10 segundos';
@@ -153,9 +157,9 @@
   dialog.addEventListener('close',()=>{cancelAnimationFrame(frame); tick();});
   function tick() {
     const now=Date.now();
-    const remaining=Math.max(0,Math.ceil(((demoTarget ?? target)-now)/1000));
+    const remaining=Math.max(0,Math.ceil(((demoTarget === null ? target : demoTarget)-now)/1000));
     const values=[Math.floor(remaining/86400), Math.floor(remaining/3600)%24, Math.floor(remaining/60)%60,remaining%60];
-    ['count-days','count-hours','count-mins','count-secs'].forEach((id,i)=>$(id).textContent=String(values[i]).padStart(2,'0'));
+    ['count-days','count-hours','count-mins','count-secs'].forEach((id,i)=>$(id).textContent=(values[i] < 10 ? '0' : '') + values[i]);
     if (!realFired && now >= target) { realFired=true; demoTarget=null; celebrate(false); return; }
     if (demoTarget !== null && now >= demoTarget) {
       demoTarget=null; celebrate(true); return;
@@ -172,14 +176,24 @@
     $('midnight-test').textContent='Cancelar prévia';
     tick();
   };
-  $('midnight-fullscreen').onclick = async () => {
-    if (document.fullscreenElement === board) { await document.exitFullscreen(); return; }
-    if (board.classList.contains('is-immersive')) { board.classList.remove('is-immersive'); $('midnight-fullscreen').textContent='Tela cheia da virada'; return; }
-    if(document.fullscreenElement) { try { await document.exitFullscreen(); } catch {} }
-    try { await board.requestFullscreen(); }
-    catch { board.classList.add('is-immersive'); $('midnight-fullscreen').textContent='Sair da tela cheia'; }
+  function imersao(ativo) {
+    board.classList.toggle('is-immersive', ativo);
+    $('midnight-fullscreen').textContent = ativo ? 'Sair da tela cheia' : 'Tela cheia da virada';
+  }
+  $('midnight-fullscreen').onclick = () => {
+    if (board.classList.contains('is-immersive')) {
+      if (ViradaTV.tela() === board) ViradaTV.sair();
+      imersao(false);
+    } else {
+      imersao(true);
+      if (!ViradaTV.tela()) ViradaTV.pedir(board, () => {});
+    }
   };
-  document.addEventListener('fullscreenchange',()=>{ $('midnight-fullscreen').textContent=document.fullscreenElement===board ? 'Sair da tela cheia' : 'Tela cheia da virada'; });
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && board.classList.contains('is-immersive')) { board.classList.remove('is-immersive'); $('midnight-fullscreen').textContent='Tela cheia da virada'; } });
+  ViradaTV.mudou(() => imersao(ViradaTV.tela() === board));
+  document.addEventListener('keydown', e => {
+    if (ViradaTV.tecla(e) === 'Escape' && !dialog.open && board.classList.contains('is-immersive')) {
+      $('midnight-fullscreen').click();
+    }
+  });
   setInterval(tick,250); tick();
 })();
